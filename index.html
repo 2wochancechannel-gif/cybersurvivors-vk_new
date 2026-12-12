@@ -245,7 +245,7 @@ const COLLECTION_ITEMS = [
   { id: 'star_dust', icon: '🌌', name: 'Звёздная Пыль', color: '#f472b6', rgb: '244, 114, 182', fx50: 'Звёздное мерцание', fx100: 'Галактическая спираль', fx200: 'Радужная космическая аура' }
 ];
 
-let save = JSON.parse(localStorage.getItem('cybersurv_vk_v3') || '{"bank":0,"unlocked":["vector"],"hero":"vector","imp":{},"planets":["cyber"],"planet":"cyber","drone":false,"x2":false,"vip":false,"bestSec":0,"bestKills":0,"nick":"Оперативник","col":{},"activeAura":null}');
+let save = JSON.parse(localStorage.getItem('cybersurv_vk_v4') || '{"bank":0,"unlocked":["vector"],"hero":"vector","imp":{},"planets":["cyber"],"planet":"cyber","drone":false,"x2":false,"vip":false,"bestSec":0,"bestKills":0,"nick":"Оперативник","col":{},"activeAura":null}');
 if (!save.planets) save.planets = ["cyber"];
 if (!save.planet) save.planet = "cyber";
 if (!save.col) save.col = {};
@@ -260,7 +260,7 @@ function getAuraTier(itemId) {
   return 0;
 }
 
-function persist() { localStorage.setItem('cybersurv_vk_v3', JSON.stringify(save)); updateMenuUI(); }
+function persist() { localStorage.setItem('cybersurv_vk_v4', JSON.stringify(save)); updateMenuUI(); }
 function toast(txt) { const t = document.getElementById('toast'); t.innerText = txt; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4000); }
 
 function updateMenuUI() {
