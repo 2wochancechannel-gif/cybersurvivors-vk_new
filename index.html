@@ -98,7 +98,7 @@ html_code = """<!DOCTYPE html>
     <div class="grid-cards" id="heroes-grid"></div>
     <h3 style="text-align:left; font-size:14px; color:#ffd700;">2. ПОСТОЯННЫЕ ИМПЛАНТЫ И ОРУЖИЕ</h3>
     <div class="grid-cards" id="implants-grid"></div>
-    <h3 style="text-align:left; font-size:14px; color:#ffd700;">3. ПЛАНЕТЫ И ЛОКАЦИИ (ФОН И БОНУСЫ АРЕНЫ)</h3>
+    <h3 style="text-align:left; font-size:14px; color:#ffd700;">3. ПЛАНЕТЫ И ЛОКАЦИИ (ФОН, ЭФФЕКТЫ АРЕНЫ И БОНУСЫ)</h3>
     <div class="grid-cards" id="planets-grid"></div>
     <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В МЕНЮ</button>
   </div>
@@ -265,12 +265,53 @@ const IMPLANTS = [
   { id: 'mine', name: "💰 Майнер ₵", desc: "+15% Кредитов", base: 1300, max: 10 }
 ];
 
+// Уникальные эффекты планет: не только статы, но и активные механики на арене
 const PLANETS = [
-  { id: 'cyber', name: "🌌 Неоновый Сектор", cost: 0, bg: "#06080f", grid: "#111827", desc: "Станция: сбалансированный режим." },
-  { id: 'mars', name: "🔴 Марс-Омега", cost: 5000, bg: "#170707", grid: "#331111", desc: "+15% к урону всех атак." },
-  { id: 'europa', name: "❄️ Ледяная Европа", cost: 5000, bg: "#05131c", grid: "#0e2d42", desc: "+10% скорость и +15% темп скиллов." },
-  { id: 'titan_p', name: "☢️ Токсичный Титан", cost: 5000, bg: "#06140c", grid: "#0f331e", desc: "+25% вампиризм и усиленная кислота." },
-  { id: 'void', name: "🟣 Туманность Пустоты", cost: 5000, bg: "#11061c", grid: "#280f42", desc: "+12% крит-шанс и +25% заряд энергии." }
+  {
+    id: 'cyber',
+    name: "🌌 Неоновый Сектор",
+    cost: 0,
+    bg: "#06080f",
+    grid: "#111827",
+    accent: "#00f3ff",
+    desc: "+10% заряд энергии + раз в 14с импульс сети бьёт 2 ближайших врагов."
+  },
+  {
+    id: 'mars',
+    name: "🔴 Марс-Омега",
+    cost: 5000,
+    bg: "#170707",
+    grid: "#331111",
+    accent: "#ff5500",
+    desc: "+15% урон + раз в 10с падает огненный метеорит по ближайшему врагу (бьёт врагов, не игрока)."
+  },
+  {
+    id: 'europa',
+    name: "❄️ Ледяная Европа",
+    cost: 5000,
+    bg: "#05131c",
+    grid: "#0e2d42",
+    accent: "#38bdf8",
+    desc: "+10% скорость и +15% темп скиллов + морозная волна раз в 7с замедляет врагов рядом."
+  },
+  {
+    id: 'titan_p',
+    name: "☢️ Токсичный Титан",
+    cost: 5000,
+    bg: "#06140c",
+    grid: "#0f331e",
+    accent: "#a3e635",
+    desc: "+25% вампиризм + раз в 9с под врагом образуется лечебная/кислотная зона на 4с."
+  },
+  {
+    id: 'void',
+    name: "🟣 Туманность Пустоты",
+    cost: 5000,
+    bg: "#11061c",
+    grid: "#280f42",
+    accent: "#c084fc",
+    desc: "+12% крит-шанс + раз в 11с аномалия притягивает кристаллы и наносит урон по кругу."
+  }
 ];
 
 const EVOLUTIONS = [
@@ -420,7 +461,7 @@ function renderShop() {
   document.getElementById('planets-grid').innerHTML = PLANETS.map(pl => {
     const owned = save.planets.includes(pl.id), active = save.planet === pl.id;
     return `<div class="card ${active ? 'selected' : ''}">
-      <h4 style="color:#ffd700;">${pl.name}</h4>
+      <h4 style="color:${pl.accent || '#ffd700'};">${pl.name}</h4>
       <p style="font-size:11px; color:#94a3b8;">${pl.desc}</p>
       ${owned
         ? `<button class="btn-sm" style="background:${active ? '#00ff66' : '#334155'}; color:${active ? '#000' : '#fff'};" onclick="selectPlanet('${pl.id}')">${active ? '✓ АКТИВНА' : 'ВЫБРАТЬ'}</button>`
@@ -481,6 +522,7 @@ let player = { x: 0, y: 0, angle: 0, hp: 100, maxHp: 100, spd: 3.6, xp: 0, nextX
 let weps = {};
 let evos = { evoPlasma: false, evoCryoFlame: false, evoSwarm: false };
 let beacon = null;
+let planetHazards = new Array(), planetWaves = new Array();
 let mobs = new Array(), bullets = new Array(), enemyShots = new Array(), gems = new Array(), bolts = new Array(), particles = new Array(), dmgTexts = new Array(), trail = new Array();
 let lootBoxes = new Array(), legWeps = {}, placedMines = new Array(), boomerangs = new Array(), acidPools = new Array(), meteors = new Array(), powerOrbs = new Array(), arenaLasers = new Array(), colDrops = new Array();
 let overdriveTimer = 0, skillEnergy = 0, berserkTimer = 0, megaWaveTimer = 0, megaCenter = { x: 0, y: 0 }, vampCd = 0, armorBreakTimer = 0;
@@ -547,9 +589,7 @@ function startGame() {
   };
   evos = { evoPlasma: false, evoCryoFlame: false, evoSwarm: false };
   beacon = null;
-  if (h.startWep === 'orbit') { weps.orbit = 2; weps.crit += 2.5; }
-  if (h.startWep === 'aura') { weps.aura = 1; weps.flame += 1; weps.vamp += 1; }
-  if (h.startWep === 'dual') { weps.blaster = 2; weps.rockets += 1; weps.turret += 1; }
+  planetHazards = new Array(); planetWaves = new Array();
   mobs = new Array(); bullets = new Array(); enemyShots = new Array(); gems = new Array(); bolts = new Array(); particles = new Array(); dmgTexts = new Array(); trail = new Array();
   lootBoxes = new Array(); legWeps = { orbital: 0, nova: 0, pulse: 0, shotgun: 0 };
   placedMines = new Array(); boomerangs = new Array(); acidPools = new Array(); meteors = new Array(); powerOrbs = new Array(); arenaLasers = new Array(); colDrops = new Array();
@@ -927,6 +967,42 @@ function gameLoop(now) {
     if (!inPortal && secElapsed % 45 === 0) spawnMob();
     if (!inPortal && !beacon && secElapsed >= 25 && secElapsed % 35 === 0) spawnBeacon();
 
+    // Активные эффекты выбранной планеты
+    if (save.planet === 'cyber' && secElapsed % 14 === 0 && mobs.length > 0) {
+      const near = [...mobs].sort((a, b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y)).slice(0, 2);
+      near.forEach(t => {
+        t.hp -= 45 + player.lvl * 6;
+        bolts.push({ x1: player.x, y1: player.y, x2: t.x, y2: t.y, life: 12 });
+      });
+    }
+    if (save.planet === 'mars' && secElapsed % 10 === 0 && mobs.length > 0) {
+      const target = mobs[Math.floor(Math.random() * Math.min(mobs.length, 8))];
+      planetHazards.push({ type: 'mars_meteor', x: target.x, y: target.y, r: 85, timer: 42 });
+    }
+    if (save.planet === 'europa' && secElapsed % 7 === 0) {
+      planetWaves.push({ x: player.x, y: player.y, r: 22, maxR: 220, color: '#38bdf8', life: 22 });
+      mobs.forEach(m => {
+        if (Math.hypot(m.x - player.x, m.y - player.y) < 220 && !m.epic) {
+          m.stunTimer = Math.max(m.stunTimer || 0, 95);
+          m.hp -= 20 + player.lvl * 4;
+        }
+      });
+    }
+    if (save.planet === 'titan_p' && secElapsed % 9 === 0) {
+      const spot = mobs.length > 0 ? mobs[Math.floor(Math.random() * mobs.length)] : player;
+      planetHazards.push({ type: 'titan_zone', x: spot.x, y: spot.y, r: 95, life: 240 });
+    }
+    if (save.planet === 'void' && secElapsed % 11 === 0) {
+      planetWaves.push({ x: player.x, y: player.y, r: 240, maxR: 20, color: '#c084fc', life: 24 });
+      gems.forEach(g => {
+        const d = Math.hypot(player.x - g.x, player.y - g.y);
+        if (d < 360 && d > 1) { g.x += ((player.x - g.x) / d) * 140; g.y += ((player.y - g.y) / d) * 140; }
+      });
+      mobs.forEach(m => {
+        if (Math.hypot(m.x - player.x, m.y - player.y) < 230) m.hp -= 35 + player.lvl * 5;
+      });
+    }
+
     if (inPortal && secElapsed % 5 === 0) {
       const offX = (Math.random() - 0.5) * 200, offY = (Math.random() - 0.5) * 200;
       arenaLasers.push({ axis: 'h', pos: portalCenter.y - 110 + offY, timer: 80 });
@@ -989,7 +1065,7 @@ function gameLoop(now) {
   const planetEuropaHaste = save.planet === 'europa' ? 1.15 : 1;
   const planetTitanAcid = save.planet === 'titan_p' ? 1.3 : 1;
   const planetVoidCrit = save.planet === 'void' ? 0.12 : 0;
-  const planetVoidEnergy = save.planet === 'void' ? 1.25 : 1;
+  const planetVoidEnergy = (save.planet === 'void' ? 1.25 : 1) * (save.planet === 'cyber' ? 1.1 : 1);
 
   const spawnRate = Math.max(10, 44 - Math.floor(secElapsed / 4));
   if (!inPortal && frame % spawnRate === 0) spawnMob();
@@ -1033,6 +1109,44 @@ function gameLoop(now) {
   const step = 60, startX = Math.floor(player.x / step) * step - canvas.width / 2, startY = Math.floor(player.y / step) * step - canvas.height / 2;
   for (let gx = startX; gx < startX + canvas.width + step; gx += step) { ctx.beginPath(); ctx.moveTo(gx + cx, 0); ctx.lineTo(gx + cx, canvas.height); ctx.stroke(); }
   for (let gy = startY; gy < startY + canvas.height + step; gy += step) { ctx.beginPath(); ctx.moveTo(0, gy + cy); ctx.lineTo(canvas.width, gy + cy); ctx.stroke(); }
+
+  // Рендер и логика активных эффектов планет
+  for (let i = planetWaves.length - 1; i >= 0; i--) {
+    const pw = planetWaves[i]; pw.life--;
+    if (pw.life <= 0) { planetWaves.splice(i, 1); continue; }
+    const curR = pw.maxR > pw.r ? pw.r + (pw.maxR - pw.r) * (1 - pw.life / 22) : pw.r * (pw.life / 24);
+    ctx.save(); ctx.strokeStyle = pw.color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(pw.x + cx, pw.y + cy, Math.max(6, curR), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  }
+
+  for (let i = planetHazards.length - 1; i >= 0; i--) {
+    const hz = planetHazards[i];
+    if (hz.type === 'mars_meteor') {
+      hz.timer--;
+      const hx = hz.x + cx, hy = hz.y + cy;
+      ctx.save(); ctx.strokeStyle = '#ff5500'; ctx.lineWidth = 2.5;
+      ctx.fillStyle = 'rgba(255, 85, 0, 0.14)';
+      ctx.beginPath(); ctx.arc(hx, hy, hz.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(hx, hy, hz.r * Math.max(0, hz.timer / 42), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      if (hz.timer <= 0) {
+        explode(hz.x, hz.y, '#ff5500', 22);
+        mobs.forEach(m => { if (Math.hypot(m.x - hz.x, m.y - hz.y) < hz.r + m.r) m.hp -= calcDmg(110 + player.lvl * 12); });
+        planetHazards.splice(i, 1);
+      }
+    } else if (hz.type === 'titan_zone') {
+      hz.life--;
+      if (hz.life <= 0) { planetHazards.splice(i, 1); continue; }
+      const hx = hz.x + cx, hy = hz.y + cy;
+      ctx.save(); ctx.fillStyle = 'rgba(163, 230, 53, 0.12)'; ctx.strokeStyle = 'rgba(163, 230, 53, 0.45)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(hx, hy, hz.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+      if (frame % 20 === 0) {
+        mobs.forEach(m => { if (Math.hypot(m.x - hz.x, m.y - hz.y) < hz.r + m.r) m.hp -= calcDmg(18 * planetTitanAcid); });
+        if (Math.hypot(player.x - hz.x, player.y - hz.y) < hz.r && player.hp < player.maxHp) {
+          player.hp = Math.min(player.maxHp, player.hp + 2);
+        }
+      }
+    }
+  }
 
   if (beacon && !inPortal) {
     beacon.life -= realDt;
@@ -1509,7 +1623,7 @@ updateMenuUI();
 </html>
 """
 
-filename = "CyberSurvivors-updated.html"
+filename = "CyberSurvivors-updated-v2.html"
 with open(filename, "w", encoding="utf-8") as f:
     f.write(html_code)
 
