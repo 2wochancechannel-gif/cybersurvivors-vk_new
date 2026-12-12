@@ -1261,9 +1261,11 @@ function gameLoop(now) {
       if (!m.noDrop) {
         const xpBonus = Math.floor(player.lvl / 12);
         gems.push({ x: m.x, y: m.y, val: m.epic ? 90 : (m.boss ? 22 + xpBonus : 3 + xpBonus), coin: false, life: 600 });
-        if (m.epic || m.boss || Math.random() < 0.14) {
+        const dropChance = m.epic ? 1 : (m.boss ? 0.45 : 0.018);
+        if (Math.random() < dropChance) {
           const cItem = COLLECTION_ITEMS[Math.floor(Math.random() * COLLECTION_ITEMS.length)];
-          colDrops.push({ x: m.x - 10, y: m.y - 8, item: cItem, qty: m.epic ? 12 : (m.boss ? 4 : 1), life: 900 });
+          const dropQty = m.epic ? 2 : 1;
+          colDrops.push({ x: m.x - 10, y: m.y - 8, item: cItem, qty: dropQty, life: 1200 });
         }
         const coinChance = secElapsed > 300 ? 0.05 : 0.10;
         if (m.epic) {
