@@ -2234,6 +2234,14 @@
     }
   }
   _fetchVkUserId(0);
+  try {
+    const urlUid = Number(new URLSearchParams(window.location.search).get('vk_user_id'));
+    if (urlUid > 0) {
+      _currentVkUserId = urlUid;
+      const lbl = document.getElementById('my-vk-id-lbl');
+      if (lbl) lbl.innerText = _currentVkUserId;
+    }
+  } catch (e) {}
 
   function redeemVipPromo() {
     const raw = (document.getElementById('vip-promo-input').value || '').trim();
