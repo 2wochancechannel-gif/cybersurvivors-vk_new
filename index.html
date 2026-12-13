@@ -679,6 +679,7 @@
     if (id === 'shop-modal') renderShop();
     if (id === 'collection-modal') renderCollection();
     if (id === 'chips-modal') renderChipsModal();
+    if (id === 'donate-modal' && typeof _fetchVkUserId === 'function') _fetchVkUserId(0);
     document.getElementById(id).style.display = 'flex';
   }
   function closeModals() { ['shop-modal', 'collection-modal', 'chips-modal', 'rank-modal', 'donate-modal'].forEach(id => document.getElementById(id).style.display = 'none'); }
@@ -2220,7 +2221,8 @@
   function _fetchVkUserId(attempt) {
     if (_currentVkUserId > 0 || attempt > 20) return;
     if (window.vkBridge && typeof window.vkBridge.send === 'function') {
-      window.vkBridge.send('VKWebAppGetUserInfo').then(u => {
+       window.vkBridge.send('VKWebAppInit').catch(() => {});
+       window.vkBridge.send('VKWebAppGetUserInfo').then(u => {
         if (u && u.id) {
           _currentVkUserId = Number(u.id);
           const lbl = document.getElementById('my-vk-id-lbl');
@@ -2252,7 +2254,7 @@
       const jsonStr = decodeURIComponent(escape(atob(b64)));
       if (_signPayload('VIP_' + jsonStr) !== sig) { toast("❌ Поддельный или неверный промокод!"); return; }
       const data = JSON.parse(jsonStr);
-      if (data.uid && Number(data.uid) !== _currentVkUserId) {
+      if (data.uid && _currentVkUserId > 0 && Number(data.uid) !== _currentVkUserId) {
         toast(`❌ Этот код выпущен для другого ID ВК (ваш ID: ${_currentVkUserId || 'не определён'})!`);
         return;
       }
