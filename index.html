@@ -455,6 +455,12 @@
     const totalCol = Object.values(save.col || {}).reduce((a, b) => a + b, 0);
     const elCol = document.getElementById('menu-col-count');
     if (elCol) elCol.innerText = totalCol;
+        const noAdsBtn = document.getElementById('noads-buy-btn');
+    if (noAdsBtn && save.noAds) {
+      noAdsBtn.disabled = true;
+      noAdsBtn.style.background = '#1e293b';
+      noAdsBtn.style.color = '#00ff66';
+      noAdsBtn.innerText = '✓ VIP АКТИВЕН (БЕЗ РЕКЛАМЫ)';
   }
 
   function openModal(id) {
