@@ -625,7 +625,18 @@
     _syncToVkCloud();
   }
 
-  setTimeout(_loadFromVkCloud, 600);
+    let _cloudLoaded = false;
+  function _tryInitCloudSync(attempt) {
+    if (_cloudLoaded || attempt > 15) return;
+    if (window.vkBridge && typeof window.vkBridge.send === 'function') {
+      _cloudLoaded = true;
+      window.vkBridge.send('VKWebAppInit').catch(() => {});
+      _loadFromVkCloud();
+    } else {
+      setTimeout(() => _tryInitCloudSync(attempt + 1), 300);
+    }
+  }
+  _tryInitCloudSync(0);
 
   function toast(txt) { const t = document.getElementById('toast'); t.innerText = txt; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4000); }
 
