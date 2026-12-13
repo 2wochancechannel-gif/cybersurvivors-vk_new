@@ -768,7 +768,9 @@
   }
 
   function returnToMenuWithAd() {
+    if (!save.noAds) {
     sendVkEvent('VKWebAppShowNativeAds', { ad_format: 'interstitial' });
+    }
     const realMaxSec = Math.floor((performance.now() - _realStartTime) / 1000) + 5;
     if (secElapsed > realMaxSec) secElapsed = Math.max(0, realMaxSec);
     save.bank += runCoins;
