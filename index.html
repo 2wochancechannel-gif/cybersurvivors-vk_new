@@ -1938,7 +1938,7 @@
           if (Math.random() < dropChance) { const cItem = COLLECTION_ITEMS[Math.floor(Math.random() * COLLECTION_ITEMS.length)]; colDrops.push({ x: m.x - 10, y: m.y - 8, item: cItem, qty: m.epic ? 2 : 1, life: 1200 }); }
 
           const chipDropChance = m.epic ? 0.12 : (m.boss ? 0.03 : 0);
-          if (chipDropChance > 0 && Math.random() < chipDropChance && save.chips.length < 40) {
+          if (chipDropChance > 0 && Math.random() < chipDropChance && save.chips.length < 80) {
             const droppedChip = rollBattleChip();
             const rar = CHIP_RARITIES[droppedChip.r];
             const tp = CHIP_TYPES.find(x => x.id === droppedChip.t);
