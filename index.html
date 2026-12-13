@@ -1424,7 +1424,7 @@
     if (touchActive) { mx = touchVec.x; my = touchVec.y; }
     const len = Math.hypot(mx, my);
     if (len > 0) {
-       player.x += (mx / len) * player.spd * steps; player.y += (my / len) * player.spd * steps;
+      player.x += (mx / len) * player.spd * steps; player.y += (my / len) * player.spd * steps;
       player.angle = Math.atan2(my, mx);
       if (frame % 3 === 0) trail.push({ x: player.x, y: player.y, life: 14 });
     }
@@ -1813,7 +1813,7 @@
     }
     const energyMult = (1 + waveRelics.haste * 0.4) * planetVoidEnergy;
     for (let i = bullets.length - 1; i >= 0; i--) {
-      const b = bullets[i]; b.x += b.vx; b.y += b.vy; b.life--;
+      const b = bullets[i]; b.x += b.vx * steps; b.y += b.vy * steps; b.life -= steps;
       if (b.life <= 0) { bullets.splice(i, 1); continue; }
       ctx.fillStyle = b.gold ? '#ffd700' : (b.pierce > 0 ? '#a855f7' : '#00f3ff'); ctx.beginPath(); ctx.arc(b.x + cx, b.y + cy, b.pierce > 0 ? 6.5 : 5, 0, Math.PI * 2); ctx.fill();
       for (let j = 0; j < mobs.length; j++) {
@@ -1833,7 +1833,7 @@
 
     const chipShieldMult = 1 + getEquippedChipBonus('shield') / 100;
     for (let i = enemyShots.length - 1; i >= 0; i--) {
-      const es = enemyShots[i]; es.x += es.vx; es.y += es.vy; es.life--;
+      const es = enemyShots[i]; es.x += es.vx * steps; es.y += es.vy * steps; es.life -= steps;
       if (es.life <= 0) { enemyShots.splice(i, 1); continue; }
       ctx.fillStyle = '#ff0055'; ctx.beginPath(); ctx.arc(es.x + cx, es.y + cy, 8, 0, Math.PI * 2); ctx.fill();
       if (Math.hypot(player.x - es.x, player.y - es.y) < 18 && player.invuln <= 0) {
@@ -1915,7 +1915,7 @@
         }
         mobs.splice(i, 1); continue;
       }
-      if (d > 1) { m.x += ((player.x - m.x) / d) * m.spd; m.y += ((player.y - m.y) / d) * m.spd; }
+      if (d > 1) { m.x += ((player.x - m.x) / d) * m.spd * steps; m.y += ((player.y - m.y) / d) * m.spd * steps; }
       if (d < m.r + 14 && player.invuln <= 0) { if ((save.imp.shield || 0) > 0 && player.shieldCd <= 0) { player.invuln = 60; player.shieldCd = Math.round(Math.max(240, 660 - save.imp.shield * 75) / chipShieldMult); toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!"); } else { player.hp -= (m.epic ? 0.9 : (m.boss ? 0.6 : 0.25)) * rageMult; playSfx('hit'); } }
       drawEnemy(m, m.x + cx, m.y + cy);
     }
