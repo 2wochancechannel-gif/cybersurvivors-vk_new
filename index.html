@@ -171,6 +171,14 @@
           <button class="btn-sm" style="width:auto; padding:6px 12px; background:#334155; color:#fff;" onclick="document.getElementById('barter-setup-box').style.display='none'">Отмена</button>
         </div>
       </div>
+          <div id="chip-gift-confirm" style="display:none; background:#1e1018; border:1px solid #ff2a55; border-radius:10px; padding:10px; flex-direction:column; gap:8px;">
+      <div style="font-size:12px; font-weight:800; color:#ff6b8b;">⚠️ ПОДТВЕРЖДЕНИЕ ПОДАРКА</div>
+      <div id="chip-gift-confirm-txt" style="font-size:11px; color:#e2e8f0; line-height:1.4;"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-sm" style="background:#ef4444; color:#fff; flex:1;" onclick="confirmExportChipGift()">✅ ДА, СПИСАТЬ В КОД</button>
+        <button class="btn-sm" style="background:#334155; color:#fff; flex:1;" onclick="cancelExportChipGift()">✖ ОТМЕНА</button>
+      </div>
+    </div>
       <div id="chip-export-box" style="display:none; background:#0b1120; border:1px dashed #ff8800; padding:8px; border-radius:8px; text-align:left;">
         <div id="chip-export-title" style="font-size:11px; color:#ffd700; margin-bottom:4px;">📤 КОД СОЗДАН (скопируйте и отправьте игроку):</div>
         <input id="chip-export-code" type="text" readonly onclick="this.select()" style="width:100%; background:#1e293b; border:none; color:#00ff66; padding:6px; border-radius:6px; font-size:11px; font-family:monospace;">
@@ -856,7 +864,31 @@
 
   let _barterTargetUid = null;
 
+  let _pendingGiftUid = null;
   function exportChipGift(uid) {
+    const ch = save.chips.find(x => x.uid === uid);
+    if (!ch) return;
+    if (save.equippedChips.includes(uid)) {
+      toast("⚠️ Сначала снимите чип с корабля!");
+      return;
+    }
+    _pendingGiftUid = uid;
+    const rar = CHIP_RARITIES[ch.r] || CHIP_RARITIES[0];
+    const tp = CHIP_TYPES.find(x => x.id === ch.t) || CHIP_TYPES[0];
+    document.getElementById('chip-gift-confirm-txt').innerHTML =
+      `Вы действительно хотите безвозвратно списать <b style="color:${rar.color}">${rar.name} чип ${tp.name} (+${ch.v}%)</b> и превратить его в подарочный код?`;
+    document.getElementById('chip-gift-confirm').style.display = 'flex';
+  }
+
+  function cancelExportChipGift() {
+    _pendingGiftUid = null;
+    document.getElementById('chip-gift-confirm').style.display = 'none';
+  }
+
+  function confirmExportChipGift() {
+    const uid = _pendingGiftUid;
+    cancelExportChipGift();
+    if (!uid) return;
     const idx = save.chips.findIndex(x => x.uid === uid);
     if (idx === -1) return;
     const ch = save.chips[idx];
@@ -868,10 +900,10 @@
     save.chips.splice(idx, 1);
     save.usedTradeIds.push(txId);
     persist(); renderChipsModal();
-    document.getElementById('chip-export-title').innerText = '🎁 КОД ПОДАРКА СОЗДАН (чип списан, отправьте игроку):';
+    document.getElementById('chip-export-title').innerText = '🎁 КОД ПОДАРКА (скопируйте и отправьте другу):';
     const box = document.getElementById('chip-export-box'), inp = document.getElementById('chip-export-code');
     box.style.display = 'block'; inp.value = code; inp.select();
-    toast("🎁 Код подарка создан!");
+    toast("🎁 Подарочный код создан!");
   }
 
   function redeemChipCode() {
