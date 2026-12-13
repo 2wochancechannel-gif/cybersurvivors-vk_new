@@ -167,6 +167,11 @@
   </div>
 </div>
 <div id="lvlup-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:650px; border-color:#00f3ff;"><h2 style="color:#ffd700;">⚡ НОВЫЙ УРОВЕНЬ! ВЫБЕРИТЕ МОДУЛЬ:</h2><div class="grid-cards" id="lvlup-choices"></div></div></div>
+  <div style="display:flex; align-items:center; gap:10px; background:#161f33; border:1px solid #334155; padding:8px 12px; border-radius:12px;">
+    <button id="pause-mute-btn" type="button" onclick="toggleMute()" style="background:none; border:none; font-size:20px; cursor:pointer;">🔊</button>
+    <input id="pause-vol-slider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
+    <span id="pause-vol-pct" style="font-size:12px; font-weight:900; color:#00f3ff; min-width:36px;">100%</span>
+  </div>
 <div id="pause-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:380px; border-color:#00f3ff;"><h2 style="color:#00f3ff; font-size:28px;">⏸ ПАУЗА</h2><p style="font-size:13px; color:#94a3b8;">Бой приостановлен. Текущий прогресс сохранён.</p><button class="btn-play" style="font-size:18px; padding:13px 20px;" onclick="togglePause()">▶ ПРОДОЛЖИТЬ</button><button class="btn-menu" style="font-size:15px; padding:12px 18px;" onclick="document.getElementById('pause-modal').style.display='none'; returnToMenuWithAd();">🏠 ВЫЙТИ В МЕНЮ</button></div></div>
 <div id="gameover-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:460px; border-color:#ff0055;"><h2 style="color:#ff0055; font-size:30px;">СИГНАЛ ПОТЕРЯН</h2><p id="go-stats" style="font-size:16px; color:#cbd5e0; line-height:1.6;"></p><button id="revive-btn" class="btn-play" style="background:linear-gradient(135deg,#f59e0b,#d97706); font-size:18px; padding:13px 20px;" onclick="watchVkRevive()">🎬 ВОЗРОДИТЬСЯ (Реклама)</button><button class="btn-menu" style="font-size:16px; padding:13px 20px;" onclick="returnToMenuWithAd()">🏠 В ГЛАВНОЕ МЕНЮ</button></div></div>
 <script>
