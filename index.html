@@ -2094,8 +2094,8 @@
         if (!m.noDrop) {
           const xpBonus = Math.floor(player.lvl / 12);
           gems.push({ x: m.x, y: m.y, val: m.epic ? 90 : (m.boss ? 22 + xpBonus : 3 + xpBonus), coin: false, life: 600 });
-          const dropChance = m.epic ? 1 : (m.boss ? 0.45 : 0.018);
-          if (Math.random() < dropChance) { const cItem = COLLECTION_ITEMS[Math.floor(Math.random() * COLLECTION_ITEMS.length)]; colDrops.push({ x: m.x - 10, y: m.y - 8, item: cItem, qty: m.epic ? 2 : 1, life: 1200 }); }
+          const dropChance = m.epic ? 0.40 : (m.boss ? 0.15 : 0.004);
+          if (Math.random() < dropChance) { const cItem = COLLECTION_ITEMS[Math.floor(Math.random() * COLLECTION_ITEMS.length)]; colDrops.push({ x: m.x - 10, y: m.y - 8, item: cItem, qty: 1, life: 1200 }); }
 
           const chipDropChance = m.epic ? 0.12 : (m.boss ? 0.03 : 0);
           if (chipDropChance > 0 && Math.random() < chipDropChance && save.chips.length < 80) {
