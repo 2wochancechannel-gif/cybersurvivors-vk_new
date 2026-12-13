@@ -153,22 +153,82 @@
         <input id="chip-export-code" type="text" readonly onclick="this.select()" style="width:100%; background:#1e293b; border:none; color:#00ff66; padding:6px; border-radius:6px; font-size:11px; font-family:monospace;">
       </div>
     </div>
-    <details style="background:#111827; border:1px solid #334155; border-radius:12px; padding:10px; text-align:left;">
-      <summary style="cursor:pointer; font-size:12px; font-weight:900; color:#00f3ff;">📖 СПРАВОЧНИК РЕДКОСТЕЙ И ВИДОВ ЧИПОВ (Нажмите, чтобы открыть)</summary>
-      <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
-        <div style="font-size:11px; color:#cbd5e0; line-height:1.55;">
-          <b>Редкость и сила бонусов (выпадают только при победе над боссами):</b><br>
-          <span style="color:#e2e8f0;">⚪ <b>Обычный:</b> от +3% до +5% к 1 характеристике</span><br>
-          <span style="color:#00ff66;">🟢 <b>Необычный:</b> от +6% до +9% к 1 характеристике</span><br>
-          <span style="color:#00f3ff;">🔵 <b>Редкий:</b> от +10% до +14% к 1 характеристике</span><br>
-          <span style="color:#ff8800;">🟠 <b>Легендарный:</b> от +16% до +20% + 1 случайный доп. бонус (+4–8%)</span><br>
-          <span style="color:#ff0055;">🔴 <b>Мифический:</b> от +24% до +30% + 2 случайных доп. бонуса (+6–10%)</span>
-        </div>
-        <div id="chips-codex-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px;"></div>
-      </div>
-    </details>
-    <h3 style="text-align:left; font-size:13px; color:#ffd700;">2. СКЛАД ЧИПОВ ПО РЕДКОСТИ (<span id="chips-inv-count">0</span>/40)</h3>
-    <div id="chips-inventory-grid" style="display:flex; flex-direction:column; gap:12px;"></div>
+     function renderChipsModal() {
+    document.getElementById('chips-inv-count').innerText = save.chips.length;
+
+    const codexEl = document.getElementById('chips-codex-grid');
+    if (codexEl) {
+      codexEl.innerHTML = CHIP_TYPES.map(tp => `
+        <div style="background:#161f33; border:1px solid #283548; border-radius:8px; padding:6px 8px; font-size:11px;">
+          <b style="color:#ffd700;">${tp.icon} Чип ${tp.name}</b><br>
+          <span style="color:#94a3b8;">Усиливает: ${tp.statTxt}</span>
+        </div>`).join('');
+    }
+    const slotsHtml = new Array(0, 1, 2).map(idx => {
+      const uid = save.equippedChips[idx];
+      const ch = uid ? save.chips.find(x => x.uid === uid) : null;
+      if (!ch) return `<div class="card" style="border-style:dashed; border-color:#475569; justify-content:center; min-height:110px;"><div style="font-size:12px; color:#64748b; font-weight:800;">СЛОТ #${idx + 1} ПУСТ</div><div style="font-size:10px; color:#475569;">Выберите чип на складе ниже</div></div>`;
+      const rar = CHIP_RARITIES[ch.r] || CHIP_RARITIES[0];
+      const tp = CHIP_TYPES.find(x => x.id === ch.t) || CHIP_TYPES[0];
+      const exTxt = (ch.ex || new Array()).map(e => { const st = CHIP_TYPES.find(x => x.id === e.t); return st ? `+${e.v}% ${st.statTxt}` : ''; }).join('<br>');
+      return `<div class="card" style="border-color:${rar.color}; background:${rar.bg};">
+        <div style="font-size:11px; font-weight:900; color:${rar.color};">[СЛОТ #${idx + 1}] ${rar.name.toUpperCase()}</div>
+        <h4 style="color:#fff; font-size:13px;">${tp.icon} Чип ${tp.name}</h4>
+        <div style="font-size:12px; font-weight:900; color:${rar.color};">+${ch.v}% ${tp.statTxt}</div>
+        ${exTxt ? `<div style="font-size:10px; color:#cbd5e0;">${exTxt}</div>` : ''}
+        <button class="btn-sm" style="background:#334155; color:#fff;" onclick="unequipChip('${ch.uid}')">СНЯТЬ</button>
+      </div>`;
+    }).join('');
+    document.getElementById('equipped-chips-grid').innerHTML = slotsHtml;
+
+    const invEl = document.getElementById('chips-inventory-grid');
+    if (save.chips.length === 0) {
+      invEl.innerHTML = `<div style="color:#64748b; font-size:12px; padding:14px;">Склад пуст. Уничтожайте Мини-боссов и Эпических Боссов, чтобы выбить редкие чипы!</div>`;
+      return;
+    }
+
+    const tierOrder = new Array(4, 3, 2, 1, 0);
+    const tierIcons = new Array('⚪', '🟢', '🔵', '🟠', '🔴');
+    const fuseReq = new Array(5, 4, 3, 2, 2);
+
+    invEl.innerHTML = tierOrder.map(rIdx => {
+      const group = save.chips.filter(c => (c.r || 0) === rIdx);
+      if (group.length === 0) return '';
+      const rar = CHIP_RARITIES[rIdx];
+      const cardsHtml = group.map(ch => {
+        const tp = CHIP_TYPES.find(x => x.id === ch.t) || CHIP_TYPES[0];
+        const isEq = save.equippedChips.includes(ch.uid);
+        const exTxt = (ch.ex || new Array()).map(e => { const st = CHIP_TYPES.find(x => x.id === e.t); return st ? `+${e.v}% ${st.statTxt}` : ''; }).join('<br>');
+
+        const need = fuseReq[ch.r] || 3;
+        const exactCount = save.chips.filter(x => x.r === ch.r && x.t === ch.t && x.v === ch.v).length;
+        const isMaxRoll = ch.v >= rar.max;
+        let fuseBtnHtml = '';
+        if (exactCount >= need && !(isMaxRoll && ch.r >= 4)) {
+          const label = isMaxRoll ? `⚗️ Слить ${need} шт. → ${CHIP_RARITIES[ch.r + 1].name}` : `⚗️ Слить ${need} шт. → +${Math.min(rar.max, ch.v + 1)}%`;
+          fuseBtnHtml = `<button class="btn-sm" style="background:linear-gradient(135deg,#a855f7,#ec4899); color:#fff; font-size:11px;" onclick="fuseChips('${ch.uid}')">${label}</button>`;
+        }
+
+        return `<div class="card" style="border-color:${rar.color}; background:${rar.bg};">
+          <div style="font-size:10px; font-weight:900; color:${rar.color};">${tierIcons[rIdx]} ${rar.name.toUpperCase()}</div>
+          <h4 style="color:#fff; font-size:13px;">${tp.icon} Чип ${tp.name}</h4>
+          <div style="font-size:12px; font-weight:900; color:${rar.color};">+${ch.v}% ${tp.statTxt}</div>
+          ${exTxt ? `<div style="font-size:10px; color:#cbd5e0;">${exTxt}</div>` : ''}
+          <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+            ${isEq ? `<button class="btn-sm" style="background:#00ff66; color:#000;" onclick="unequipChip('${ch.uid}')">✓ НАДЕТ (СНЯТЬ)</button>` : `<button class="btn-sm" style="background:${rar.color}; color:#05080f;" onclick="equipChip('${ch.uid}')">НАДЕТЬ</button>`}
+            ${fuseBtnHtml}
+            <button class="btn-sm" style="background:#1e293b; color:#ffd700; font-size:11px;" onclick="exportChipTrade('${ch.uid}')">📤 Обменять (Код)</button>
+            <button class="btn-sm" style="background:#1e293b; color:#94a3b8; font-size:11px;" onclick="scrapChip('${ch.uid}')">♻️ Разобрать (+${rar.scrap.toLocaleString()} ₵)</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      return `<div style="border:1px solid ${rar.color}; border-radius:12px; padding:10px; background:rgba(15,23,42,0.55);">
+        <div style="font-size:12px; font-weight:900; color:${rar.color}; text-align:left; margin-bottom:8px;">${tierIcons[rIdx]} ${rar.name.toUpperCase()} (${group.length} шт.) • Бонус: от +${rar.min}% до +${rar.max}%</div>
+        <div class="grid-cards">${cardsHtml}</div>
+      </div>`;
+    }).join('');
+  }
     <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В МЕНЮ</button>
   </div>
 </div>
