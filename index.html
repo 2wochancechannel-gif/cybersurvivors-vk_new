@@ -1335,28 +1335,31 @@
     }
     ctx.restore();
   }
-   let simAcc = 0;
+    let simAcc = 0;
   function gameLoop(now) {
     if (!playing || paused) return;
     if (!now) now = performance.now();
     if (!lastTickTime) lastTickTime = now;
     const diff = (now - lastTickTime) / 1000;
     lastTickTime = now;
-    if (diff > 0.1) simAcc = 0;
-    simAcc += Math.min(0.1, diff);
-    const STEP = 1 / 120;
+    if (diff > 0.15) simAcc = 0;
+    simAcc += Math.min(0.15, diff);
+    const STEP = 1 / 144;
     if (simAcc < STEP) { requestAnimationFrame(gameLoop); return; }
     const realDt = STEP;
-    simAcc -= STEP;
-    if (simAcc > STEP * 3) simAcc = 0;
-    frame++;
-    if (player.dashCd > 0) player.dashCd--;
-    if (player.invuln > 0) player.invuln--;
-    if (player.shieldCd > 0) player.shieldCd--;
-    if (overdriveTimer > 0) overdriveTimer--;
-    if (berserkTimer > 0) berserkTimer--;
-    if (vampCd > 0) vampCd--;
-    if (armorBreakTimer > 0) armorBreakTimer--;
+    let steps = 0;
+    while (simAcc >= STEP && steps < 4) {
+      simAcc -= STEP;
+      steps++;
+      frame++;
+      if (player.dashCd > 0) player.dashCd--;
+      if (player.invuln > 0) player.invuln--;
+      if (player.shieldCd > 0) player.shieldCd--;
+      if (overdriveTimer > 0) overdriveTimer--;
+      if (berserkTimer > 0) berserkTimer--;
+      if (vampCd > 0) vampCd--;
+      if (armorBreakTimer > 0) armorBreakTimer--;
+    }
 
     const rageMult = 1 + Math.floor(secElapsed / 180) * 0.25;
     player.secAcc = (player.secAcc || 0) + realDt;
@@ -1421,7 +1424,7 @@
     if (touchActive) { mx = touchVec.x; my = touchVec.y; }
     const len = Math.hypot(mx, my);
     if (len > 0) {
-      player.x += (mx / len) * player.spd; player.y += (my / len) * player.spd;
+       player.x += (mx / len) * player.spd * steps; player.y += (my / len) * player.spd * steps;
       player.angle = Math.atan2(my, mx);
       if (frame % 3 === 0) trail.push({ x: player.x, y: player.y, life: 14 });
     }
