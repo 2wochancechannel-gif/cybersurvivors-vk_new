@@ -92,6 +92,11 @@
   <div class="title-logo">CYBERSURVIVORS</div>
   <p style="color:#94a3b8; font-size:14px; font-weight:700;">ПРОТОКОЛ ВЫЖИВАНИЯ • КРЕДИТЫ: <span id="menu-bank" style="color:#00ff66;">0 ₵</span></p>
   <div class="menu-center">
+      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; background:#111827; border:2px solid #334155; padding:8px 14px; border-radius:14px; width:100%; max-width:330px;">
+    <button id="menu-mute-btn" type="button" onclick="toggleMute()" style="background:none; border:none; font-size:20px; cursor:pointer;">🔊</button>
+    <input id="menu-vol-slider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
+    <span id="menu-vol-pct" style="font-size:12px; font-weight:900; color:#00f3ff; min-width:36px;">100%</span>
+  </div>
     <button class="btn-play" onclick="startGame()">▶ В БОЙ</button>
     <button class="btn-menu" onclick="openModal('shop-modal')">🛒 АРСЕНАЛ И МАГАЗИН</button>
     <button class="btn-menu" style="border-color:#00f3ff;" onclick="openModal('collection-modal')">🧬 КОЛЛЕКЦИЯ И АУРЫ (<span id="menu-col-count">0</span>)</button>
