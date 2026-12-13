@@ -233,7 +233,45 @@
       e.preventDefault();
     }
   });
-  let audioCtx = null, lastShootSfx = 0, lastHitSfx = 0, lastGemSfx = 0;
+    let audioCtx = null, lastShootSfx = 0, lastHitSfx = 0, lastGemSfx = 0;
+  let sfxVolume = parseFloat(localStorage.getItem('cs_sfx_vol') ?? '1');
+  let sfxMuted = localStorage.getItem('cs_sfx_mute') === '1';
+
+  function syncAudioUI() {
+    const isOff = sfxMuted || sfxVolume <= 0;
+    const icon = isOff ? '🔇' : (sfxVolume < 0.5 ? '🔉' : '🔊');
+    const pct = isOff ? '0%' : Math.round(sfxVolume * 100) + '%';
+    const val = isOff ? 0 : Math.round(sfxVolume * 100);
+    ['hud-mute-btn', 'menu-mute-btn', 'pause-mute-btn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerText = icon;
+    });
+    ['menu-vol-slider', 'pause-vol-slider'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    });
+    ['menu-vol-pct', 'pause-vol-pct'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.innerText = pct;
+    });
+  }
+
+  function toggleMute() {
+    sfxMuted = !sfxMuted;
+    if (!sfxMuted && sfxVolume <= 0) { sfxVolume = 0.5; localStorage.setItem('cs_sfx_vol', '0.5'); }
+    localStorage.setItem('cs_sfx_mute', sfxMuted ? '1' : '0');
+    syncAudioUI();
+    if (!sfxMuted) playSfx('gem');
+  }
+
+  function setVolume(val) {
+    const num = Math.max(0, Math.min(100, Number(val) || 0));
+    sfxVolume = num / 100;
+    sfxMuted = (num === 0);
+    localStorage.setItem('cs_sfx_vol', String(sfxVolume));
+    localStorage.setItem('cs_sfx_mute', sfxMuted ? '1' : '0');
+    syncAudioUI();
+  }
 
   function playSfx(type) {
     try {
