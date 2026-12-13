@@ -822,7 +822,7 @@
   function redeemChipCode() {
     const raw = (document.getElementById('chip-redeem-input').value || '').trim();
     if (!raw.startsWith('CSCHIP-') || !raw.includes('.')) { toast("❌ Неверный формат кода чипа!"); return; }
-    if (save.chips.length >= 40) { toast("⚠️ Склад чипов переполнен (макс. 40)!"); return; }
+    if (save.chips.length >= 80) { toast("⚠️ Склад чипов переполнен (макс. 80)!"); return; }
     try {
       const body = raw.slice(7);
       const parts = body.split('.');
