@@ -7,7 +7,7 @@
 <script>
   (function() {
     var s = document.createElement('script');
-    s.src = 'https://unpkg.' + 'com/@vkontakte/' + 'vk-bridge/dist/browser.min.js';
+    s.src = 'https://cdn.jsdelivr.' + 'net/npm/@vkontakte/' + 'vk-bridge/dist/browser.min.js';
     s.onload = function() {
       if (window.vkBridge) window.vkBridge.send('VKWebAppInit').catch(function() {});
     };
@@ -637,7 +637,10 @@
     if (_cloudLoaded || attempt > 15) return;
     if (window.vkBridge && typeof window.vkBridge.send === 'function') {
       _cloudLoaded = true;
-      window.vkBridge.send('VKWebAppInit').catch(() => {});
+      window.vkBridge.send('VKWebAppGetLaunchParams')
+        .then(p => { if (p && p.vk_user_id) _applyVkId(p.vk_user_id); })
+        .catch(() => {});
+
       _loadFromVkCloud();
     } else {
       setTimeout(() => _tryInitCloudSync(attempt + 1), 300);
