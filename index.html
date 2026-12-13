@@ -1016,10 +1016,11 @@
     player.invuln = 180;
     enemyShots = new Array();
     mobs.forEach(m => { if (!m.epic && Math.hypot(m.x - player.x, m.y - player.y) < 300) m.hp = 0; });
-    playing = true; paused = false; lastTickTime = performance.now();
+    playing = true;
+    paused = true;
+    document.getElementById('pause-modal').style.display = 'flex';
     playSfx('beacon');
-    toast("❤️ ВЫ ВОЗРОДИЛИСЬ! ЩИТ АКТИВЕН 3 СЕК!");
-    requestAnimationFrame(gameLoop);
+    toast("❤️ ВЫ ВОЗРОДИЛИСЬ! НАЖМИТЕ «ПРОДОЛЖИТЬ» (ЩИТ 3 СЕК)");
   }
 
   function watchVkRevive() {
