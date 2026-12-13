@@ -153,25 +153,7 @@
         <input id="chip-redeem-input" type="text" placeholder="Вставьте код CSGIFT-... / CSOFFER-... / CSKEY-..." style="flex:1; min-width:180px; background:#0b1120; border:1px solid #475569; color:#fff; padding:8px 10px; border-radius:8px; font-size:12px; font-weight:700;">
         <button class="btn-sm btn-gold" style="width:auto; padding:8px 14px;" onclick="redeemChipCode()">ПРИМЕНИТЬ</button>
       </div>
-      <div id="barter-setup-box" style="display:none; background:#0b1120; border:1px solid #00f3ff; padding:10px; border-radius:8px; text-align:left; flex-direction:column; gap:7px;">
-        <div style="font-size:12px; font-weight:900; color:#00f3ff;">🤝 НАСТРОЙКА ЧЕСТНОГО БАРТЕРА ДЛЯ: <span id="barter-my-chip-lbl" style="color:#ffd700;"></span></div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <select id="barter-want-type" style="background:#1e293b; color:#fff; border:1px solid #475569; padding:6px; border-radius:6px; font-size:11px; flex:1;"></select>
-          <select id="barter-want-rar" style="background:#1e293b; color:#fff; border:1px solid #475569; padding:6px; border-radius:6px; font-size:11px;">
-            <option value="0">От Обычного ⚪</option>
-            <option value="1">От Необычного 🟢</option>
-            <option value="2">От Редкого 🔵</option>
-            <option value="3">От Легендарного 🟠</option>
-            <option value="4">Только Мифический 🔴</option>
-          </select>
-          <input id="barter-want-min" type="number" min="3" max="30" value="3" placeholder="Мин %" style="width:68px; background:#1e293b; color:#fff; border:1px solid #475569; padding:6px; border-radius:6px; font-size:11px;">
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn-sm btn-gold" style="width:auto; padding:6px 14px;" onclick="confirmCreateBarter()">СОЗДАТЬ КОД БАРТЕРА</button>
-          <button class="btn-sm" style="width:auto; padding:6px 12px; background:#334155; color:#fff;" onclick="document.getElementById('barter-setup-box').style.display='none'">Отмена</button>
-        </div>
-      </div>
-          <div id="chip-gift-confirm" style="display:none; background:#1e1018; border:1px solid #ff2a55; border-radius:10px; padding:10px; flex-direction:column; gap:8px;">
+       <div id="chip-gift-confirm" style="display:none; position:relative; z-index:99; background:#1e1018; border:1px solid #ff2a55; border-radius:10px; padding:10px; flex-direction:column; gap:8px;">
       <div style="font-size:12px; font-weight:800; color:#ff6b8b;">⚠️ ПОДТВЕРЖДЕНИЕ ПОДАРКА</div>
       <div id="chip-gift-confirm-txt" style="font-size:11px; color:#e2e8f0; line-height:1.4;"></div>
       <div style="display:flex; gap:8px;">
@@ -878,6 +860,7 @@
     document.getElementById('chip-gift-confirm-txt').innerHTML =
       `Вы действительно хотите безвозвратно списать <b style="color:${rar.color}">${rar.name} чип ${tp.name} (+${ch.v}%)</b> и превратить его в подарочный код?`;
     document.getElementById('chip-gift-confirm').style.display = 'flex';
+    document.getElementById('chip-gift-confirm').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function cancelExportChipGift() {
