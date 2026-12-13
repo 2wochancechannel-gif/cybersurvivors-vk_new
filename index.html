@@ -2217,15 +2217,23 @@
   }
   window.openVkGroup = openVkGroup;
   let _currentVkUserId = 0;
-  if (window.vkBridge) {
-    window.vkBridge.send('VKWebAppGetUserInfo').then(u => {
-      if (u && u.id) {
-        _currentVkUserId = Number(u.id);
-        const lbl = document.getElementById('my-vk-id-lbl');
-        if (lbl) lbl.innerText = _currentVkUserId;
-      }
-    }).catch(() => {});
+  function _fetchVkUserId(attempt) {
+    if (_currentVkUserId > 0 || attempt > 20) return;
+    if (window.vkBridge && typeof window.vkBridge.send === 'function') {
+      window.vkBridge.send('VKWebAppGetUserInfo').then(u => {
+        if (u && u.id) {
+          _currentVkUserId = Number(u.id);
+          const lbl = document.getElementById('my-vk-id-lbl');
+          if (lbl) lbl.innerText = _currentVkUserId;
+        }
+      }).catch(() => {
+        setTimeout(() => _fetchVkUserId(attempt + 1), 400);
+      });
+    } else {
+      setTimeout(() => _fetchVkUserId(attempt + 1), 300);
+    }
   }
+  _fetchVkUserId(0);
 
   function redeemVipPromo() {
     const raw = (document.getElementById('vip-promo-input').value || '').trim();
