@@ -2217,33 +2217,45 @@
     document.body.removeChild(a);
   }
   window.openVkGroup = openVkGroup;
-  let _currentVkUserId = 0;
+    let _currentVkUserId = Number(localStorage.getItem('cs_vk_uid')) || 0;
+  function _applyVkId(id) {
+    const num = Number(id) || 0;
+    if (num <= 0) return;
+    _currentVkUserId = num;
+    try { localStorage.setItem('cs_vk_uid', String(num)); } catch (e) {}
+    const lbl = document.getElementById('my-vk-id-lbl');
+    if (lbl) lbl.innerText = String(num);
+  }
+  if (_currentVkUserId > 0) _applyVkId(_currentVkUserId);
+
+  try {
+    const q1 = new URLSearchParams(window.location.search).get('vk_user_id');
+    const q2 = new URLSearchParams((window.location.hash || '').replace(/^#/, '')).get('vk_user_id');
+    if (Number(q1) > 0) _applyVkId(q1);
+    else if (Number(q2) > 0) _applyVkId(q2);
+  } catch (e) {}
+
+  let _vkInitDone = false;
   function _fetchVkUserId(attempt) {
-    if (_currentVkUserId > 0 || attempt > 20) return;
+    if (attempt > 25) return;
     if (window.vkBridge && typeof window.vkBridge.send === 'function') {
-       window.vkBridge.send('VKWebAppInit').catch(() => {});
-       window.vkBridge.send('VKWebAppGetUserInfo').then(u => {
-        if (u && u.id) {
-          _currentVkUserId = Number(u.id);
-          const lbl = document.getElementById('my-vk-id-lbl');
-          if (lbl) lbl.innerText = _currentVkUserId;
-        }
-      }).catch(() => {
-        setTimeout(() => _fetchVkUserId(attempt + 1), 400);
-      });
+      if (!_vkInitDone) {
+        _vkInitDone = true;
+        window.vkBridge.send('VKWebAppInit').catch(() => {});
+      }
+      window.vkBridge.send('VKWebAppGetUserInfo')
+        .then(u => {
+          if (u && u.id) _applyVkId(u.id);
+          else if (_currentVkUserId <= 0) setTimeout(() => _fetchVkUserId(attempt + 1), 400);
+        })
+        .catch(() => {
+          if (_currentVkUserId <= 0) setTimeout(() => _fetchVkUserId(attempt + 1), 400);
+        });
     } else {
       setTimeout(() => _fetchVkUserId(attempt + 1), 300);
     }
   }
   _fetchVkUserId(0);
-  try {
-    const urlUid = Number(new URLSearchParams(window.location.search).get('vk_user_id'));
-    if (urlUid > 0) {
-      _currentVkUserId = urlUid;
-      const lbl = document.getElementById('my-vk-id-lbl');
-      if (lbl) lbl.innerText = _currentVkUserId;
-    }
-  } catch (e) {}
 
   function redeemVipPromo() {
     const raw = (document.getElementById('vip-promo-input').value || '').trim();
