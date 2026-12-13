@@ -88,7 +88,6 @@
   <button id="mobile-dash-btn" type="button">⚡<br>РЫВОК</button>
 </div>
 <div id="main-menu" class="overlay">
-    <button type="button" onclick="openVkGroup()" title="Сообщество и Биржа чипов ВК" style="position:fixed; bottom:16px; right:16px; background:rgba(17,24,39,0.92); border:2px solid #0077ff; color:#fff; padding:7px 12px; border-radius:12px; cursor:pointer; display:flex; align-items:center; gap:7px; font-size:13px; font-weight:800; box-shadow:0 0 14px rgba(0,119,255,0.4); z-index:45;">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="#0077ff"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
     <span>Группа</span>
   </button>
@@ -98,7 +97,7 @@
     <button class="btn-play" onclick="startGame()">▶ В БОЙ</button>
     <button class="btn-menu" onclick="openModal('shop-modal')">🛒 АРСЕНАЛ И МАГАЗИН</button>
     <button class="btn-menu" style="border-color:#00f3ff;" onclick="openModal('collection-modal')">🧬 КОЛЛЕКЦИЯ И АУРЫ (<span id="menu-col-count">0</span>)</button>
-    <button class="btn-menu" style="border-color:#ff8800; color:#ffd700;" onclick="openModal('chips-modal')">🔌 БОЕВЫЕ ЧИПЫ И ОБМЕН (<span id="menu-chips-count">0</span>)</button>
+    <button class="btn-menu" style="border-color:#ff8800; color:#ffd700;" onclick="openModal('chips-modal')">🎁 БОЕВЫЕ ЧИПЫ И ПОДАРКИ (<span id="menu-chips-count">0</span>)</button>
     <button class="btn-menu" onclick="openModal('rank-modal')">🏆 РЕЙТИНГ ВЫЖИВШИХ</button>
     <button class="btn-menu btn-vip" onclick="openModal('donate-modal')">💎 VIP-КОНТРАКТЫ (Голоса ВК)</button>
 
@@ -108,6 +107,10 @@
     <input id="menu-vol-slider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
     <span id="menu-vol-pct" style="font-size:12px; font-weight:900; color:#00f3ff; min-width:36px;">100%</span>
   </div>
+  <button class="btn-menu" style="background:linear-gradient(135deg,#0077ff,#0055cc); border-color:#38bdf8; color:#fff; margin-top:4px;" onclick="openVkGroup()">
+  <span style="display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; background:#fff; color:#0077ff; border-radius:4px; font-weight:900; font-size:12px; margin-right:6px;">VK</span>
+  СООБЩЕСТВО ВК
+</button>
   <p style="color:#64748b; font-size:12px; margin-top:10px;">ПК: WASD / Стрелки, Пробел (Рывок), 1-2-3 (Скиллы), P (Пауза) • Телефон: джойстик и кнопка Рывок</p>
 </div>
 <div id="shop-modal" class="overlay" style="display:none;">
@@ -142,7 +145,7 @@
 <div id="chips-modal" class="overlay" style="display:none;">
   <div class="modal-box" style="border-color:#ff8800;">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-      <h2 style="color:#ff8800;">🔌 БОЕВЫЕ ЧИПЫ И ОБМЕН</h2>
+      <h2 style="color:#ff8800;">🎁 БОЕВЫЕ ЧИПЫ И ПОДАРКИ</h2>
       <span style="font-size:12px; color:#94a3b8;">Падают только с Боссов (3% / 12%)</span>
     </div>
     <h3 style="text-align:left; font-size:13px; color:#ffd700;">1. АКТИВНЫЕ СЛОТЫ (МАКС. 3 ЧИПА)</h3>
