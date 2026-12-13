@@ -2216,6 +2216,58 @@
     document.body.removeChild(a);
   }
   window.openVkGroup = openVkGroup;
+  let _currentVkUserId = 0;
+  if (window.vkBridge) {
+    window.vkBridge.send('VKWebAppGetUserInfo').then(u => {
+      if (u && u.id) {
+        _currentVkUserId = Number(u.id);
+        const lbl = document.getElementById('my-vk-id-lbl');
+        if (lbl) lbl.innerText = _currentVkUserId;
+      }
+    }).catch(() => {});
+  }
+
+  function redeemVipPromo() {
+    const raw = (document.getElementById('vip-promo-input').value || '').trim();
+    if (!raw.startsWith('CSVIP-') || !raw.includes('.')) { toast("❌ Неверный формат промокода!"); return; }
+    const dot = raw.lastIndexOf('.');
+    const b64 = raw.slice(6, dot), sig = raw.slice(dot + 1);
+    try {
+      const jsonStr = decodeURIComponent(escape(atob(b64)));
+      if (_signPayload('VIP_' + jsonStr) !== sig) { toast("❌ Поддельный или неверный промокод!"); return; }
+      const data = JSON.parse(jsonStr);
+      if (data.uid && Number(data.uid) !== _currentVkUserId) {
+        toast(`❌ Этот код выпущен для другого ID ВК (ваш ID: ${_currentVkUserId || 'не определён'})!`);
+        return;
+      }
+      if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Вы уже активировали этот промокод!"); return; }
+      save.usedTradeIds.push(data.tx);
+
+      const rewards = new Array();
+      if (data.vip) { save.noAds = true; rewards.push("💎 VIP без рекламы"); }
+      if (data.coins > 0) { save.bank += Number(data.coins); rewards.push(`+${Number(data.coins).toLocaleString()} ₵`); }
+      if (data.ship && !save.ships.includes(data.ship)) { save.ships.push(data.ship); rewards.push("🚀 Новый экзоскелет"); }
+      if (data.chip && save.chips.length < 80) {
+        const rar = CHIP_RARITIES[data.chip.r] || CHIP_RARITIES[0];
+        const extras = new Array();
+        for (let i = 0; i < rar.extra; i++) {
+          const subT = CHIP_TYPES[Math.floor(Math.random() * CHIP_TYPES.length)];
+          extras.push({ t: subT.id, v: (data.chip.r === 4 ? 6 : 4) + Math.floor(Math.random() * 5) });
+        }
+        save.chips.push({ uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: data.chip.r, t: data.chip.t, v: data.chip.v, ex: extras });
+        rewards.push(`🔌 ${rar.name} чип (+${data.chip.v}%)`);
+      }
+
+      document.getElementById('vip-promo-input').value = '';
+      persist();
+      if (typeof renderDonateModal === 'function') renderDonateModal();
+      playSfx('evo');
+      toast("🎉 НАГРАДА ПОЛУЧЕНА: " + (rewards.join(', ') || "Активировано!"));
+    } catch (e) {
+      toast("❌ Ошибка чтения промокода!");
+    }
+  }
+  window.redeemVipPromo = redeemVipPromo;
 
   syncAudioUI();
   updateMenuUI();
