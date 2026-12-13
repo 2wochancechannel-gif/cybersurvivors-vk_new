@@ -669,7 +669,7 @@
       }).join('');
 
       return `<div style="border:1px solid ${rar.color}; border-radius:12px; padding:10px; background:rgba(15,23,42,0.55);">
-        <div style="font-size:12px; font-weight:900; color:${rar.color}; text-align:left; margin-bottom:8px;">${tierIcons[rIdx]} ${rar.name.toUpperCase()} (${group.length} шт.) • Диапазон: +${rar.min}%..+${rar.max}%</div>
+        <div style="font-size:12px; font-weight:900; color:${rar.color}; text-align:left; margin-bottom:8px;">${tierIcons[rIdx]} ${rar.name.toUpperCase()} (${group.length} шт.) • Бонус: от +${rar.min}% до +${rar.max}%
         <div class="grid-cards">${cardsHtml}</div>
       </div>`;
     }).join('');
