@@ -91,18 +91,18 @@
   <div class="title-logo">CYBERSURVIVORS</div>
   <p style="color:#94a3b8; font-size:14px; font-weight:700;">ПРОТОКОЛ ВЫЖИВАНИЯ • КРЕДИТЫ: <span id="menu-bank" style="color:#00ff66;">0 ₵</span></p>
   <div class="menu-center">
-      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; background:#111827; border:2px solid #334155; padding:8px 14px; border-radius:14px; width:100%; max-width:330px;">
-    <button id="menu-mute-btn" type="button" onclick="toggleMute()" style="background:none; border:none; font-size:20px; cursor:pointer;">🔊</button>
-    <input id="menu-vol-slider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
-    <span id="menu-vol-pct" style="font-size:12px; font-weight:900; color:#00f3ff; min-width:36px;">100%</span>
-  </div>
     <button class="btn-play" onclick="startGame()">▶ В БОЙ</button>
     <button class="btn-menu" onclick="openModal('shop-modal')">🛒 АРСЕНАЛ И МАГАЗИН</button>
     <button class="btn-menu" style="border-color:#00f3ff;" onclick="openModal('collection-modal')">🧬 КОЛЛЕКЦИЯ И АУРЫ (<span id="menu-col-count">0</span>)</button>
     <button class="btn-menu" onclick="openModal('rank-modal')">🏆 РЕЙТИНГ ВЫЖИВШИХ</button>
     <button class="btn-menu btn-vip" onclick="openModal('donate-modal')">💎 VIP-КОНТРАКТЫ (Голоса ВК)</button>
   </div>
-  <p style="color:#64748b; font-size:12px; margin-top:12px;">ПК: WASD / Стрелки, Пробел (Рывок), 1-2-3 (Скиллы), P (Пауза) • Телефон: джойстик и кнопка Рывок</p>
+  <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-top:12px; background:#111827; border:2px solid #334155; padding:8px 14px; border-radius:14px; width:100%; max-width:330px;">
+    <button id="menu-mute-btn" type="button" onclick="toggleMute()" style="background:none; border:none; font-size:20px; cursor:pointer;">🔊</button>
+    <input id="menu-vol-slider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
+    <span id="menu-vol-pct" style="font-size:12px; font-weight:900; color:#00f3ff; min-width:36px;">100%</span>
+  </div>
+  <p style="color:#64748b; font-size:12px; margin-top:10px;">ПК: WASD / Стрелки, Пробел (Рывок), 1-2-3 (Скиллы), P (Пауза) • Телефон: джойстик и кнопка Рывок</p>
 </div>
 <div id="shop-modal" class="overlay" style="display:none;">
   <div class="modal-box">
@@ -161,23 +161,30 @@
       <div class="card"><h3 style="color:#00ff66;">🥈 Дрон «Искра»</h3><p style="font-size:12px; color:#94a3b8;"><b>+8,500 ₵</b> + личный <b>Боевой Дрон</b> во всех боях навсегда!</p><button class="btn-sm" onclick="buyVkPack('pack_100', 100)">14 голосов</button></div>
       <div class="card" style="border-color:#ffd700;"><h3 style="color:#ffd700;">🥇 Чип «Х2 Прогресс»</h3><p style="font-size:12px; color:#cbd5e0;"><b>+18,000 ₵</b> + постоянный <b>Х2 множитель</b> добычи кредитов и опыта!</p><button class="btn-sm btn-gold" onclick="buyVkPack('pack_200', 200)">28 голосов</button></div>
       <div class="card" style="border-color:#ff007f;"><h3 style="color:#ff007f;">💎 Элитный Фонд</h3><p style="font-size:12px; color:#cbd5e0;"><b>+45,000 ₵</b> + <b>Золотой Дрон</b> + <b>Х2 Прогресс</b> навсегда!</p><button class="btn-sm btn-vip" onclick="buyVkPack('pack_300', 300)">42 голоса</button></div>
-            <div class="card" id="noads-card" style="border-color:#00ff66; background:linear-gradient(160deg,#0b291e,#161f33); box-shadow:0 0 16px rgba(0,255,102,0.22);">
+      <div class="card" id="noads-card" style="border-color:#00ff66; background:linear-gradient(160deg,#0b291e,#161f33); box-shadow:0 0 16px rgba(0,255,102,0.22);">
         <h3 style="color:#00ff66;">🚫 VIP: Без рекламы</h3>
         <p style="font-size:12px; color:#cbd5e0;">Навсегда отключает <b>всю рекламу</b> в игре и даёт <b>мгновенное возрождение</b> без роликов!</p>
         <button id="noads-buy-btn" class="btn-sm" style="background:linear-gradient(135deg,#00ff66,#10b981); color:#05080f;" onclick="buyVkPack('pack_noads', 'noads')">78 голосов</button>
       </div>
+    </div>
     <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ ЗАКРЫТЬ</button>
   </div>
 </div>
 <div id="lvlup-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:650px; border-color:#00f3ff;"><h2 style="color:#ffd700;">⚡ НОВЫЙ УРОВЕНЬ! ВЫБЕРИТЕ МОДУЛЬ:</h2><div class="grid-cards" id="lvlup-choices"></div></div></div>
-  <div style="display:flex; align-items:center; gap:10px; background:#161f33; border:1px solid #334155; padding:8px 12px; border-radius:12px;">
-    <button id="pause-mute-btn" type="button" onclick="toggleMute()" style="background:none; border:none; font-size:20px; cursor:pointer;">🔊</button>
-    <input id="pause-vol-slider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
-    <span id="pause-vol-pct" style="font-size:12px; font-weight:900; color:#00f3ff; min-width:36px;">100%</span>
+<div id="pause-modal" class="overlay" style="display:none;">
+  <div class="modal-box" style="max-width:380px; border-color:#00f3ff;">
+    <h2 style="color:#00f3ff; font-size:28px;">⏸ ПАУЗА</h2>
+    <p style="font-size:13px; color:#94a3b8;">Бой приостановлен. Текущий прогресс сохранён.</p>
+    <div style="display:flex; align-items:center; gap:10px; background:#161f33; border:1px solid #334155; padding:8px 12px; border-radius:12px;">
+      <button id="pause-mute-btn" type="button" onclick="toggleMute()" style="background:none; border:none; font-size:20px; cursor:pointer;">🔊</button>
+      <input id="pause-vol-slider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
+      <span id="pause-vol-pct" style="font-size:12px; font-weight:900; color:#00f3ff; min-width:36px;">100%</span>
+    </div>
+    <button class="btn-play" style="font-size:18px; padding:13px 20px;" onclick="togglePause()">▶ ПРОДОЛЖИТЬ</button>
+    <button class="btn-menu" style="font-size:15px; padding:12px 18px;" onclick="document.getElementById('pause-modal').style.display='none'; returnToMenuWithAd();">🏠 ВЫЙТИ В МЕНЮ</button>
   </div>
-<div id="pause-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:380px; border-color:#00f3ff;"><h2 style="color:#00f3ff; font-size:28px;">⏸ ПАУЗА</h2><p style="font-size:13px; color:#94a3b8;">Бой приостановлен. Текущий прогресс сохранён.</p><button class="btn-play" style="font-size:18px; padding:13px 20px;" onclick="togglePause()">▶ ПРОДОЛЖИТЬ</button><button class="btn-menu" style="font-size:15px; padding:12px 18px;" onclick="document.getElementById('pause-modal').style.display='none'; returnToMenuWithAd();">🏠 ВЫЙТИ В МЕНЮ</button></div></div>
-<div id="gameover-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:460px; border-color:#ff0055;"><h2 style="color:#ff0055; font-size:30px;">СИГНАЛ ПОТЕРЯН</h2><p id="go-stats" style="font-size:16px; color:#cbd5e0; line-height:1.6;"></p><button id="revive-btn" class="btn-play" style="background:linear-gradient(135deg,#f59e0b,#d97706); font-size:18px; padding:13px 20px;" onclick="watchVkRevive()">🎬 ВОЗРОДИТЬСЯ (Реклама)</button><button class="btn-menu" style="font-size:16px; padding:13px 20px;" onclick="returnToMenuWithAd()">🏠 В ГЛАВНОЕ МЕНЮ</button></div></div>
 </div>
+<div id="gameover-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:460px; border-color:#ff0055;"><h2 style="color:#ff0055; font-size:30px;">СИГНАЛ ПОТЕРЯН</h2><p id="go-stats" style="font-size:16px; color:#cbd5e0; line-height:1.6;"></p><button id="revive-btn" class="btn-play" style="background:linear-gradient(135deg,#f59e0b,#d97706); font-size:18px; padding:13px 20px;" onclick="watchVkRevive()">🎬 ВОЗРОДИТЬСЯ (Реклама)</button><button class="btn-menu" style="font-size:16px; padding:13px 20px;" onclick="returnToMenuWithAd()">🏠 В ГЛАВНОЕ МЕНЮ</button></div></div>
 <script>
 (function() {
   'use strict';
@@ -237,7 +244,7 @@
       e.preventDefault();
     }
   });
-    let audioCtx = null, lastShootSfx = 0, lastHitSfx = 0, lastGemSfx = 0;
+  let audioCtx = null, lastShootSfx = 0, lastHitSfx = 0, lastGemSfx = 0;
   let sfxVolume = parseFloat(localStorage.getItem('cs_sfx_vol') ?? '1');
   let sfxMuted = localStorage.getItem('cs_sfx_mute') === '1';
 
@@ -456,12 +463,14 @@
     const totalCol = Object.values(save.col || {}).reduce((a, b) => a + b, 0);
     const elCol = document.getElementById('menu-col-count');
     if (elCol) elCol.innerText = totalCol;
-        const noAdsBtn = document.getElementById('noads-buy-btn');
+
+    const noAdsBtn = document.getElementById('noads-buy-btn');
     if (noAdsBtn && save.noAds) {
       noAdsBtn.disabled = true;
       noAdsBtn.style.background = '#1e293b';
       noAdsBtn.style.color = '#00ff66';
       noAdsBtn.innerText = '✓ VIP АКТИВЕН (БЕЗ РЕКЛАМЫ)';
+    }
   }
 
   function openModal(id) {
@@ -535,7 +544,7 @@
     document.getElementById('lb-list').innerHTML = all.map((r, i) => `<div class="lb-row ${r.isMe ? 'me' : ''}"><span>#${i + 1} ${r.name}</span><span style="color:#00f3ff;">⏱️ ${String(Math.floor(r.sec / 60)).padStart(2, '0')}:${String(r.sec % 60).padStart(2, '0')} • 💀 ${r.kills}</span></div>`).join('');
   }
 
-    let _lastOrderGrantTime = 0;
+  let _lastOrderGrantTime = 0;
 
   function grantDonate(amt) {
     const now = Date.now();
@@ -746,7 +755,7 @@
     requestAnimationFrame(gameLoop);
   }
 
-    function watchVkRevive() {
+  function watchVkRevive() {
     if (reviveUsed) return;
     reviveUsed = true;
     reviveDone = false;
@@ -770,7 +779,7 @@
 
   function returnToMenuWithAd() {
     if (!save.noAds) {
-    sendVkEvent('VKWebAppShowNativeAds', { ad_format: 'interstitial' });
+      sendVkEvent('VKWebAppShowNativeAds', { ad_format: 'interstitial' });
     }
     const realMaxSec = Math.floor((performance.now() - _realStartTime) / 1000) + 5;
     if (secElapsed > realMaxSec) secElapsed = Math.max(0, realMaxSec);
@@ -1672,8 +1681,8 @@
   window.returnToMenuWithAd = returnToMenuWithAd;
   window.toggleMute = toggleMute;
   window.setVolume = setVolume;
-  syncAudioUI();
 
+  syncAudioUI();
   updateMenuUI();
 })();
 </script>
