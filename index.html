@@ -564,11 +564,68 @@
     return cnt >= 200 ? 3 : (cnt >= 100 ? 2 : (cnt >= 50 ? 1 : 0));
   }
 
+    function _syncToVkCloud() {
+    if (!window.vkBridge) return;
+    try {
+      const raw = localStorage.getItem('cybersurv_vk_sec_v5') || '';
+      if (!raw) return;
+      const chunkSize = 3500;
+      const chunks = Math.ceil(raw.length / chunkSize);
+      window.vkBridge.send('VKWebAppStorageSet', { key: 'cs_meta', value: String(chunks) }).catch(() => {});
+      for (let i = 0; i < chunks; i++) {
+        window.vkBridge.send('VKWebAppStorageSet', {
+          key: 'cs_part_' + i,
+          value: raw.slice(i * chunkSize, (i + 1) * chunkSize)
+        }).catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  function _loadFromVkCloud() {
+    if (!window.vkBridge) return;
+    window.vkBridge.send('VKWebAppStorageGet', { keys: new Array('cs_meta', 'cs_part_0', 'cs_part_1', 'cs_part_2', 'cs_part_3') })
+      .then(data => {
+        if (!data || !data.keys) return;
+        const map = {};
+        data.keys.forEach(item => { map[item.key] = item.value; });
+        const count = parseInt(map['cs_meta'] || '0', 10);
+        if (!count || count < 1) {
+          if (localStorage.getItem('cybersurv_vk_sec_v5')) _syncToVkCloud();
+          return;
+        }
+        let fullRaw = '';
+        for (let i = 0; i < count; i++) fullRaw += (map['cs_part_' + i] || '');
+        if (!fullRaw) return;
+
+        const parsed = JSON.parse(fullRaw);
+        if (!parsed || !parsed.d || !parsed.s) return;
+        const jsonStr = decodeURIComponent(escape(atob(parsed.d)));
+        if (_signPayload(jsonStr) !== parsed.s) return;
+        const cloudSave = JSON.parse(jsonStr);
+
+        // Применяем облачное сохранение, если в нём больше прогресса/покупок или локально пусто
+        const cloudScore = (cloudSave.bank || 0) + (cloudSave.bestSec || 0) * 10 + ((cloudSave.chips || new Array()).length) * 500 + (cloudSave.noAds ? 50000 : 0);
+        const localScore = (save.bank || 0) + (save.bestSec || 0) * 10 + ((save.chips || new Array()).length) * 500 + (save.noAds ? 50000 : 0);
+        if (cloudScore >= localScore) {
+          Object.assign(save, cloudSave);
+          save.bank = cloudSave.bank || 0;
+          localStorage.setItem('cybersurv_vk_sec_v5', fullRaw);
+          updateMenuUI();
+        } else {
+          _syncToVkCloud();
+        }
+      })
+      .catch(() => {});
+  }
+
   function persist() {
     const plainCopy = Object.assign({}, save, { bank: save.bank });
     _secureSave('cybersurv_vk_sec_v5', plainCopy);
     updateMenuUI();
+    _syncToVkCloud();
   }
+
+  setTimeout(_loadFromVkCloud, 600);
 
   function toast(txt) { const t = document.getElementById('toast'); t.innerText = txt; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4000); }
 
