@@ -745,10 +745,14 @@
     requestAnimationFrame(gameLoop);
   }
 
-  function watchVkRevive() {
+    function watchVkRevive() {
     if (reviveUsed) return;
     reviveUsed = true;
     reviveDone = false;
+    if (save.noAds) {
+      finishReviveAfterAd();
+      return;
+    }
     playing = false; paused = true;
     document.getElementById('revive-btn').disabled = true;
     document.getElementById('revive-btn').innerText = "⏳ ЗАГРУЗКА РЕКЛАМЫ...";
