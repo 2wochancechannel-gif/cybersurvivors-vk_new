@@ -2130,6 +2130,17 @@
   window.returnToMenuWithAd = returnToMenuWithAd;
   window.toggleMute = toggleMute;
   window.setVolume = setVolume;
+  function openVkGroup() {
+    const url = 'https://vk.com' + '/cybersurvivors';
+    const w = window.open('about:blank', '_blank', 'noopener,noreferrer');
+    if (w) {
+      w.opener = null;
+      w.location.href = url;
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  }
+  window.openVkGroup = openVkGroup;
 
   syncAudioUI();
   updateMenuUI();
