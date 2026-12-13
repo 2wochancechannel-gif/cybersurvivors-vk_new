@@ -326,7 +326,7 @@ function updateMenuUI() {
 function openModal(id) {
   closeModals();
   if (id === 'rank-modal') {
-    if (window.vkBridge && window.parent !== window) {
+    if (window.vkBridge) {
       window.vkBridge.send('VKWebAppShowLeaderBoardBox', { user_result: save.bestSec || 0 })
         .catch(() => { renderLeaderboard(); document.getElementById('rank-modal').style.display = 'flex'; });
       return;
