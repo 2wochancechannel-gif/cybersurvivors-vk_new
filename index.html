@@ -295,6 +295,8 @@
 
       const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.connect(gain); gain.connect(audioCtx.destination);
+      const origSet = gain.gain.setValueAtTime.bind(gain.gain);
+      gain.gain.setValueAtTime = (v, t) => origSet(v * sfxVolume, t);
 
       if (type === 'shoot') {
         osc.type = 'sawtooth'; osc.frequency.setValueAtTime(760, now); osc.frequency.exponentialRampToValueAtTime(190, now + 0.07);
