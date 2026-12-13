@@ -757,6 +757,51 @@
     persist(); renderChipsModal();
     toast(`♻️ Чип разобран: +${rar.scrap.toLocaleString()} ₵`);
   }
+    function fuseChips(uid) {
+    const base = save.chips.find(x => x.uid === uid);
+    if (!base) return;
+    const rar = CHIP_RARITIES[base.r] || CHIP_RARITIES[0];
+    const isMaxRoll = base.v >= rar.max;
+    if (isMaxRoll && base.r >= 4) return;
+
+    const fuseReq = new Array(5, 4, 3, 2, 2);
+    const need = fuseReq[base.r] || 3;
+    const candidates = save.chips.filter(x => x.r === base.r && x.t === base.t && x.v === base.v && x.uid !== base.uid);
+    if (candidates.length < need - 1) {
+      toast(`⚠️ Нужно ${need} одинаковых чипа (+${base.v}%)!`);
+      return;
+    }
+
+    candidates.sort((a, b) => (save.equippedChips.includes(a.uid) ? 1 : 0) - (save.equippedChips.includes(b.uid) ? 1 : 0));
+    const burnUids = new Array(base.uid);
+    for (let i = 0; i < need - 1; i++) burnUids.push(candidates[i].uid);
+
+    const wasEquippedIdx = save.equippedChips.findIndex(id => burnUids.includes(id));
+    save.equippedChips = save.equippedChips.filter(id => !burnUids.includes(id));
+    save.chips = save.chips.filter(x => !burnUids.includes(x.uid));
+
+    let newChip;
+    if (isMaxRoll) {
+      const nextRar = CHIP_RARITIES[base.r + 1];
+      const extras = new Array();
+      for (let i = 0; i < nextRar.extra; i++) {
+        const subT = CHIP_TYPES[Math.floor(Math.random() * CHIP_TYPES.length)];
+        const subV = (base.r + 1 === 4 ? 6 : 4) + Math.floor(Math.random() * 5);
+        extras.push({ t: subT.id, v: subV });
+      }
+      newChip = { uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: base.r + 1, t: base.t, v: nextRar.min, ex: extras };
+      toast(`🌟 ЭВОЛЮЦИЯ (${need} шт.): ПОЛУЧЕН ${nextRar.name.toUpperCase()} (+${newChip.v}%)!`);
+    } else {
+      newChip = { uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: base.r, t: base.t, v: Math.min(rar.max, base.v + 1), ex: base.ex || new Array() };
+      toast(`⚗️ СИНТЕЗ (${need} шт.): СИЛА ЧИПА ПОВЫШЕНА ДО +${newChip.v}%!`);
+    }
+
+    save.chips.push(newChip);
+    if (wasEquippedIdx !== -1 && save.equippedChips.length < 3) save.equippedChips.push(newChip.uid);
+    playSfx('evo');
+    persist();
+    renderChipsModal();
+  }
 
   function exportChipTrade(uid) {
     const idx = save.chips.findIndex(x => x.uid === uid);
