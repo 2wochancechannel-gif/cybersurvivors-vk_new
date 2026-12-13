@@ -534,22 +534,65 @@
     document.getElementById('lb-list').innerHTML = all.map((r, i) => `<div class="lb-row ${r.isMe ? 'me' : ''}"><span>#${i + 1} ${r.name}</span><span style="color:#00f3ff;">⏱️ ${String(Math.floor(r.sec / 60)).padStart(2, '0')}:${String(r.sec % 60).padStart(2, '0')} • 💀 ${r.kills}</span></div>`).join('');
   }
 
+    let _lastOrderGrantTime = 0;
+
   function grantDonate(amt) {
+    const now = Date.now();
+    if (now - _lastOrderGrantTime < 1500) return;
+    _lastOrderGrantTime = now;
+
     closeModals();
-    if (amt >= 300) { save.bank += 45000; save.drone = true; save.x2 = true; save.vip = true; toast("💎 ЭЛИТНЫЙ ФОНД: +45,000 ₵ + ЗОЛОТОЙ ДРОН + Х2!"); }
-    else if (amt >= 200) { save.bank += 18000; save.x2 = true; toast("🥇 ЧИП Х2 ПРОГРЕСС: +18,000 ₵ И Х2 ДОБЫЧА!"); }
-    else if (amt >= 100) { save.bank += 8500; save.drone = true; toast("🥈 ДРОН «ИСКРА» АКТИВИРОВАН (+8,500 ₵)!"); }
-    else { save.bank += 3000; tempMagnet = true; toast("🥉 ПАКЕТ РАЗВЕДЧИКА: +3,000 ₵ + МАГНИТ!"); }
+    if (amt === 'noads') {
+      save.noAds = true;
+      save.vip = true;
+      toast("🚫 VIP БЕЗ РЕКЛАМЫ АКТИВИРОВАН НАВСЕГДА! ВОСКРЕШЕНИЕ — МГНОВЕННО!");
+    } else if (amt >= 300) {
+      save.bank += 45000; save.drone = true; save.x2 = true; save.vip = true;
+      toast("💎 ЭЛИТНЫЙ ФОНД: +45,000 ₵ + ЗОЛОТОЙ ДРОН + Х2!");
+    } else if (amt >= 200) {
+      save.bank += 18000; save.x2 = true;
+      toast("🥇 ЧИП Х2 ПРОГРЕСС: +18,000 ₵ И Х2 ДОБЫЧА!");
+    } else if (amt >= 100) {
+      save.bank += 8500; save.drone = true;
+      toast("🥈 ДРОН «ИСКРА» АКТИВИРОВАН (+8,500 ₵)!");
+    } else {
+      save.bank += 3000; tempMagnet = true;
+      toast("🥉 ПАКЕТ РАЗВЕДЧИКА: +3,000 ₵ + МАГНИТ!");
+    }
     persist();
   }
-  function buyVkPack(itemId, amountEquiv) {
-    sendVkEvent('VKWebAppShowOrderBox', { type: 'item', item: itemId });
-    if (window.parent === window && !window.AndroidBridge && !(window.webkit && window.webkit.messageHandlers)) grantDonate(amountEquiv);
+
+  function resolveItemReward(itemId) {
+    if (itemId === 'pack_noads') grantDonate('noads');
+    else if (itemId === 'pack_300') grantDonate(300);
+    else if (itemId === 'pack_200') grantDonate(200);
+    else if (itemId === 'pack_100') grantDonate(100);
+    else grantDonate(50);
   }
+
+  function buyVkPack(itemId, amountEquiv) {
+    if (itemId === 'pack_noads' && save.noAds) return;
+
+    if (window.vkBridge) {
+      window.vkBridge.send('VKWebAppShowOrderBox', { type: 'item', item: itemId })
+        .then(data => {
+          if (data && (data.success === true || data.status === 'charged')) {
+            resolveItemReward(itemId);
+          }
+        })
+        .catch(() => {});
+    } else {
+      sendVkEvent('VKWebAppShowOrderBox', { type: 'item', item: itemId });
+    }
+
+    if (window.parent === window && !window.AndroidBridge && !(window.webkit && window.webkit.messageHandlers)) {
+      grantDonate(amountEquiv);
+    }
+  }
+
   window.addEventListener('message', e => {
     if (e.data && e.data.type === 'VKWebAppShowOrderBoxResult' && e.data.data && e.data.data.success) {
-      const item = e.data.data.item || '';
-      grantDonate(item === 'pack_300' ? 300 : (item === 'pack_200' ? 200 : (item === 'pack_100' ? 100 : 50)));
+      resolveItemReward(e.data.data.item || '');
     }
   });
 
