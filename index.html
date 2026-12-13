@@ -9,8 +9,7 @@
     var s = document.createElement('script');
     s.src = 'https://cdn.jsdelivr.' + 'net/npm/@vkontakte/' + 'vk-bridge/dist/browser.min.js';
     s.onload = function() {
-      if (window.vkBridge) window.vkBridge.send('VKW
-ebAppInit').catch(function() {});
+      if (window.vkBridge) window.vkBridge.send('VKWebAppInit').catch(function() {});
     };
     document.head.appendChild(s);
   })();
@@ -19,32 +18,26 @@ ebAppInit').catch(function() {});
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; user-select: none; -webkit-user-select: none; }
   body { background: #06080f; color: #fff; overflow: hidden; height: 100vh; width: 100vw; }
   canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
-  #hud { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); display: none; gap: 6px; flex-wrap: wrap; justify-content: center; z-index: 
-20; width: 96vw; pointer-events: none; }
+  #hud { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); display: none; gap: 6px; flex-wrap: wrap; justify-content: center; z-index: 20; width: 96vw; pointer-events: none; }
   .pill { background: rgba(17, 24, 39, 0.88); border: 2px solid #1e293b; padding: 5px 11px; border-radius: 12px; font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
   #xp-bar-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 8px; background: #111827; z-index: 25; display: none; }
   #xp-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #00f3ff, #00ff66); transition: width 0.15s; }
-  #boss-bar-wrap { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); width: min(520px, 90vw); display: none; flex-direction: 
-column; gap: 4px; z-index: 22; pointer-events: none; text-align: center; }
+  #boss-bar-wrap { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); width: min(520px, 90vw); display: none; flex-direction: column; gap: 4px; z-index: 22; pointer-events: none; text-align: center; }
   #boss-bar-bg { width: 100%; height: 14px; background: #1e293b; border: 2px solid #ff007f; border-radius: 8px; overflow: hidden; }
   #boss-bar-fill { width: 100%; height: 100%; background: linear-gradient(90deg, #ff0055, #ffd700); transition: width 0.1s; }
   #skills-bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: none; gap: 8px; z-index: 25; align-items: center; }
-  .skill-btn { background: rgba(15, 23, 42, 0.92); border: 2px solid #334155; color: #64748b; padding: 8px 12px; border-radius: 14px; font-size: 12px; font-weight: 900; cursor: not-allowed; 
-display: flex; flex-direction: column; align-items: center; min-width: 96px; transition: 0.15s; }
+  .skill-btn { background: rgba(15, 23, 42, 0.92); border: 2px solid #334155; color: #64748b; padding: 8px 12px; border-radius: 14px; font-size: 12px; font-weight: 900; cursor: not-allowed; display: flex; flex-direction: column; align-items: center; min-width: 96px; transition: 0.15s; }
   .skill-btn.ready { border-color: #00f3ff; color: #fff; cursor: pointer; box-shadow: 0 0 14px rgba(0, 243, 255, 0.45); background: linear-gradient(180deg, #132a46, #0f172a); }
   .skill-btn.ready.ult { border-color: #ffd700; box-shadow: 0 0 16px rgba(255, 215, 0, 0.55); }
   .overlay { position: fixed; inset: 0; background: rgba(6, 8, 15, 0.88); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 40; padding: 14px; text-align: center; overflow-y: auto; }
-  .title-logo { font-size: clamp(28px, 6vw, 52px); font-weight: 900; 
-letter-spacing: 2px; background: linear-gradient(90deg, #00f3ff, #ff007f, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; text-transform: uppercase; }
+  .title-logo { font-size: clamp(28px, 6vw, 52px); font-weight: 900; letter-spacing: 2px; background: linear-gradient(90deg, #00f3ff, #ff007f, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px; text-transform: uppercase; }
   .menu-center { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 330px; margin-top: 14px; }
   .btn-play { background: linear-gradient(135deg, #00f3ff, #0077ff); color: #05080f; border: none; padding: 15px 22px; border-radius: 16px; font-size: 20px; font-weight: 900; cursor: pointer; box-shadow: 0 0 22px rgba(0, 243, 255, 0.4); }
-  .btn-menu { background: #111827; color: #fff; border: 2px solid #334155; padding: 12px 18px; border-radius: 
-14px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-menu { background: #111827; color: #fff; border: 2px solid #334155; padding: 12px 18px; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .btn-vip { background: linear-gradient(135deg, #ec4899, #8b5cf6); border: 2px solid #f472b6; color: #fff; }
   .modal-box { background: #0f1626; border: 2px solid #1e293b; border-radius: 20px; padding: 16px; max-width: 820px; width: 100%; max-height: 88vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
   .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
-  .card { background: #161f33; border: 2px solid #283548; border-radius: 
-14px; padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; text-align: center; }
+  .card { background: #161f33; border: 2px solid #283548; border-radius: 14px; padding: 11px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px; text-align: center; }
   .card.selected { border-color: #00ff66; }
   .card.evo { background: linear-gradient(160deg, #27123b, #161f33); border-color: #ffd700; box-shadow: 0 0 14px rgba(255, 215, 0, 0.25); }
   .btn-sm { background: linear-gradient(135deg, #00f3ff, #0077ff); color: #05080f; border: none; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 900; cursor: pointer; width: 100%; }
@@ -54,16 +47,13 @@ letter-spacing: 2px; background: linear-gradient(90deg, #00f3ff, #ff007f, #ffd70
   .lb-row.me { border-color: #00f3ff; background: #13253a; }
   .col-prog-wrap { width: 100%; height: 7px; background: #0b1120; border-radius: 6px; overflow: hidden; border: 1px solid #283548; }
   .col-prog-fill { height: 100%; transition: width 0.2s; }
-  .col-tiers { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: 
-#64748b; }
+  .col-tiers { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: #64748b; }
   .col-tiers span.unlocked { color: #00ff66; }
   #toast { position: fixed; top: 82px; left: 50%; transform: translateX(-50%); background: linear-gradient(90deg, #ff007f, #ffd700); color: #000; padding: 9px 22px; border-radius: 30px; font-weight: 900; font-size: 13px; z-index: 80; display: none; white-space: nowrap; }
   #mobile-controls { position: fixed; inset: 0; pointer-events: none; z-index: 30; display: none; }
-  #joy-zone { position: fixed; bottom: 22px; left: 22px; width: 124px; height: 124px; border-radius: 50%; background: rgba(15, 23, 42, 0.45); border: 2px solid rgba(0, 243, 255, 0.35); pointer-events: auto; 
-touch-action: none; display: flex; align-items: center; justify-content: center; }
+  #joy-zone { position: fixed; bottom: 22px; left: 22px; width: 124px; height: 124px; border-radius: 50%; background: rgba(15, 23, 42, 0.45); border: 2px solid rgba(0, 243, 255, 0.35); pointer-events: auto; touch-action: none; display: flex; align-items: center; justify-content: center; }
   #joy-knob { width: 48px; height: 48px; border-radius: 50%; background: radial-gradient(circle, #00f3ff, #0077ff); box-shadow: 0 0 14px rgba(0, 243, 255, 0.7); transform: translate(0px, 0px); pointer-events: none; }
-  #mobile-dash-btn { position: fixed; bottom: 34px; right: 24px; width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(135deg, #00f3ff, #0077ff); border: 3px solid #fff; color: #05080f; font-weight: 900; font-size: 13px; pointer-events: auto; touch-action: none; box-shadow: 0 0 18px rgba(0, 243, 255, 0.55); display: flex; flex-direction: column; align-items: center; justify-content: 
-center; z-index: 32; }
+  #mobile-dash-btn { position: fixed; bottom: 34px; right: 24px; width: 88px; height: 88px; border-radius: 50%; background: linear-gradient(135deg, #00f3ff, #0077ff); border: 3px solid #fff; color: #05080f; font-weight: 900; font-size: 13px; pointer-events: auto; touch-action: none; box-shadow: 0 0 18px rgba(0, 243, 255, 0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 32; }
   #mobile-dash-btn.cd { background: rgba(15, 23, 42, 0.85); border-color: #334155; color: #64748b; box-shadow: none; }
   @media (orientation: portrait) and (max-width: 850px) {
     #skills-bar { bottom: 156px; gap: 6px; }
@@ -81,16 +71,14 @@ center; z-index: 32; }
 <div id="hud">
   <button id="hud-mute-btn" class="pill" style="cursor:pointer; pointer-events:auto; border-color:#00f3ff; color:#fff;" onclick="toggleMute()">🔊</button>
   <div class="pill">❤️ <span id="hud-hp" style="color:#ff007f;">100/100</span></div>
-  <div class="pill">⏱️ <span id="hud-time" 
-style="color:#00f3ff;">00:00</span></div>
+  <div class="pill">⏱️ <span id="hud-time" style="color:#00f3ff;">00:00</span></div>
   <div class="pill">⭐ Ур. <span id="hud-lvl" style="color:#ffd700;">1</span></div>
   <div class="pill">💀 <span id="hud-kills">0</span></div>
   <div class="pill">₵ <span id="hud-coins" style="color:#00ff66;">0</span></div>
   <button class="pill" style="cursor:pointer; pointer-events:auto; border-color:#00f3ff; color:#fff;" onclick="togglePause()">⏸</button>
 </div>
 <div id="skills-bar">
-  <button id="sk-1" class="skill-btn" onclick="useSkill(1)"><span>⚡ [1] ЭМИ</span><span id="sk1-txt" 
-style="font-size:10px;">0/250⚡</span></button>
+  <button id="sk-1" class="skill-btn" onclick="useSkill(1)"><span>⚡ [1] ЭМИ</span><span id="sk1-txt" style="font-size:10px;">0/250⚡</span></button>
   <button id="sk-2" class="skill-btn" onclick="useSkill(2)"><span>☄️ [2] ЛУЧ</span><span id="sk2-txt" style="font-size:10px;">0/550⚡</span></button>
   <button id="sk-3" class="skill-btn" onclick="useSkill(3)"><span>🔥 [3] УЛЬТА</span><span id="sk3-txt" style="font-size:10px;">0/1000⚡</span></button>
 </div>
@@ -100,8 +88,7 @@ style="font-size:10px;">0/250⚡</span></button>
   <button id="mobile-dash-btn" type="button">⚡<br>РЫВОК</button>
 </div>
 <div id="main-menu" class="overlay">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0077ff"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 
-9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#0077ff"><path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/></svg>
     <span>Группа</span>
   </button>
   <div class="title-logo">CYBERSURVIVORS</div>
@@ -138,8 +125,7 @@ style="font-size:10px;">0/250⚡</span></button>
     <div class="grid-cards" id="implants-grid"></div>
     <h3 style="text-align:left; font-size:14px; color:#ffd700;">3. ПЛАНЕТЫ И ЛОКАЦИИ (ФОН, ЭФФЕКТЫ АРЕНЫ И БОНУСЫ)</h3>
     <div class="grid-cards" id="planets-grid"></div>
-    <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В 
-МЕНЮ</button>
+    <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В МЕНЮ</button>
   </div>
 </div>
 <div id="collection-modal" class="overlay" style="display:none;">
@@ -148,14 +134,12 @@ style="font-size:10px;">0/250⚡</span></button>
       <h2 style="color:#00f3ff;">🧬 КОЛЛЕКЦИЯ ТРОФЕЕВ</h2>
       <span style="font-size:13px; font-weight:900; color:#ffd700;">Активный эффект: <span id="active-aura-label">Нет</span></span>
     </div>
-    <p style="font-size:12px; 
-color:#94a3b8; text-align:left;">Редкие артефакты падают с врагов, у энерго-маяков и с боссов! Накопив <b>50</b>, <b>100</b> и <b>200 шт.</b> одного вида, вы откроете визуальные эффекты и свечения для вашего корабля.</p>
+    <p style="font-size:12px; color:#94a3b8; text-align:left;">Редкие артефакты падают с врагов, у энерго-маяков и с боссов! Накопив <b>50</b>, <b>100</b> и <b>200 шт.</b> одного вида, вы откроете визуальные эффекты и свечения для вашего корабля.</p>
     <div style="display:flex; justify-content:flex-end;">
       <button class="btn-sm" style="width:auto; padding:6px 14px; background:#334155; color:#fff;" onclick="selectAura(null)">Отключить ауру</button>
     </div>
     <div class="grid-cards" id="collection-grid"></div>
-    <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В 
-МЕНЮ</button>
+    <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В МЕНЮ</button>
   </div>
 </div>
 <div id="chips-modal" class="overlay" style="display:none;">
@@ -164,20 +148,17 @@ color:#94a3b8; text-align:left;">Редкие артефакты падают с
       <h2 style="color:#ff8800;">🎁 БОЕВЫЕ ЧИПЫ И ПОДАРКИ</h2>
       <span style="font-size:12px; color:#94a3b8;">Падают только с Боссов (3% / 12%)</span>
     </div>
-    <h3 style="text-align:left; font-size:13px; color:#ffd700;">1. АКТИВНЫЕ СЛОТЫ (МАКС. 3 ЧИПА)</
-h3>
+    <h3 style="text-align:left; font-size:13px; color:#ffd700;">1. АКТИВНЫЕ СЛОТЫ (МАКС. 3 ЧИПА)</h3>
     <div class="grid-cards" id="equipped-chips-grid"></div>
     <div style="background:#161f33; border:1px solid #334155; border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px;">
       <div style="font-size:12px; font-weight:800; color:#00f3ff; text-align:left;">📥 ВСТАВИТЬ КОД ПОДАРКА (CSGIFT), ПРЕДЛОЖЕНИЯ (CSOFFER) ИЛИ КЛЮЧА (CSKEY):</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <input id="chip-redeem-input" type="text" placeholder="Вставьте код CSGIFT-... / CSOFFER-... / CSKEY-..." style="flex:1; min-width:180px; 
-background:#0b1120; border:1px solid #475569; color:#fff; padding:8px 10px; border-radius:8px; font-size:12px; font-weight:700;">
+        <input id="chip-redeem-input" type="text" placeholder="Вставьте код CSGIFT-... / CSOFFER-... / CSKEY-..." style="flex:1; min-width:180px; background:#0b1120; border:1px solid #475569; color:#fff; padding:8px 10px; border-radius:8px; font-size:12px; font-weight:700;">
         <button class="btn-sm btn-gold" style="width:auto; padding:8px 14px;" onclick="redeemChipCode()">ПРИМЕНИТЬ</button>
       </div>
        <div id="chip-gift-confirm" style="display:none; position:relative; z-index:99; background:#1e1018; border:1px solid #ff2a55; border-radius:10px; padding:10px; flex-direction:column; gap:8px;">
       <div style="font-size:12px; font-weight:800; color:#ff6b8b;">⚠️ ПОДТВЕРЖДЕНИЕ ПОДАРКА</div>
-      <div id="chip-gift-confirm-txt" 
-style="font-size:11px; color:#e2e8f0; line-height:1.4;"></div>
+      <div id="chip-gift-confirm-txt" style="font-size:11px; color:#e2e8f0; line-height:1.4;"></div>
       <div style="display:flex; gap:8px;">
         <button class="btn-sm" style="background:#ef4444; color:#fff; flex:1;" onclick="confirmExportChipGift()">✅ ДА, СПИСАТЬ В КОД</button>
         <button class="btn-sm" style="background:#334155; color:#fff; flex:1;" onclick="cancelExportChipGift()">✖ ОТМЕНА</button>
@@ -200,8 +181,7 @@ style="font-size:11px; color:#e2e8f0; line-height:1.4;"></div>
           <span style="color:#ff0055;">🔴 <b>Мифический:</b> от +24% до +30% + 2 случайных доп. бонуса (+6–10%)</span><br>
           <span style="color:#ffd700;">⚗️ <b>Синтез одинаковых чипов:</b> 5 Белых → 4 Зелёных → 3 Синих → 2 Оранжевых → 2 Красных (сначала повышает процент до максимума редкости, затем переводит в следующую редкость).</span>
         </div>
-        <div id="chips-codex-grid" 
-style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px;"></div>
+        <div id="chips-codex-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px;"></div>
       </div>
     </details>
     <h3 style="text-align:left; font-size:13px; color:#ffd700;">2. СКЛАД ЧИПОВ ПО РЕДКОСТИ (<span id="chips-inv-count">0</span>/80)</h3>
@@ -209,8 +189,7 @@ style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
     <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В МЕНЮ</button>
   </div>
 </div>
-<div id="wave-shop-modal" 
-class="overlay" style="display:none;">
+<div id="wave-shop-modal" class="overlay" style="display:none;">
   <div class="modal-box" style="max-width:640px; border-color:#ffd700;">
     <h2 style="color:#ffd700;">🏴‍☠️ ЧЁРНЫЙ РЫНОК ПОРТАЛА</h2>
     <p style="font-size:13px; color:#cbd5e0;">Ваша энергия: <b id="ws-energy" style="color:#00f3ff;">0 ⚡</b> • Награда за прохождение испытания:</p>
@@ -218,16 +197,14 @@ class="overlay" style="display:none;">
     <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeWaveShop()">▶ ВЕРНУТЬСЯ В БОЙ</button>
   </div>
 </div>
-<div id="rank-modal" class="overlay" 
-style="display:none;">
+<div id="rank-modal" class="overlay" style="display:none;">
   <div class="modal-box" style="max-width:520px;">
     <h2 style="color:#ffd700;">🏆 ТОП ВЫЖИВШИХ АРЕНЫ</h2>
     <div style="display:flex; gap:8px; justify-content:center;">
       <input id="nick-input" type="text" maxlength="16" placeholder="Ваш позывной..." style="background:#161f33; border:2px solid #334155; color:#fff; padding:8px 12px; border-radius:10px; font-weight:800;">
       <button class="btn-sm" style="width:auto; padding:8px 16px;" onclick="saveNick()">Сохранить</button>
     </div>
-    <div id="lb-list" style="display:flex; 
-flex-direction:column; gap:6px;"></div>
+    <div id="lb-list" style="display:flex; flex-direction:column; gap:6px;"></div>
     <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В МЕНЮ</button>
   </div>
 </div>
@@ -236,26 +213,21 @@ flex-direction:column; gap:6px;"></div>
     <h2 style="color:#ffd700;">💎 VIP-КОНТРАКТЫ (ГОЛОСА ВК)</h2>
     <p style="font-size:13px; color:#cbd5e0;">Ускорьте прокачку арсенала и откройте эксклюзивных дронов!</p>
     <div class="grid-cards">
-      <div class="card"><h3 style="color:#00f3ff;">🥉 Разведчик</
-h3><p style="font-size:12px; color:#94a3b8;"><b>+3,000 ₵</b> в банк + <b>Турбо-Магнит</b> на следующий бой.</p><button class="btn-sm" onclick="buyVkPack('pack_50', 50)">7 голосов</button></div>
+      <div class="card"><h3 style="color:#00f3ff;">🥉 Разведчик</h3><p style="font-size:12px; color:#94a3b8;"><b>+3,000 ₵</b> в банк + <b>Турбо-Магнит</b> на следующий бой.</p><button class="btn-sm" onclick="buyVkPack('pack_50', 50)">7 голосов</button></div>
       <div class="card"><h3 style="color:#00ff66;">🥈 Дрон «Искра»</h3><p style="font-size:12px; color:#94a3b8;"><b>+8,500 ₵</b> + личный <b>Боевой Дрон</b> во всех боях навсегда!</p><button class="btn-sm" onclick="buyVkPack('pack_100', 100)">14 голосов</button></div>
-      <div class="card" style="border-color:#ffd700;"><h3 style="color:#ffd700;">🥇 Чип «Х2 Прогресс»</
-h3><p style="font-size:12px; color:#cbd5e0;"><b>+18,000 ₵</b> + постоянный <b>Х2 множитель</b> добычи кредитов и опыта!</p><button class="btn-sm btn-gold" onclick="buyVkPack('pack_200', 200)">28 голосов</button></div>
+      <div class="card" style="border-color:#ffd700;"><h3 style="color:#ffd700;">🥇 Чип «Х2 Прогресс»</h3><p style="font-size:12px; color:#cbd5e0;"><b>+18,000 ₵</b> + постоянный <b>Х2 множитель</b> добычи кредитов и опыта!</p><button class="btn-sm btn-gold" onclick="buyVkPack('pack_200', 200)">28 голосов</button></div>
       <div class="card" style="border-color:#ff007f;"><h3 style="color:#ff007f;">💎 Элитный Фонд</h3><p style="font-size:12px; color:#cbd5e0;"><b>+45,000 ₵</b> + <b>Золотой Дрон</b> + <b>Х2 Прогресс</b> навсегда!</p><button class="btn-sm btn-vip" onclick="buyVkPack('pack_300', 300)">42 голоса</button></div>
-      <div class="card" id="noads-card" style="border-color:#00ff66; background:linear-gradient(160deg,#
-0b291e,#161f33); box-shadow:0 0 16px rgba(0,255,102,0.22);">
+      <div class="card" id="noads-card" style="border-color:#00ff66; background:linear-gradient(160deg,#0b291e,#161f33); box-shadow:0 0 16px rgba(0,255,102,0.22);">
         <h3 style="color:#00ff66;">🚫 VIP: Без рекламы</h3>
         <p style="font-size:12px; color:#cbd5e0;">Навсегда отключает <b>всю рекламу</b> в игре и даёт <b>мгновенное возрождение</b> без роликов!</p>
         <button id="noads-buy-btn" class="btn-sm" style="background:linear-gradient(135deg,#00ff66,#10b981); color:#05080f;" onclick="buyVkPack('pack_noads', 'noads')">78 голосов</button>
       </div>
     </div>
-      <div style="background:#161f33; border:1px solid #334155; border-radius:10px; padding:8px; 
-display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+      <div style="background:#161f33; border:1px solid #334155; border-radius:10px; padding:8px; display:flex; flex-direction:column; gap:6px; margin-top:4px;">
       <div style="font-size:11px; color:#94a3b8; text-align:left;">🎟 Промокод от разработчика (Ваш VK ID: <b id="my-vk-id-lbl" style="color:#00f3ff;">...</b>)</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <input id="vip-promo-input" type="text" placeholder="Вставьте промокод CSVIP-..." style="flex:1; min-width:160px; background:#0b1120; border:1px solid #475569; color:#fff; padding:6px 8px; border-radius:6px; font-size:11px;">
-        <button class="btn-sm btn-gold" style="width:auto; padding:6px 12px;" onclick="redeemVipPromo()">АКТИВИРОВАТЬ</
-button>
+        <button class="btn-sm btn-gold" style="width:auto; padding:6px 12px;" onclick="redeemVipPromo()">АКТИВИРОВАТЬ</button>
       </div>
     </div>
     <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ ЗАКРЫТЬ</button>
@@ -268,16 +240,14 @@ button>
     <p style="font-size:13px; color:#94a3b8;">Бой приостановлен. Текущий прогресс сохранён.</p>
     <div style="display:flex; align-items:center; gap:10px; background:#161f33; border:1px solid #334155; padding:8px 12px; border-radius:12px;">
       <button id="pause-mute-btn" type="button" onclick="toggleMute()" style="background:none; border:none; font-size:20px; cursor:pointer;">🔊</button>
-      <input id="pause-vol-slider" type="range" min="0" 
-max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
+      <input id="pause-vol-slider" type="range" min="0" max="100" value="100" oninput="setVolume(this.value)" style="flex:1; accent-color:#00f3ff; cursor:pointer;">
       <span id="pause-vol-pct" style="font-size:12px; font-weight:900; color:#00f3ff; min-width:36px;">100%</span>
     </div>
     <button class="btn-play" style="font-size:18px; padding:13px 20px;" onclick="togglePause()">▶ ПРОДОЛЖИТЬ</button>
     <button class="btn-menu" style="font-size:15px; padding:12px 18px;" onclick="document.getElementById('pause-modal').style.display='none'; returnToMenuWithAd();">🏠 ВЫЙТИ В МЕНЮ</button>
   </div>
 </div>
-<div id="gameover-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:460px; border-color:#ff0055;"><h2 style="color:#ff0055; font-size:30px;">СИГНАЛ ПОТЕРЯН</h2><p id="go-stats" style="font-size:16px; color:#cbd5e0; line-height:1.6;"></p><button id="revive-btn" class="btn-play" style="background:linear-gradient(135deg,#f59e0b,#d97706); font-size:18px; padding:13px 20px;" onclick="watchVkRevive()">🎬 ВОЗРОДИТЬСЯ (Реклама)</button><button class="btn-menu" style="font-size:16px; 
-padding:13px 20px;" onclick="returnToMenuWithAd()">🏠 В ГЛАВНОЕ МЕНЮ</button></div></div>
+<div id="gameover-modal" class="overlay" style="display:none;"><div class="modal-box" style="max-width:460px; border-color:#ff0055;"><h2 style="color:#ff0055; font-size:30px;">СИГНАЛ ПОТЕРЯН</h2><p id="go-stats" style="font-size:16px; color:#cbd5e0; line-height:1.6;"></p><button id="revive-btn" class="btn-play" style="background:linear-gradient(135deg,#f59e0b,#d97706); font-size:18px; padding:13px 20px;" onclick="watchVkRevive()">🎬 ВОЗРОДИТЬСЯ (Реклама)</button><button class="btn-menu" style="font-size:16px; padding:13px 20px;" onclick="returnToMenuWithAd()">🏠 В ГЛАВНОЕ МЕНЮ</button></div></div>
 <script>
 (function() {
   'use strict';
@@ -331,8 +301,7 @@ padding:13px 20px;" onclick="returnToMenuWithAd()">🏠 В ГЛАВНОЕ МЕН
     } catch (e) {}
   }
 
-  document.addEventListener('contextmenu', function(e) { e.preventDefault(); 
-});
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
   document.addEventListener('keydown', function(e) {
     if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'U')) {
       e.preventDefault();
@@ -384,8 +353,7 @@ padding:13px 20px;" onclick="returnToMenuWithAd()">🏠 В ГЛАВНОЕ МЕН
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') 
-audioCtx.resume();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
       const now = audioCtx.currentTime;
 
       if (type === 'shoot') { if (now - lastShootSfx < 0.08) return; lastShootSfx = now; }
@@ -402,8 +370,7 @@ audioCtx.resume();
         gain.gain.setValueAtTime(0.035, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
         osc.start(now); osc.stop(now + 0.08);
       } else if (type === 'rocket') {
-        osc.type = 'triangle'; osc.frequency.setValueAtTime(280, now); osc.frequency.exponentialRampToValueAtTime(95, now + 
-0.16);
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(280, now); osc.frequency.exponentialRampToValueAtTime(95, now + 0.16);
         gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
         osc.start(now); osc.stop(now + 0.18);
       } else if (type === 'zap') {
@@ -411,8 +378,7 @@ audioCtx.resume();
         gain.gain.setValueAtTime(0.035, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
         osc.start(now); osc.stop(now + 0.1);
       } else if (type === 'dash') {
-        osc.type = 'sine'; 
-osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(640, now + 0.13);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(640, now + 0.13);
         gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
         osc.start(now); osc.stop(now + 0.15);
       } else if (type === 'gem') {
@@ -424,38 +390,33 @@ osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTi
         gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
         osc.start(now); osc.stop(now + 0.15);
       } else if (type === 'lvlup') {
-        osc.type = 'triangle'; osc.frequency.setValueAtTime(440, now); osc.frequency.setValueAtTime(554, now + 0.08); 
-osc.frequency.setValueAtTime(659, now + 0.16);
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(440, now); osc.frequency.setValueAtTime(554, now + 0.08); osc.frequency.setValueAtTime(659, now + 0.16);
         gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
         osc.start(now); osc.stop(now + 0.3);
       } else if (type === 'evo') {
         osc.type = 'triangle'; osc.frequency.setValueAtTime(320, now); osc.frequency.setValueAtTime(480, now + 0.07); osc.frequency.setValueAtTime(720, now + 0.14);
         gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-        osc.start(now); osc.stop(now + 
-0.25);
+        osc.start(now); osc.stop(now + 0.25);
       } else if (type === 'beacon') {
         osc.type = 'sine'; osc.frequency.setValueAtTime(440, now); osc.frequency.exponentialRampToValueAtTime(880, now + 0.22);
         gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
         osc.start(now); osc.stop(now + 0.24);
       } else if (type === 'skill') {
         osc.type = 'sawtooth'; osc.frequency.setValueAtTime(160, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.25);
-        gain.gain.setValueAtTime(0.09, 
-now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
         osc.start(now); osc.stop(now + 0.3);
       } else if (type === 'boss') {
         osc.type = 'sawtooth'; osc.frequency.setValueAtTime(140, now); osc.frequency.exponentialRampToValueAtTime(55, now + 0.45);
         gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
         osc.start(now); osc.stop(now + 0.5);
       } else if (type === 'portal') {
-        osc.type = 'sine'; osc.frequency.setValueAtTime(260, now); osc.frequency.setValueAtTime(390, 
-now + 0.12); osc.frequency.setValueAtTime(520, now + 0.24);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(260, now); osc.frequency.setValueAtTime(390, now + 0.12); osc.frequency.setValueAtTime(520, now + 0.24);
         gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
         osc.start(now); osc.stop(now + 0.42);
       } else if (type === 'hit') {
         osc.type = 'square'; osc.frequency.setValueAtTime(130, now); osc.frequency.exponentialRampToValueAtTime(60, now + 0.1);
         gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-        osc.start(now); osc.stop(now + 
-0.12);
+        osc.start(now); osc.stop(now + 0.12);
       }
     } catch (e) {}
   }
@@ -464,8 +425,7 @@ now + 0.12); osc.frequency.setValueAtTime(520, now + 0.24);
     if (window.vkBridge) window.vkBridge.send(handler, params).catch(() => {});
     const jsonParams = JSON.stringify(params);
     if (window.parent !== window) window.parent.postMessage({ handler: handler, params: params, type: 'vk-connect' }, '*');
-    if (window.AndroidBridge && typeof window.AndroidBridge[handler] === 'function') window.AndroidBridge[handler]
-(jsonParams);
+    if (window.AndroidBridge && typeof window.AndroidBridge[handler] === 'function') window.AndroidBridge[handler](jsonParams);
     if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[handler]) window.webkit.messageHandlers[handler].postMessage(params);
   }
   sendVkEvent('VKWebAppInit');
@@ -486,16 +446,14 @@ now + 0.12); osc.frequency.setValueAtTime(520, now + 0.24);
     { id: 'mine_wep', name: "💣 Минёр", desc: "+1 Ур. мин со старта", base: 1700, max: 6 },
     { id: 'crit', name: "⚡ Крит-ядро", desc: "+6% Шанс Х2 урона", base: 1400, max: 10 },
     { id: 'spd', name: "🚀 Форсаж", desc: "+5% Скорость и Рывок", base: 1000, max: 8 },
-    { id: 'shield', name: "🛡️ Энерго-Щит", desc: "Блок удара 
-(быстрее откат)", base: 2000, max: 5 },
+    { id: 'shield', name: "🛡️ Энерго-Щит", desc: "Блок удара (быстрее откат)", base: 2000, max: 5 },
     { id: 'mag', name: "🧲 Грави-магнит", desc: "+25% Радиус сбора", base: 800, max: 10 },
     { id: 'mine', name: "💰 Майнер ₵", desc: "+15% Кредитов", base: 1300, max: 10 }
   ];
 
   const PLANETS = [
     { id: 'cyber', name: "🌌 Неоновый Сектор", cost: 0, bg: "#06080f", grid: "#111827", accent: "#00f3ff", desc: "+10% заряд энергии + раз в 14с импульс сети бьёт 2 ближайших врагов." },
-    { id: 'mars', name: "🔴 Марс-Омега", cost: 5000, bg: "#170707", grid: "#331111", accent: "#ff5500", desc: "+15% урон + раз в 10с 
-падает огненный метеорит по ближайшему врагу." },
+    { id: 'mars', name: "🔴 Марс-Омега", cost: 5000, bg: "#170707", grid: "#331111", accent: "#ff5500", desc: "+15% урон + раз в 10с падает огненный метеорит по ближайшему врагу." },
     { id: 'europa', name: "❄️ Ледяная Европа", cost: 5000, bg: "#05131c", grid: "#0e2d42", accent: "#38bdf8", desc: "+10% скорость и +15% темп скиллов + морозная волна раз в 7с." },
     { id: 'titan_p', name: "☢️ Токсичный Титан", cost: 5000, bg: "#06140c", grid: "#0f331e", accent: "#a3e635", desc: "+25% вампиризм + раз в 9с лечебная/кислотная зона на 4с." },
     { id: 'void', name: "🟣 Туманность Пустоты", cost: 5000, bg: "#11061c", grid: "#280f42", accent: "#c084fc", desc: "+12% крит-шанс + раз в 11с аномалия притягивает кристаллы." }
@@ -504,30 +462,26 @@ now + 0.12); osc.frequency.setValueAtTime(520, now + 0.24);
   const EVOLUTIONS = [
     { key: 'evoPlasma', title: '⚡ ЭВОЛЮЦИЯ: Цепная Плазма', desc: 'Бластер стреляет цепной плазмой, пробивающей несколько целей с критами.', canShow: () => !evos.evoPlasma && weps.blaster >= 5 && weps.crit >= 2 },
     { key: 'evoCryoFlame', title: '❄️ ЭВОЛЮЦИЯ: Крио-Инферно', desc: 'Огнемёт запускает ледяные сгустки, замедляющие врагов и наносящие урон по площади.', canShow: () => !evos.evoCryoFlame && weps.flame >= 5 && weps.aura >= 2 },
-    { key: 'evoSwarm', title: '🚀 ЭВОЛЮЦИЯ: Рой-Перехватчик', desc: 'Ракеты летят чаще и запускают дополнительные залпы вместе с турелью.', canShow: () => !
-evos.evoSwarm && weps.rockets >= 4 && weps.turret >= 2 }
+    { key: 'evoSwarm', title: '🚀 ЭВОЛЮЦИЯ: Рой-Перехватчик', desc: 'Ракеты летят чаще и запускают дополнительные залпы вместе с турелью.', canShow: () => !evos.evoSwarm && weps.rockets >= 4 && weps.turret >= 2 }
   ];
   const COLLECTION_ITEMS = [
     { id: 'matrix_shard', icon: '💠', name: 'Осколок Матрицы', color: '#00f3ff', rgb: '0, 243, 255', fx50: 'Голубое свечение корпуса', fx100: 'Вращающееся голо-кольцо', fx200: 'Кибер-аура + орбитальные биты' },
     { id: 'plasma_cell', icon: '🔋', name: 'Плазма-Ячейка', color: '#00ff66', rgb: '0, 255, 102', fx50: 'Изумрудный неон корпуса', fx100: 'Энергетический контур', fx200: 'Ионный вихрь и искры' },
-    { id: 'neuro_chip', icon: '🧠', name: 'Нейро-Чип', color: '#ff007f', rgb: '255, 0, 127', fx50: 'Неоново-розовый контур', fx100: 'Пульсирующая 
-нейро-сеть', fx200: 'Аура Сингулярности' },
+    { id: 'neuro_chip', icon: '🧠', name: 'Нейро-Чип', color: '#ff007f', rgb: '255, 0, 127', fx50: 'Неоново-розовый контур', fx100: 'Пульсирующая нейро-сеть', fx200: 'Аура Сингулярности' },
     { id: 'cryo_crystal', icon: '💎', name: 'Крио-Кристалл', color: '#7dd3fc', rgb: '125, 211, 252', fx50: 'Морозное сияние', fx100: 'Кристальный венец', fx200: 'Ледяная буря вокруг корабля' },
     { id: 'isotope_core', icon: '☢️', name: 'Ядро Изотопа', color: '#a3e635', rgb: '163, 230, 53', fx50: 'Радиоактивный ореол', fx100: 'Токсичное силовое поле', fx200: 'Реакторная сверх-аура' },
     { id: 'void_sphere', icon: '🌀', name: 'Сфера Бездны', color: '#a855f7', rgb: '168, 85, 247', fx50: 'Фиолетовая тень', fx100: 'Кольцо тёмной материи', fx200: 'Портал Бездны вокруг судна' },
     { id: 'solar_ruby', icon: '🔥', name: 'Солнечный Рубин', color: '#ff5500', rgb: '255, 85, 0', fx50: 'Огненный контур', fx100: 'Корона пламени', fx200: 'Вспышка Сверхновой' },
     { id: 'quantum_loop', icon: '⚡', name: 'Квантовый Контур', color: '#38bdf8', rgb: '56, 189, 248', fx50: 'Электрический разряд', fx100: 'Двойная орбита Теслы', fx200: 'Штормовое поле высокого напряжения' },
     { id: 'titan_seal', icon: '👑', name: 'Печать Титана', color: '#ffd700', rgb: '255, 215, 0', fx50: 'Золотое сияние чемпиона', fx100: 'Императорский нимб', fx200: 'Солнечная аура Архитектора' },
-    { id: 'star_dust', icon: '🌌', name: 'Звёздная Пыль', color: '#f472b6', 
-rgb: '244, 114, 182', fx50: 'Звёздное мерцание', fx100: 'Галактическая спираль', fx200: 'Радужная космическая аура' }
+    { id: 'star_dust', icon: '🌌', name: 'Звёздная Пыль', color: '#f472b6', rgb: '244, 114, 182', fx50: 'Звёздное мерцание', fx100: 'Галактическая спираль', fx200: 'Радужная космическая аура' }
   ];
 
   const CHIP_RARITIES = [
     { id: 'common', name: 'Обычный', color: '#e2e8f0', bg: '#161f33', min: 3, max: 5, extra: 0, scrap: 500 },
     { id: 'uncommon', name: 'Необычный', color: '#00ff66', bg: '#0c241b', min: 6, max: 9, extra: 0, scrap: 1500 },
     { id: 'rare', name: 'Редкий', color: '#00f3ff', bg: '#0c2233', min: 10, max: 14, extra: 0, scrap: 5000 },
-    { id: 'legendary', name: 'Легендарный', color: '#ff8800', bg: '#2b1808', min: 16, max: 20, extra: 1, 
-scrap: 18000 },
+    { id: 'legendary', name: 'Легендарный', color: '#ff8800', bg: '#2b1808', min: 16, max: 20, extra: 1, scrap: 18000 },
     { id: 'mythic', name: 'Мифический', color: '#ff0055', bg: '#2e0818', min: 24, max: 30, extra: 2, scrap: 60000 }
   ];
 
@@ -537,8 +491,7 @@ scrap: 18000 },
     { id: 'vamp', icon: '🩸', name: 'Вампиризма', statTxt: 'Лечение вампиризма' },
     { id: 'flame', icon: '🔥', name: 'Огнемёта', statTxt: 'Урон Огнемёта' },
     { id: 'mine_wep', icon: '💣', name: 'Минёра', statTxt: 'Урон Плазма-Мин' },
-    { id: 'crit', icon: '⚡', name: 
-'Крит-Ядра', statTxt: 'Шанс крита' },
+    { id: 'crit', icon: '⚡', name: 'Крит-Ядра', statTxt: 'Шанс крита' },
     { id: 'spd', icon: '🚀', name: 'Форсажа', statTxt: 'Скорость и Рывок' },
     { id: 'shield', icon: '🛡️', name: 'Энерго-Щита', statTxt: 'Перезарядка щита' },
     { id: 'mag', icon: '🧲', name: 'Грави-Магнита', statTxt: 'Радиус сбора' },
@@ -562,8 +515,7 @@ scrap: 18000 },
       extras.push({ t: subT.id, v: subV });
     }
     return {
-      uid: 'c_' + Date.now().toString(36) + 
-'_' + Math.random().toString(36).slice(2, 6),
+      uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
       r: rarIdx, t: mainType.id, v: val, ex: extras
     };
   }
@@ -590,8 +542,7 @@ scrap: 18000 },
     col: {}, activeAura: null, chips: [], equippedChips: [], usedTradeIds: []
   };
 
-  let save = _secureLoad('cybersurv_vk_sec_v5', 
-_defaultSave);
+  let save = _secureLoad('cybersurv_vk_sec_v5', _defaultSave);
   if (!save.planets) save.planets = ["cyber"];
   if (!save.planet) save.planet = "cyber";
   if (!save.col) save.col = {};
@@ -603,8 +554,7 @@ _defaultSave);
     save.chips = save.chips.filter(c => c && typeof c === 'object' && c.uid && c.t);
     save.chips.forEach(c => { delete c.lockedTx; delete c.pendingCode; });
   }
-  save.equippedChips = 
-(save.equippedChips || []).filter(uid => save.chips.some(c => c.uid === uid));
+  save.equippedChips = (save.equippedChips || []).filter(uid => save.chips.some(c => c.uid === uid));
   let _encBank = _packNum(save.bank || 0);
   Object.defineProperty(save, 'bank', {
     get: function() { return Math.round(_unpackNum(_encBank)); },
@@ -629,8 +579,7 @@ _defaultSave);
       for (let i = 0; i < chunks; i++) {
         window.vkBridge.send('VKWebAppStorageSet', {
           key: 'cs_part_' + i,
-          value: raw.slice(i * chunkSize, (i + 
-1) * chunkSize)
+          value: raw.slice(i * chunkSize, (i + 1) * chunkSize)
         }).catch(() => {});
       }
     } catch (e) {}
@@ -664,8 +613,7 @@ _defaultSave);
         if (cloudScore >= localScore) {
           Object.assign(save, cloudSave);
           save.bank = cloudSave.bank || 0;
-          localStorage.setItem('cybersurv_vk_sec_v5', 
-fullRaw);
+          localStorage.setItem('cybersurv_vk_sec_v5', fullRaw);
           updateMenuUI();
         } else {
           _syncToVkCloud();
@@ -697,8 +645,7 @@ fullRaw);
   }
   _tryInitCloudSync(0);
 
-  function toast(txt) { const t = 
-document.getElementById('toast'); t.innerText = txt; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4000); }
+  function toast(txt) { const t = document.getElementById('toast'); t.innerText = txt; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4000); }
 
   function updateMenuUI() {
     document.getElementById('menu-bank').innerText = save.bank.toLocaleString() + ' ₵';
@@ -719,8 +666,7 @@ document.getElementById('toast'); t.innerText = txt; t.style.display = 'block'; 
     }
   }
 
-  function openModal(id) 
-{
+  function openModal(id) {
     closeModals();
     if (id === 'rank-modal') {
       if (window.vkBridge) {
@@ -732,8 +678,7 @@ document.getElementById('toast'); t.innerText = txt; t.style.display = 'block'; 
     }
     if (id === 'shop-modal') renderShop();
     if (id === 'collection-modal') renderCollection();
-    if (id === 'chips-modal') 
-renderChipsModal();
+    if (id === 'chips-modal') renderChipsModal();
     if (id === 'donate-modal' && typeof _fetchVkUserId === 'function') _fetchVkUserId(0);
     document.getElementById(id).style.display = 'flex';
   }
@@ -741,20 +686,17 @@ renderChipsModal();
   function renderCollection() {
     const activeIt = COLLECTION_ITEMS.find(x => x.id === save.activeAura);
     const activeTier = activeIt ? getAuraTier(activeIt.id) : 0;
-    
-document.getElementById('active-aura-label').innerText = (activeIt && activeTier > 0) ? `${activeIt.icon} ${activeIt.name} (Ур.${activeTier})` : 'Не выбрано';
+    document.getElementById('active-aura-label').innerText = (activeIt && activeTier > 0) ? `${activeIt.icon} ${activeIt.name} (Ур.${activeTier})` : 'Не выбрано';
     document.getElementById('collection-grid').innerHTML = COLLECTION_ITEMS.map(it => {
       const cnt = save.col[it.id] || 0, tier = getAuraTier(it.id), active = save.activeAura === it.id && tier > 0, pct = Math.min(100, (cnt / 200) * 100);
       return `<div class="card ${active ? 'selected' : ''}" style="border-color:${active ? '#00ff66' : (tier > 0 ? it.color : '#283548')};">
         <div style="font-size:26px;">${it.icon}</div>
-        <h4 style="color:${it.color}; 
-font-size:13px;">${it.name}</h4>
+        <h4 style="color:${it.color}; font-size:13px;">${it.name}</h4>
         <div style="font-size:12px; font-weight:900; color:#fff;">Собрано: ${cnt} / 200</div>
         <div class="col-prog-wrap"><div class="col-prog-fill" style="width:${pct}%; background:${it.color};"></div></div>
         <div class="col-tiers"><span class="${cnt >= 50 ? 'unlocked' : ''}">50★</span><span class="${cnt >= 100 ? 'unlocked' : ''}">100★★</span><span class="${cnt >= 200 ? 'unlocked' : ''}">200★★★</span></div>
         <p style="font-size:10px; color:#94a3b8; line-height:1.35;"><b>50:</b> ${it.fx50}<br><b>100:</b> ${it.fx100}<br><b>200:</b> ${it.fx200}</p>
-        <button class="btn-sm" ${tier === 0 ? 'disabled' : ''} 
-style="background:${active ? '#00ff66' : (tier > 0 ? it.color : '#1e293b')}; color:${tier > 0 ? '#05080f' : '#64748b'};" onclick="selectAura('${it.id}')">
+        <button class="btn-sm" ${tier === 0 ? 'disabled' : ''} style="background:${active ? '#00ff66' : (tier > 0 ? it.color : '#1e293b')}; color:${tier > 0 ? '#05080f' : '#64748b'};" onclick="selectAura('${it.id}')">
           ${tier === 0 ? `Нужно ${50 - cnt} шт.` : (active ? `✓ АКТИВНА (УР.${tier})` : `НАДЕТЬ ЭФФЕКТ (УР.${tier})`)}
         </button>
       </div>`;
@@ -764,8 +706,7 @@ style="background:${active ? '#00ff66' : (tier > 0 ? it.color : '#1e293b')}; col
   function selectAura(id) {
     if (id && getAuraTier(id) === 0) return;
     save.activeAura = id; persist(); renderCollection();
-    if (id) { const it = COLLECTION_ITEMS.find(x => x.id === id); toast(`✨ Эффект «${it.name}» 
-активирован!`); }
+    if (id) { const it = COLLECTION_ITEMS.find(x => x.id === id); toast(`✨ Эффект «${it.name}» активирован!`); }
     else toast("Эффект ауры отключён");
   }
 
@@ -776,8 +717,7 @@ style="background:${active ? '#00ff66' : (tier > 0 ? it.color : '#1e293b')}; col
     if (codexEl) {
       codexEl.innerHTML = CHIP_TYPES.map(tp => `
         <div style="background:#161f33; border:1px solid #283548; border-radius:8px; padding:6px 8px; font-size:11px;">
-          <b 
-style="color:#ffd700;">${tp.icon} Чип ${tp.name}</b><br>
+          <b style="color:#ffd700;">${tp.icon} Чип ${tp.name}</b><br>
           <span style="color:#94a3b8;">Усиливает: ${tp.statTxt}</span>
         </div>`).join('');
     }
@@ -785,16 +725,14 @@ style="color:#ffd700;">${tp.icon} Чип ${tp.name}</b><br>
     const slotsHtml = [0, 1, 2].map(idx => {
       const uid = save.equippedChips[idx];
       const ch = uid ? save.chips.find(x => x.uid === uid) : null;
-      if (!ch) return `<div class="card" style="border-style:dashed; border-color:#475569; justify-content:center; min-height:110px;"><div style="font-size:12px; color:#64748b; font-weight:800;">СЛОТ #${idx + 1} ПУСТ</div><div style="font-size:10px; 
-color:#475569;">Выберите чип на складе ниже</div></div>`;
+      if (!ch) return `<div class="card" style="border-style:dashed; border-color:#475569; justify-content:center; min-height:110px;"><div style="font-size:12px; color:#64748b; font-weight:800;">СЛОТ #${idx + 1} ПУСТ</div><div style="font-size:10px; color:#475569;">Выберите чип на складе ниже</div></div>`;
       const rar = CHIP_RARITIES[ch.r] || CHIP_RARITIES[0];
       const tp = CHIP_TYPES.find(x => x.id === ch.t) || CHIP_TYPES[0];
       const exTxt = (ch.ex || []).map(e => { const st = CHIP_TYPES.find(x => x.id === e.t); return st ? `+${e.v}% ${st.statTxt}` : ''; }).join('<br>');
       return `<div class="card" style="border-color:${rar.color}; background:${rar.bg};">
         <div style="font-size:11px; font-weight:900; color:${rar.color};">[СЛОТ #${idx + 1}] ${rar.name.toUpperCase()}</div>
         <h4 style="color:#fff; font-size:13px;">${tp.icon} Чип ${tp.name}</h4>
-        <div style="font-size:12px; 
-font-weight:900; color:${rar.color};">+${ch.v}% ${tp.statTxt}</div>
+        <div style="font-size:12px; font-weight:900; color:${rar.color};">+${ch.v}% ${tp.statTxt}</div>
         ${exTxt ? `<div style="font-size:10px; color:#cbd5e0;">${exTxt}</div>` : ''}
         <button class="btn-sm" style="background:#334155; color:#fff;" onclick="unequipChip('${ch.uid}')">СНЯТЬ</button>
       </div>`;
@@ -803,8 +741,7 @@ font-weight:900; color:${rar.color};">+${ch.v}% ${tp.statTxt}</div>
 
     const invEl = document.getElementById('chips-inventory-grid');
     if (save.chips.length === 0) {
-      invEl.innerHTML = `<div 
-style="color:#64748b; font-size:12px; padding:14px;">Склад пуст. Уничтожайте Мини-боссов и Эпических Боссов, чтобы выбить редкие чипы!</div>`;
+      invEl.innerHTML = `<div style="color:#64748b; font-size:12px; padding:14px;">Склад пуст. Уничтожайте Мини-боссов и Эпических Боссов, чтобы выбить редкие чипы!</div>`;
       return;
     }
 
@@ -815,8 +752,7 @@ style="color:#64748b; font-size:12px; padding:14px;">Склад пуст. Уни
       if (group.length === 0) return '';
       const rar = CHIP_RARITIES[rIdx];
       const cardsHtml = group.map(ch => {
-        const tp = CHIP_TYPES.find(x => 
-x.id === ch.t) || CHIP_TYPES[0];
+        const tp = CHIP_TYPES.find(x => x.id === ch.t) || CHIP_TYPES[0];
         const isEq = save.equippedChips.includes(ch.uid);
         const exTxt = (ch.ex || []).map(e => { const st = CHIP_TYPES.find(x => x.id === e.t); return st ? `+${e.v}% ${st.statTxt}` : ''; }).join('<br>');
         return `<div class="card" style="border-color:${rar.color}; background:${rar.bg};">
@@ -826,16 +762,14 @@ x.id === ch.t) || CHIP_TYPES[0];
           ${exTxt ? `<div style="font-size:10px; color:#cbd5e0;">${exTxt}</div>` : ''}
           <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
           ${isEq ? `<button class="btn-sm" style="background:#00ff66; color:#000;" onclick="unequipChip('${ch.uid}')">✅ НАДЕТО (Снять)</button>` : `<button class="btn-sm" style="background:${rar.color}; color:#000;" onclick="equipChip('${ch.uid}')">⚡ НАДЕТЬ</button>`}
-            <button class="btn-sm" style="background:#1e293b; color:#00ff66; font-size:11px;" onclick="exportChipGift('${ch.uid}')">🎁 
-Подарить</button>
+            <button class="btn-sm" style="background:#1e293b; color:#00ff66; font-size:11px;" onclick="exportChipGift('${ch.uid}')">🎁 Подарить</button>
             <button class="btn-sm" style="background:#1e293b; color:#94a3b8; font-size:11px;" onclick="scrapChip('${ch.uid}')">♻️ Разобрать (+${rar.scrap.toLocaleString()} ₵)</button>
           </div>
         </div>`;
       }).join('');
 
       return `<div style="border:1px solid ${rar.color}; border-radius:12px; padding:10px; background:rgba(15,23,42,0.55);">
-        <div style="font-size:12px; font-weight:900; color:${rar.color}; text-align:left; margin-bottom:8px;">${tierIcons[rIdx]} ${rar.name.toUpperCase()} 
-(${group.length} шт.) • Бонус: от +${rar.min}% до +${rar.max}%
+        <div style="font-size:12px; font-weight:900; color:${rar.color}; text-align:left; margin-bottom:8px;">${tierIcons[rIdx]} ${rar.name.toUpperCase()} (${group.length} шт.) • Бонус: от +${rar.min}% до +${rar.max}%
         <div class="grid-cards">${cardsHtml}</div>
       </div>`;
     }).join('');
@@ -876,8 +810,7 @@ x.id === ch.t) || CHIP_TYPES[0];
 
     const fuseReq = new Array(5, 4, 3, 2, 2);
     const need = fuseReq[base.r] || 3;
-    const candidates = save.chips.filter(x => !x.lockedTx && x.r === base.r && x.t 
-=== base.t && x.v === base.v && x.uid !== base.uid);
+    const candidates = save.chips.filter(x => !x.lockedTx && x.r === base.r && x.t === base.t && x.v === base.v && x.uid !== base.uid);
     if (candidates.length < need - 1) {
       toast(`⚠️ Нужно ${need} одинаковых чипа (+${base.v}%)!`);
       return;
@@ -887,8 +820,7 @@ x.id === ch.t) || CHIP_TYPES[0];
     const burnUids = new Array(base.uid);
     for (let i = 0; i < need - 1; i++) burnUids.push(candidates[i].uid);
 
-    const wasEquippedIdx = save.equippedChips.findIndex(id => 
-burnUids.includes(id));
+    const wasEquippedIdx = save.equippedChips.findIndex(id => burnUids.includes(id));
     save.equippedChips = save.equippedChips.filter(id => !burnUids.includes(id));
     save.chips = save.chips.filter(x => !burnUids.includes(x.uid));
 
@@ -922,8 +854,7 @@ burnUids.includes(id));
     const ch = save.chips.find(x => x.uid === uid);
     if (!ch) return;
     if (save.equippedChips.includes(uid)) {
-      toast("⚠️ Сначала снимите чип с 
-корабля!");
+      toast("⚠️ Сначала снимите чип с корабля!");
       return;
     }
     _pendingGiftUid = uid;
@@ -932,8 +863,7 @@ burnUids.includes(id));
     document.getElementById('chip-gift-confirm-txt').innerHTML =
       `Вы действительно хотите безвозвратно списать <b style="color:${rar.color}">${rar.name} чип ${tp.name} (+${ch.v}%)</b> и превратить его в подарочный код?`;
     document.getElementById('chip-gift-confirm').style.display = 'flex';
-    document.getElementById('chip-gift
--confirm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('chip-gift-confirm').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function cancelExportChipGift() {
@@ -948,8 +878,7 @@ burnUids.includes(id));
     const idx = save.chips.findIndex(x => x.uid === uid);
     if (idx === -1) return;
     const ch = save.chips[idx];
-    const txId = 'gf_' + 
-Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const txId = 'gf_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const payload = JSON.stringify({ tx: txId, r: ch.r, t: ch.t, v: ch.v, ex: ch.ex || new Array() });
     const sig = _signPayload('GIFT_' + payload);
     const code = 'CSGIFT-' + btoa(unescape(encodeURIComponent(payload))) + '.' + sig;
@@ -977,8 +906,7 @@ Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const jsonStr = decodeURIComponent(escape(atob(left.slice(7))));
         if (_signPayload(prefix + jsonStr) !== sig) { toast("❌ Поддельный код подарка!"); return; }
         const data = JSON.parse(jsonStr);
-        if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Этот код уже 
-активирован!"); return; }
+        if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Этот код уже активирован!"); return; }
         save.usedTradeIds.push(data.tx);
         save.chips.push({ uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: data.r, t: data.t, v: data.v, ex: data.ex || new Array() });
         document.getElementById('chip-redeem-input').value = '';
@@ -996,32 +924,27 @@ Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     document.getElementById('shop-bank').innerText = save.bank.toLocaleString();
     document.getElementById('heroes-grid').innerHTML = HEROES.map(h => {
       const owned = save.unlocked.includes(h.id), active = save.hero === h.id;
-      return `<div class="card ${active ? 'selected' : ''}"><h3 style="color:${h.color};">${h.name}</h3><p style="font-size:12px; color:#94a3b8;">${h.desc}</p>${owned ? `<button class="btn-sm" style="background:${active ? '#00ff66' : '#334155'}; color:${active ? '#000' : '#fff'};" 
-onclick="selectHero('${h.id}')">${active ? '✓ ВЫБРАН' : 'ВЫБРАТЬ'}</button>` : `<button class="btn-sm btn-gold" ${save.bank < h.cost ? 'disabled' : ''} onclick="buyHero('${h.id}', ${h.cost})">${h.cost.toLocaleString()} ₵</button>`}</div>`;
+      return `<div class="card ${active ? 'selected' : ''}"><h3 style="color:${h.color};">${h.name}</h3><p style="font-size:12px; color:#94a3b8;">${h.desc}</p>${owned ? `<button class="btn-sm" style="background:${active ? '#00ff66' : '#334155'}; color:${active ? '#000' : '#fff'};" onclick="selectHero('${h.id}')">${active ? '✓ ВЫБРАН' : 'ВЫБРАТЬ'}</button>` : `<button class="btn-sm btn-gold" ${save.bank < h.cost ? 'disabled' : ''} onclick="buyHero('${h.id}', ${h.cost})">${h.cost.toLocaleString()} ₵</button>`}</div>`;
     }).join('');
     document.getElementById('implants-grid').innerHTML = IMPLANTS.map(im => {
       const lvl = save.imp[im.id] || 0, cost = Math.floor(im.base * Math.pow(1.85, lvl)), isMax = lvl >= im.max;
-      return `<div class="card"><h4 style="color:#00f3ff;">${im.name} (${lvl}/${im.max})</h4><p style="font-size:11px; color:#94a3b8;">${im.desc}</p><button class="btn-sm" 
-${isMax || save.bank < cost ? 'disabled' : ''} onclick="buyImplant('${im.id}', ${cost})">${isMax ? 'MAX' : cost.toLocaleString() + ' ₵'}</button></div>`;
+      return `<div class="card"><h4 style="color:#00f3ff;">${im.name} (${lvl}/${im.max})</h4><p style="font-size:11px; color:#94a3b8;">${im.desc}</p><button class="btn-sm" ${isMax || save.bank < cost ? 'disabled' : ''} onclick="buyImplant('${im.id}', ${cost})">${isMax ? 'MAX' : cost.toLocaleString() + ' ₵'}</button></div>`;
     }).join('');
     document.getElementById('planets-grid').innerHTML = PLANETS.map(pl => {
       const owned = save.planets.includes(pl.id), active = save.planet === pl.id;
-      return `<div class="card ${active ? 'selected' : ''}"><h4 style="color:${pl.accent || '#ffd700'};">${pl.name}</h4><p style="font-size:11px; color:#94a3b8;">${pl.desc}</p>${owned ? `<button class="btn-sm" style="background:${active ? '#00ff66' : '#334155'}; color:${active ? '#000' : 
-'#fff'};" onclick="selectPlanet('${pl.id}')">${active ? '✓ АКТИВНА' : 'ВЫБРАТЬ'}</button>` : `<button class="btn-sm btn-gold" ${save.bank < pl.cost ? 'disabled' : ''} onclick="buyPlanet('${pl.id}', ${pl.cost})">${pl.cost.toLocaleString()} ₵</button>`}</div>`;
+      return `<div class="card ${active ? 'selected' : ''}"><h4 style="color:${pl.accent || '#ffd700'};">${pl.name}</h4><p style="font-size:11px; color:#94a3b8;">${pl.desc}</p>${owned ? `<button class="btn-sm" style="background:${active ? '#00ff66' : '#334155'}; color:${active ? '#000' : '#fff'};" onclick="selectPlanet('${pl.id}')">${active ? '✓ АКТИВНА' : 'ВЫБРАТЬ'}</button>` : `<button class="btn-sm btn-gold" ${save.bank < pl.cost ? 'disabled' : ''} onclick="buyPlanet('${pl.id}', ${pl.cost})">${pl.cost.toLocaleString()} ₵</button>`}</div>`;
     }).join('');
   }
 
   function buyHero(id, cost) { if (save.bank < cost) return; save.bank -= cost; save.unlocked.push(id); save.hero = id; persist(); renderShop(); }
   function selectHero(id) { save.hero = id; persist(); renderShop(); }
-  function buyImplant(id, cost) { if (save.bank < cost) return; save.bank -= cost; save.imp[id] = (save.imp[id] || 0) 
-+ 1; persist(); renderShop(); }
+  function buyImplant(id, cost) { if (save.bank < cost) return; save.bank -= cost; save.imp[id] = (save.imp[id] || 0) + 1; persist(); renderShop(); }
   function buyPlanet(id, cost) { if (save.bank < cost) return; save.bank -= cost; save.planets.push(id); save.planet = id; persist(); renderShop(); }
   function selectPlanet(id) { save.planet = id; persist(); renderShop(); }
   function saveNick() { const v = document.getElementById('nick-input').value.trim(); if (v) { save.nick = v; persist(); renderLeaderboard(); toast("✅ Позывной сохранён!"); } }
 
   function renderLeaderboard() {
-    const bots = [{ name: "👑 CyberKing_99", sec: 420, kills: 1150 }, { name: "NeonGhost", sec: 315, kills: 840 }, { name: "👑 VORTEX_PRO", sec: 260, kills: 690 }, { name: "Kira_2077", sec: 195, kills: 480 }, { name: 
-"ShadowBlade", sec: 140, kills: 320 }, { name: "ZeroCool", sec: 95, kills: 190 }];
+    const bots = [{ name: "👑 CyberKing_99", sec: 420, kills: 1150 }, { name: "NeonGhost", sec: 315, kills: 840 }, { name: "👑 VORTEX_PRO", sec: 260, kills: 690 }, { name: "Kira_2077", sec: 195, kills: 480 }, { name: "ShadowBlade", sec: 140, kills: 320 }, { name: "ZeroCool", sec: 95, kills: 190 }];
     const me = { name: (save.vip ? "👑 " : "") + (save.nick || "Вы") + " (Вы)", sec: save.bestSec || 0, kills: save.bestKills || 0, isMe: true };
     const all = [...bots, me].sort((a, b) => b.sec - a.sec);
     document.getElementById('lb-list').innerHTML = all.map((r, i) => `<div class="lb-row ${r.isMe ? 'me' : ''}"><span>#${i + 1} ${r.name}</span><span style="color:#00f3ff;">⏱️ ${String(Math.floor(r.sec / 60)).padStart(2, '0')}:${String(r.sec % 60).padStart(2, '0')} • 💀 ${r.kills}</span></div>`).join('');
@@ -1069,8 +992,7 @@ ${isMax || save.bank < cost ? 'disabled' : ''} onclick="buyImplant('${im.id}', $
     if (window.vkBridge) {
       window.vkBridge.send('VKWebAppShowOrderBox', { type: 'item', item: itemId })
         .then(data => {
-          if (data && (data.success === true 
-|| data.status === 'charged')) {
+          if (data && (data.success === true || data.status === 'charged')) {
             resolveItemReward(itemId);
           }
         })
@@ -1084,8 +1006,7 @@ ${isMax || save.bank < cost ? 'disabled' : ''} onclick="buyImplant('${im.id}', $
     }
   }
 
-  window.addEventListener('message', 
-e => {
+  window.addEventListener('message', e => {
     if (e.data && e.data.type === 'VKWebAppShowOrderBoxResult' && e.data.data && e.data.data.success) {
       resolveItemReward(e.data.data.item || '');
     }
@@ -1094,22 +1015,19 @@ e => {
   function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
   window.addEventListener('resize', resize); resize();
 
-  let playing = false, paused = false, reviveUsed = false, reviveDone = 
-false, frame = 0, secElapsed = 0, kills = 0, runCoins = 0, lastTickTime = 0, _realStartTime = 0;
+  let playing = false, paused = false, reviveUsed = false, reviveDone = false, frame = 0, secElapsed = 0, kills = 0, runCoins = 0, lastTickTime = 0, _realStartTime = 0;
   let player = { x: 0, y: 0, angle: 0, hp: 100, maxHp: 100, spd: 3.6, xp: 0, nextXp: 26, lvl: 1, color: '#00f3ff', dashCd: 0, invuln: 0, shieldCd: 0, secAcc: 0 };
   let weps = {}, evos = { evoPlasma: false, evoCryoFlame: false, evoSwarm: false }, beacon = null;
   let planetHazards = new Array(), planetWaves = new Array();
   let mobs = new Array(), bullets = new Array(), enemyShots = new Array(), gems = new Array(), bolts = new Array(), particles = new Array(), dmgTexts = new Array(), trail = new Array();
-  let lootBoxes = new Array(), legWeps 
-= {}, placedMines = new Array(), boomerangs = new Array(), acidPools = new Array(), meteors = new Array(), powerOrbs = new Array(), arenaLasers = new Array(), colDrops = new Array();
+  let lootBoxes = new Array(), legWeps = {}, placedMines = new Array(), boomerangs = new Array(), acidPools = new Array(), meteors = new Array(), powerOrbs = new Array(), arenaLasers = new Array(), colDrops = new Array();
   let overdriveTimer = 0, skillEnergy = 0, berserkTimer = 0, megaWaveTimer = 0, megaCenter = { x: 0, y: 0 }, vampCd = 0, armorBreakTimer = 0;
   let waveTrader = null, waveRelics = { vampBoost: 0, haste: 0, archDrone: 0, overclock: 0, aegis: 0, bloodGreed: 0 };
   let inPortal = false, portalTrialTimer = 0, portalCenter = { x: 0, y: 0 }, savedArenaMobs = new Array();
 
   const keys = {};
   let touchActive = false, touchVec = { x: 0, y: 0 };
-  let isMobileDevice = false, camZoom = 
-1;
+  let isMobileDevice = false, camZoom = 1;
 
   function detectMobile() {
     isMobileDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.innerWidth <= 850);
@@ -1120,8 +1038,7 @@ false, frame = 0, secElapsed = 0, kills = 0, runCoins = 0, lastTickTime = 0, _re
 
   function togglePause() {
     if (!playing) return;
-    if (document.getElementById('lvlup-modal').style.display === 'flex' || document.getElementById('gameover-modal').style.display === 'flex' || 
-document.getElementById('wave-shop-modal').style.display === 'flex') return;
+    if (document.getElementById('lvlup-modal').style.display === 'flex' || document.getElementById('gameover-modal').style.display === 'flex' || document.getElementById('wave-shop-modal').style.display === 'flex') return;
     paused = !paused;
     document.getElementById('pause-modal').style.display = paused ? 'flex' : 'none';
     if (!paused) { lastTickTime = performance.now(); requestAnimationFrame(gameLoop); }
@@ -1151,8 +1068,7 @@ document.getElementById('wave-shop-modal').style.display === 'flex') return;
     if (e.code === 'Digit2') useSkill(2);
     if (e.code === 'Digit3') useSkill(3);
   });
-  window.addEventListener('keyup', e 
-=> keys[e.code] = false);
+  window.addEventListener('keyup', e => keys[e.code] = false);
 
   const joyZone = document.getElementById('joy-zone'), joyKnob = document.getElementById('joy-knob');
   let joyTouchId = null;
@@ -1205,8 +1121,7 @@ document.getElementById('wave-shop-modal').style.display === 'flex') return;
     document.getElementById('boss-bar-wrap').style.display = 'none';
     document.getElementById('mobile-controls').style.display = isMobileDevice ? 'block' : 'none';
     document.getElementById('revive-btn').disabled = false;
-    document.getElementById('revive-btn').innerText = save.noAds ? "❤️ 
-ВОЗРОДИТЬСЯ (VIP без рекламы)" : "🎬 ВОЗРОДИТЬСЯ (Реклама)";
+    document.getElementById('revive-btn').innerText = save.noAds ? "❤️ ВОЗРОДИТЬСЯ (VIP без рекламы)" : "🎬 ВОЗРОДИТЬСЯ (Реклама)";
     const h = HEROES.find(x => x.id === save.hero) || HEROES[0];
     const chipHpMult = 1 + getEquippedChipBonus('hp') / 100;
     const bonusHp = (save.imp.hp || 0) * 20;
@@ -1221,15 +1136,13 @@ document.getElementById('wave-shop-modal').style.display === 'flex') return;
     evos = { evoPlasma: false, evoCryoFlame: false, evoSwarm: false };
     beacon = null;
     planetHazards = new Array(); planetWaves = new Array();
-    mobs = new Array(); bullets = new Array(); enemyShots = new Array(); gems = new Array(); bolts = new Array(); particles = new Array(); 
-dmgTexts = new Array(); trail = new Array();
+    mobs = new Array(); bullets = new Array(); enemyShots = new Array(); gems = new Array(); bolts = new Array(); particles = new Array(); dmgTexts = new Array(); trail = new Array();
     lootBoxes = new Array(); legWeps = { orbital: 0, nova: 0, pulse: 0, shotgun: 0 };
     placedMines = new Array(); boomerangs = new Array(); acidPools = new Array(); meteors = new Array(); powerOrbs = new Array(); arenaLasers = new Array(); colDrops = new Array();
     overdriveTimer = 0; skillEnergy = 0; berserkTimer = 0; megaWaveTimer = 0; vampCd = 0; armorBreakTimer = 0;
     waveTrader = null; waveRelics = { vampBoost: 0, haste: 0, archDrone: 0, overclock: 0, aegis: 0, bloodGreed: 0 };
     inPortal = false; portalTrialTimer = 0;
-    frame = 0; secElapsed = 0; kills = 0; runCoins = 0; reviveUsed = false; reviveDone = false; playing = true; 
-paused = false;
+    frame = 0; secElapsed = 0; kills = 0; runCoins = 0; reviveUsed = false; reviveDone = false; playing = true; paused = false;
     _realStartTime = performance.now(); lastTickTime = _realStartTime;
     requestAnimationFrame(gameLoop);
   }
@@ -1258,8 +1171,7 @@ paused = false;
       return;
     }
     playing = false; paused = true;
-    document.getElementById('revive-btn').disabled = 
-true;
+    document.getElementById('revive-btn').disabled = true;
     document.getElementById('revive-btn').innerText = "⏳ ЗАГРУЗКА РЕКЛАМЫ...";
     const isInVkFrame = window.parent !== window;
     if (window.vkBridge && isInVkFrame) {
@@ -1280,16 +1192,14 @@ true;
     if (secElapsed > realMaxSec) secElapsed = Math.max(0, realMaxSec);
     save.bank += runCoins;
     const isNewBest = secElapsed > (save.bestSec || 0);
-    if (isNewBest) save.bestSec = 
-secElapsed;
+    if (isNewBest) save.bestSec = secElapsed;
     if (kills > (save.bestKills || 0)) save.bestKills = kills;
     runCoins = 0; tempMagnet = false; persist();
     if (isNewBest && window.vkBridge) window.vkBridge.send('VKWebAppShowLeaderBoardBox', { user_result: save.bestSec }).catch(() => {});
     document.getElementById('gameover-modal').style.display = 'none';
     document.getElementById('hud').style.display = 'none';
     document.getElementById('skills-bar').style.display = 'none';
-    document.getElementById('xp-bar-wrap').style.display = 
-'none';
+    document.getElementById('xp-bar-wrap').style.display = 'none';
     document.getElementById('boss-bar-wrap').style.display = 'none';
     document.getElementById('mobile-controls').style.display = 'none';
     document.getElementById('main-menu').style.display = 'flex';
@@ -1299,8 +1209,7 @@ secElapsed;
     if (num === 1 && skillEnergy >= 250) {
       skillEnergy -= 250; playSfx('skill');
       enemyShots = new Array(); arenaLasers = new Array(); meteors = new Array(); armorBreakTimer = 0;
-      explode(player.x, player.y, '#00f3ff', 
-45);
+      explode(player.x, player.y, '#00f3ff', 45);
       mobs.forEach(m => {
         const d = Math.hypot(m.x - player.x, m.y - player.y);
         m.stunTimer = m.epic ? 180 : 210;
@@ -1311,8 +1220,7 @@ secElapsed;
       skillEnergy -= 550; playSfx('skill');
       const targets = [...mobs].sort((a, b) => b.maxHp - a.maxHp).slice(0, 8);
       targets.forEach(t => {
-        const pctDmg = t.epic ? 
-Math.round(t.maxHp * 0.25) : Math.round(t.maxHp * 0.75) + 600;
+        const pctDmg = t.epic ? Math.round(t.maxHp * 0.25) : Math.round(t.maxHp * 0.75) + 600;
         t.hp -= pctDmg; explode(t.x, t.y, '#ff007f', 28);
         bolts.push({ x1: t.x, y1: t.y - 480, x2: t.x, y2: t.y, life: 22 });
       });
@@ -1334,8 +1242,7 @@ Math.round(t.maxHp * 0.25) : Math.round(t.maxHp * 0.75) + 600;
     const scale = (1 + secElapsed * 0.045) * 1.4;
     for (let w = 0; w < 35; w++) {
       const a = (w * Math.PI * 2) / 35 + Math.random() * 0.1;
-      mobs.push({ x: player.x + Math.cos(a) * 320, y: player.y + Math.sin(a) * 320, hp: 70 * scale * 6, 
-maxHp: 70 * scale * 6, spd: 2.5, r: 18, color: '#ff007f', kind: 'tank', boss: false, epic: false });
+      mobs.push({ x: player.x + Math.cos(a) * 320, y: player.y + Math.sin(a) * 320, hp: 70 * scale * 6, maxHp: 70 * scale * 6, spd: 2.5, r: 18, color: '#ff007f', kind: 'tank', boss: false, epic: false });
     }
     for (let s = 0; s < 20; s++) {
       const a = (s * Math.PI * 2) / 20;
@@ -1343,8 +1250,7 @@ maxHp: 70 * scale * 6, spd: 2.5, r: 18, color: '#ff007f', kind: 'tank', boss: fa
     }
     for (let k = 0; k < 15; k++) {
       const a = (k * Math.PI * 2) / 15 + 0.15;
-      mobs.push({ x: player.x + Math.cos(a) * 330, y: player.y + Math.sin(a) * 330, hp: 35 * scale * 2, maxHp: 35 * scale * 2, spd: 3.6, 
-r: 13, color: '#ff0055', kind: 'drone', kamikaze: true, boss: false, epic: false });
+      mobs.push({ x: player.x + Math.cos(a) * 330, y: player.y + Math.sin(a) * 330, hp: 35 * scale * 2, maxHp: 35 * scale * 2, spd: 3.6, r: 13, color: '#ff0055', kind: 'drone', kamikaze: true, boss: false, epic: false });
     }
     toast("🌀 ВЫ ВОШЛИ В ПОРТАЛ БЕЗДНЫ! ВЫЖИВИТЕ 20 СЕКУНД ДЛЯ ЧЁРНОГО РЫНКА!");
   }
@@ -1354,14 +1260,12 @@ r: 13, color: '#ff0055', kind: 'drone', kamikaze: true, boss: false, epic: false
     const eInt = Math.floor(skillEnergy);
     document.getElementById('ws-energy').innerText = `${eInt} ⚡`;
     const items = [
-      { id: 'vampBoost', cost: 400, name: `🧬 Адаптер Вампира (Ур.${waveRelics.vampBoost + 1})`, desc: "+15% Макс. HP и ускоряет откат 
-вампиризма" },
+      { id: 'vampBoost', cost: 400, name: `🧬 Адаптер Вампира (Ур.${waveRelics.vampBoost + 1})`, desc: "+15% Макс. HP и ускоряет откат вампиризма" },
       { id: 'haste', cost: 550, name: `⚛️ Квантовый Ускоритель (Ур.${waveRelics.haste + 1})`, desc: "+20% скорострельность и +40% заряд энергии" },
       { id: 'archDrone', cost: 750, name: `👑 Печать Архитектора (Ур.${waveRelics.archDrone + 1})`, desc: "Боевой дрон-убийца и +35% к урону" },
       { id: 'overclock', cost: 500, name: `⚡ Сверх-Конденсатор`, desc: "Мгновенно повышает уровень 2 случайных пушек" },
       { id: 'aegis', cost: 600, name: `🛡️ Неоновый Бастион`, desc: "+100 Макс. HP, полный ремонт и сброс щита" },
-      { id: 'bloodGreed', cost: 850, name: 
-`💰 Контрабандный Чип`, desc: "+40% к добыче кредитов ₵ до конца забега" }
+      { id: 'bloodGreed', cost: 850, name: `💰 Контрабандный Чип`, desc: "+40% к добыче кредитов ₵ до конца забега" }
     ];
     document.getElementById('ws-choices').innerHTML = items.map(it => `
       <div class="card" style="border-color:#ffd700;">
@@ -1369,8 +1273,7 @@ r: 13, color: '#ff0055', kind: 'drone', kamikaze: true, boss: false, epic: false
         <p style="font-size:11px; color:#cbd5e0;">${it.desc}</p>
         <button class="btn-sm btn-gold" ${eInt < it.cost ? 'disabled' : ''} onclick="buyWaveRelic('${it.id}', ${it.cost})">Купить за ${it.cost} ⚡</button>
       </div>`).join('');
-    document.getElementById('w
-ave-shop-modal').style.display = 'flex';
+    document.getElementById('wave-shop-modal').style.display = 'flex';
   }
   function buyWaveRelic(id, cost) {
     if (skillEnergy < cost) return;
@@ -1407,28 +1310,24 @@ ave-shop-modal').style.display = 'flex';
 
   function triggerLevelUp() {
     paused = true; playSfx('lvlup');
-    const availableEvos = EVOLUTIONS.filter(e => 
-e.canShow()).map(e => ({ key: e.key, title: e.title, desc: e.desc, isEvo: true }));
+    const availableEvos = EVOLUTIONS.filter(e => e.canShow()).map(e => ({ key: e.key, title: e.title, desc: e.desc, isEvo: true }));
     const pool = [
       { key: 'blaster', title: `🔫 Плазма-Пушка (Ур. ${weps.blaster + 1})`, desc: "Ускоряет залп и добавляет стволы" },
       { key: 'orbit', title: `🌀 Энерго-Клинки (Ур. ${weps.orbit + 1})`, desc: "Вращающиеся лезвия вокруг корабля" },
       { key: 'lightning', title: `⚡ Шторм Теслы (Ур. ${weps.lightning + 1})`, desc: "Бьёт цепной молнией по врагам" },
       { key: 'aura', title: `❄️ Крио-Поле (Ур. ${weps.aura + 1})`, desc: "Замораживает и сжигает врагов рядом" },
-      { key: 'vamp', title: `🩸 Вампиризм 
-(Ур. ${weps.vamp + 1})`, desc: "Восстанавливает HP за убийства" },
+      { key: 'vamp', title: `🩸 Вампиризм (Ур. ${weps.vamp + 1})`, desc: "Восстанавливает HP за убийства" },
       { key: 'flame', title: `🔥 Огнемёт (Ур. ${weps.flame + 1})`, desc: "Непрерывная струя огня перед кораблём" },
       { key: 'mines', title: `💣 Плазма-Мины (Ур. ${weps.mines + 1})`, desc: "Сбрасывает мощные мины на пути врагов" },
       { key: 'rockets', title: `🚀 Ракетный залп (Ур. ${weps.rockets + 1})`, desc: "Самонаводящиеся ракеты по целям" },
       { key: 'boomerang', title: `🔪 Пила-Бумеранг (Ур. ${weps.boomerang + 1})`, desc: "Прорезает толпу туда и обратно" },
-      { key: 'acid', title: `☠️ Кислотная зона (Ур. ${weps.acid + 1})`, desc: 
-"Разливает токсичные лужи под врагами" },
+      { key: 'acid', title: `☠️ Кислотная зона (Ур. ${weps.acid + 1})`, desc: "Разливает токсичные лужи под врагами" },
       { key: 'turret', title: `🛸 Боевая Турель (Ур. ${weps.turret + 1})`, desc: "Автономный дрон стреляет очередями" },
       { key: 'novaRing', title: `💥 Кольцо Сверхновой (Ур. ${weps.novaRing + 1})`, desc: "Огненная волна вокруг корабля" },
       { key: 'crit', title: `🎯 Крит-Модуль (Ур. ${weps.crit + 1})`, desc: "+6% шанс нанести двойной урон" },
       { key: 'heal', title: "❤️ Нано-Ремонт", desc: "Восстанавливает 50% прочности корпуса" }
     ];
-    const normalChoices = pool.sort(() => Math.random() - 0.5).slice(0, 
-Math.max(0, 3 - availableEvos.length));
+    const normalChoices = pool.sort(() => Math.random() - 0.5).slice(0, Math.max(0, 3 - availableEvos.length));
     const choices = [...availableEvos, ...normalChoices].slice(0, 3);
     document.getElementById('lvlup-choices').innerHTML = choices.map(c => `
       <div class="card ${c.isEvo ? 'evo' : ''}" style="cursor:pointer;" onclick="pickUpgrade('${c.key}', ${!!c.isEvo})">
@@ -1444,8 +1343,7 @@ Math.max(0, 3 - availableEvos.length));
     else if (key === 'heal') { player.hp = Math.min(player.maxHp, player.hp + Math.floor(player.maxHp * 0.5)); playSfx('beacon'); }
     else { weps[key] = (weps[key] || 0) + 1; playSfx('drop'); }
     document.getElementById('lvlup-modal').style.display = 'none';
-    paused = false; lastTickTime = performance.now(); 
-requestAnimationFrame(gameLoop);
+    paused = false; lastTickTime = performance.now(); requestAnimationFrame(gameLoop);
   }
   function spawnBeacon() {
     if (beacon || inPortal) return;
@@ -1458,8 +1356,7 @@ requestAnimationFrame(gameLoop);
   function spawnEpicBoss(tier) {
     const a = Math.random() * Math.PI * 2, dist = 360;
     const bossTypes = [
-      { name: 'АЛЫЙ РАЗРУШИТЕЛЬ', 
-color: '#ff0055', style: 1, spd: 1.25, r: 66 },
+      { name: 'АЛЫЙ РАЗРУШИТЕЛЬ', color: '#ff0055', style: 1, spd: 1.25, r: 66 },
       { name: 'ТЕНЕВОЙ АРХИТЕКТОР', color: '#a855f7', style: 2, spd: 1.05, r: 72 },
       { name: 'ЗОЛОТОЙ ЛЕВИАФАН', color: '#ffd700', style: 3, spd: 0.95, r: 78 }
     ];
@@ -1531,16 +1428,14 @@ color: '#ff0055', style: 1, spd: 1.25, r: 66 },
 
     ctx.save(); ctx.translate(sx, sy); ctx.rotate(player.angle);
     if (player.invuln > 0) ctx.globalAlpha = 0.65;
-    if (berserkTimer > 0) { ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 28, 0, 
-Math.PI * 2); ctx.stroke(); }
+    if (berserkTimer > 0) { ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.stroke(); }
     const flame = 12 + Math.sin(frame * 0.7) * 6;
     ctx.fillStyle = (auraItem && auraTier > 0) ? auraItem.color : '#00f3ff';
     ctx.beginPath(); ctx.moveTo(-14, -5); ctx.lineTo(-14 - flame, 0); ctx.lineTo(-14, 5); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#111827'; ctx.strokeStyle = (auraItem && auraTier > 0) ? auraItem.color : player.color; ctx.lineWidth = 2.5;
     if (auraItem && auraTier > 0) { ctx.shadowColor = auraItem.color; ctx.shadowBlur = 10 + auraTier * 6; }
     ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-12, -16); ctx.lineTo(-6, 0); ctx.lineTo(-12, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.shadowBlur = 0; ctx.fillStyle = 
-'#fff'; ctx.beginPath(); ctx.arc(4, 0, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, 0, 4, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
 
@@ -1562,8 +1457,7 @@ Math.PI * 2); ctx.stroke(); }
       ctx.rotate(frame * (m.epic ? 0.04 : (m.boss ? 0.03 : 0.01)));
       const sides = m.epic ? 10 : 6;
       ctx.beginPath();
-      for (let s = 0; s < sides; s++) { const a = (s * Math.PI * 2) / 
-sides; ctx.lineTo(Math.cos(a) * m.r, Math.sin(a) * m.r); }
+      for (let s = 0; s < sides; s++) { const a = (s * Math.PI * 2) / sides; ctx.lineTo(Math.cos(a) * m.r, Math.sin(a) * m.r); }
       ctx.closePath(); ctx.fill(); ctx.stroke();
       if (m.epic) {
         ctx.strokeStyle = m.bStyle === 2 ? '#00f3ff' : (m.bStyle === 3 ? '#ff0055' : '#ffd700');
@@ -1590,8 +1484,7 @@ sides; ctx.lineTo(Math.cos(a) * m.r, Math.sin(a) * m.r); }
     if (diff > 0.15) simAcc = 0;
     simAcc += Math.min(0.15, diff);
     const STEP = 1 / 144;
-    if (simAcc < STEP) 
-{ requestAnimationFrame(gameLoop); return; }
+    if (simAcc < STEP) { requestAnimationFrame(gameLoop); return; }
     const realDt = STEP;
     let steps = 0;
     while (simAcc >= STEP && steps < 4) {
@@ -1604,8 +1497,7 @@ sides; ctx.lineTo(Math.cos(a) * m.r, Math.sin(a) * m.r); }
       if (overdriveTimer > 0) overdriveTimer--;
       if (berserkTimer > 0) berserkTimer--;
       if (vampCd > 0) vampCd--;
-      if (armorBreakTimer > 0) 
-armorBreakTimer--;
+      if (armorBreakTimer > 0) armorBreakTimer--;
     }
 
     const rageMult = 1 + Math.floor(secElapsed / 180) * 0.25;
@@ -1616,8 +1508,7 @@ armorBreakTimer--;
       if (!inPortal && !beacon && secElapsed >= 25 && secElapsed % 35 === 0) spawnBeacon();
 
       if (save.planet === 'cyber' && secElapsed % 14 === 0 && mobs.length > 0) {
-        [...mobs].sort((a, b) => Math.hypot(a.x - player.x, a.y - 
-player.y) - Math.hypot(b.x - player.x, b.y - player.y)).slice(0, 2).forEach(t => {
+        [...mobs].sort((a, b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y)).slice(0, 2).forEach(t => {
           t.hp -= 45 + player.lvl * 6; bolts.push({ x1: player.x, y1: player.y, x2: t.x, y2: t.y, life: 12 });
         });
       }
@@ -1626,8 +1517,7 @@ player.y) - Math.hypot(b.x - player.x, b.y - player.y)).slice(0, 2).forEach(t =>
         planetHazards.push({ type: 'mars_meteor', x: target.x, y: target.y, r: 85, timer: 42 });
       }
       if (save.planet === 'europa' && secElapsed % 7 === 0) {
-        planetWaves.push({ x: player.x, 
-y: player.y, r: 22, maxR: 220, color: '#38bdf8', life: 22 });
+        planetWaves.push({ x: player.x, y: player.y, r: 22, maxR: 220, color: '#38bdf8', life: 22 });
         mobs.forEach(m => { if (Math.hypot(m.x - player.x, m.y - player.y) < 220 && !m.epic) { m.stunTimer = Math.max(m.stunTimer || 0, 95); m.hp -= 20 + player.lvl * 4; } });
       }
       if (save.planet === 'titan_p' && secElapsed % 9 === 0) {
@@ -1642,8 +1532,7 @@ y: player.y, r: 22, maxR: 220, color: '#38bdf8', life: 22 });
 
       if (inPortal && secElapsed % 5 === 0) {
         const offX = (Math.random() - 0.5) * 200, offY = (Math.random() - 0.5) * 200;
-        arenaLasers.push({ axis: 'h', pos: 
-portalCenter.y - 110 + offY, timer: 80 }); arenaLasers.push({ axis: 'h', pos: portalCenter.y + 110 + offY, timer: 80 });
+        arenaLasers.push({ axis: 'h', pos: portalCenter.y - 110 + offY, timer: 80 }); arenaLasers.push({ axis: 'h', pos: portalCenter.y + 110 + offY, timer: 80 });
         arenaLasers.push({ axis: 'v', pos: portalCenter.x - 110 + offX, timer: 80 }); arenaLasers.push({ axis: 'v', pos: portalCenter.x + 110 + offX, timer: 80 });
       }
       if (!inPortal && secElapsed % 60 === 0) {
@@ -1651,19 +1540,16 @@ portalCenter.y - 110 + offY, timer: 80 }); arenaLasers.push({ axis: 'h', pos: po
         playSfx('boss');
         toast(`🌊 МЕГА-ВОЛНА #${waveNum}: ПРОДЕРЖИТЕСЬ 15 СЕК ДЛЯ ПОРТАЛА!`);
         megaWaveTimer = 900; megaCenter = { x: player.x, y: player.y };
-        const scale = (1 + secElapsed * 0.04) 
-* (1 + waveNum * 0.15);
+        const scale = (1 + secElapsed * 0.04) * (1 + waveNum * 0.15);
         for (let w = 0; w < 40; w++) { const a = (w * Math.PI * 2) / 40 + Math.random() * 0.1, dist = 340 + (w % 3) * 30; mobs.push({ x: player.x + Math.cos(a) * dist, y: player.y + Math.sin(a) * dist, hp: 60 * scale * 4, maxHp: 60 * scale * 4, spd: 2.3, r: 17, color: '#ff5500', kind: 'tank', boss: false, epic: false }); }
         for (let s = 0; s < 15; s++) { const a = (s * Math.PI * 2) / 15; mobs.push({ x: player.x + Math.cos(a) * 330, y: player.y + Math.sin(a) * 330, hp: 45 * scale * 3, maxHp: 45 * scale * 3, spd: 1.5, r: 15, color: '#a855f7', kind: 'spider', shooter: true, shootCd: 60 + s * 6, boss: false, epic: false }); }
-        for (let k = 0; k < 10; k++) { const a = (k * Math.PI * 2) / 10 + 0.2; 
-mobs.push({ x: player.x + Math.cos(a) * 350, y: player.y + Math.sin(a) * 350, hp: 30 * scale * 2, maxHp: 30 * scale * 2, spd: 3.3, r: 13, color: '#ff0055', kind: 'drone', kamikaze: true, boss: false, epic: false }); }
+        for (let k = 0; k < 10; k++) { const a = (k * Math.PI * 2) / 10 + 0.2; mobs.push({ x: player.x + Math.cos(a) * 350, y: player.y + Math.sin(a) * 350, hp: 30 * scale * 2, maxHp: 30 * scale * 2, spd: 3.3, r: 13, color: '#ff0055', kind: 'drone', kamikaze: true, boss: false, epic: false }); }
       }
       if (!inPortal && secElapsed % 30 === 0) {
         toast("🚨 ЛАЗЕРНАЯ СЕТКА! УВОРАЧИВАЙТЕСЬ!");
         const offX = (Math.random() - 0.5) * 260, offY = (Math.random() - 0.5) * 260;
         arenaLasers.push({ axis: 'h', pos: player.y - 140 + offY, timer: 95 }); arenaLasers.push({ axis: 'h', pos: player.y + 140 + offY, timer: 95 });
-        arenaLasers.push({ axis: 'v', pos: player.x - 160 + offX, timer: 95 }); 
-arenaLasers.push({ axis: 'v', pos: player.x + 160 + offX, timer: 95 });
+        arenaLasers.push({ axis: 'v', pos: player.x - 160 + offX, timer: 95 }); arenaLasers.push({ axis: 'v', pos: player.x + 160 + offX, timer: 95 });
       }
       if (secElapsed % 8 === 0) meteors.push({ x: player.x, y: player.y, r: 75, timer: 75 });
       if (secElapsed % 25 === 0) { const a = Math.random() * Math.PI * 2; powerOrbs.push({ x: player.x + Math.cos(a) * 400, y: player.y + Math.sin(a) * 400, life: 720 }); }
@@ -1684,8 +1570,7 @@ arenaLasers.push({ axis: 'v', pos: player.x + 160 + offX, timer: 95 });
     const planetMars = save.planet === 'mars' ? 1.15 : 1;
     const planetEuropaHaste = save.planet === 'europa' ? 1.15 : 1;
     const planetTitanAcid = save.planet === 'titan_p' ? 1.3 : 1;
-    const planetVoidCrit = save.planet 
-=== 'void' ? 0.12 : 0;
+    const planetVoidCrit = save.planet === 'void' ? 0.12 : 0;
     const planetVoidEnergy = (save.planet === 'void' ? 1.25 : 1) * (save.planet === 'cyber' ? 1.1 : 1);
 
     const spawnRate = Math.max(10, 44 - Math.floor(secElapsed / 4));
@@ -1700,8 +1585,7 @@ arenaLasers.push({ axis: 'v', pos: player.x + 160 + offX, timer: 95 });
 
     const blasterCd = Math.max(7, Math.round((32 - weps.blaster * 3) / hasteMult));
     if (weps.blaster > 0 && frame % blasterCd === 0 && mobs.length > 0) {
-      const sorted = [...mobs].sort((a, 
-b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y));
+      const sorted = [...mobs].sort((a, b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.y - player.y));
       const shots = Math.min(sorted.length, (evos.evoPlasma ? 3 : 1) + Math.floor(weps.blaster / 2));
       playSfx('shoot');
       for (let i = 0; i < shots; i++) {
@@ -1711,8 +1595,7 @@ b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.
           x: player.x, y: player.y,
           vx: Math.cos(ang) * (evos.evoPlasma ? 12 : 10),
           vy: Math.sin(ang) * (evos.evoPlasma ? 12 : 10),
-          dmg: calcDmg((evos.evoPlasma ? 
-28 : 16) + weps.blaster * (evos.evoPlasma ? 9 : 7)),
+          dmg: calcDmg((evos.evoPlasma ? 28 : 16) + weps.blaster * (evos.evoPlasma ? 9 : 7)),
           life: 65, pierce: evos.evoPlasma ? 2 : 0, hitIds: new Set()
         });
       }
@@ -1721,8 +1604,7 @@ b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.
       const t = mobs[0], ang = Math.atan2(t.y - player.y, t.x - player.x);
       bullets.push({ x: player.x + 28, y: player.y - 28, vx: Math.cos(ang) * 11, vy: Math.sin(ang) * 11, dmg: calcDmg(20 + waveRelics.archDrone * 15), life: 60, gold: true, pierce: 0, hitIds: new Set() });
     }
-    if (weps.lightning > 0 && frame 
-% Math.max(20, Math.round((62 - weps.lightning * 6) / hasteMult)) === 0 && mobs.length > 0) {
+    if (weps.lightning > 0 && frame % Math.max(20, Math.round((62 - weps.lightning * 6) / hasteMult)) === 0 && mobs.length > 0) {
       const targets = mobs.filter(m => Math.hypot(m.x - player.x, m.y - player.y) < 280).slice(0, 1 + weps.lightning);
       if (targets.length > 0) playSfx('zap');
       targets.forEach(t => { const d = calcDmg(24 + weps.lightning * 12); t.hp -= d; skillEnergy = Math.min(1000, skillEnergy + (t.epic ? 0.8 : 0.2) * planetVoidEnergy); dmgTexts.push({ x: t.x, y: t.y - 10, txt: d, color: '#00f3ff', life: 22 }); bolts.push({ x1: player.x, y1: player.y, x2: t.x, y2: t.y, life: 8 }); });
@@ -1739,16 +1621,14 @@ b) => Math.hypot(a.x - player.x, a.y - player.y) - Math.hypot(b.x - player.x, b.
     const cx = canvas.width / 2 - player.x, cy = canvas.height / 2 - player.y;
     ctx.strokeStyle = inPortal ? '#3b0764' : curPl.grid; ctx.lineWidth = 1;
     const viewW = canvas.width / camZoom, viewH = canvas.height / camZoom;
-    const step = 60, startX = Math.floor(player.x / step) * 
-step - viewW / 2 - step, startY = Math.floor(player.y / step) * step - viewH / 2 - step;
+    const step = 60, startX = Math.floor(player.x / step) * step - viewW / 2 - step, startY = Math.floor(player.y / step) * step - viewH / 2 - step;
     for (let gx = startX; gx < startX + viewW + step * 2; gx += step) { ctx.beginPath(); ctx.moveTo(gx + cx, -viewH); ctx.lineTo(gx + cx, canvas.height + viewH); ctx.stroke(); }
     for (let gy = startY; gy < startY + viewH + step * 2; gy += step) { ctx.beginPath(); ctx.moveTo(-viewW, gy + cy); ctx.lineTo(canvas.width + viewW, gy + cy); ctx.stroke(); }
 
     for (let i = planetWaves.length - 1; i >= 0; i--) {
       const pw = planetWaves[i]; pw.life--;
       if (pw.life <= 0) { planetWaves.splice(i, 1); continue; }
-      const curR = pw.maxR > pw.r ? pw.r 
-+ (pw.maxR - pw.r) * (1 - pw.life / 22) : pw.r * (pw.life / 24);
+      const curR = pw.maxR > pw.r ? pw.r + (pw.maxR - pw.r) * (1 - pw.life / 22) : pw.r * (pw.life / 24);
       ctx.save(); ctx.strokeStyle = pw.color; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(pw.x + cx, pw.y + cy, Math.max(6, curR), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
     }
@@ -1780,8 +1660,7 @@ step - viewW / 2 - step, startY = Math.floor(player.y / step) * step - viewH / 2
 
     if (beacon && !inPortal) {
       beacon.life -= realDt;
-      const distB = Math.hypot(player.x - 
-beacon.x, player.y - beacon.y);
+      const distB = Math.hypot(player.x - beacon.x, player.y - beacon.y);
       const inside = distB <= beacon.r;
       if (inside) beacon.progress += realDt;
       const bx = beacon.x + cx, by = beacon.y + cy;
@@ -1812,15 +1691,13 @@ beacon.x, player.y - beacon.y);
     if (inPortal && portalTrialTimer > 0) {
       portalTrialTimer--;
       const pRing = 340;
-      ctx.save(); ctx.strokeStyle 
-= '#a855f7'; ctx.lineWidth = 6; ctx.setLineDash([16, 8]);
+      ctx.save(); ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 6; ctx.setLineDash([16, 8]);
       ctx.beginPath(); ctx.arc(portalCenter.x + cx, portalCenter.y + cy, pRing, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       const dCenter = Math.hypot(player.x - portalCenter.x, player.y - portalCenter.y);
       if (dCenter > pRing) {
         const a = Math.atan2(player.y - portalCenter.y, player.x - portalCenter.x);
         player.x = portalCenter.x + Math.cos(a) * pRing; player.y = portalCenter.y + Math.sin(a) * pRing;
-        if (player.invuln <= 0) { player.hp -= 18 * rageMult; player.invuln = 25; playSfx('hit'); toast("⚡ БАРЬЕР ПОРТАЛА! НЕ ВЫХОДИТЕ ЗА 
-КРАЙ!"); }
+        if (player.invuln <= 0) { player.hp -= 18 * rageMult; player.invuln = 25; playSfx('hit'); toast("⚡ БАРЬЕР ПОРТАЛА! НЕ ВЫХОДИТЕ ЗА КРАЙ!"); }
       }
       if (portalTrialTimer <= 0) {
         ctx.restore();
@@ -1851,16 +1728,14 @@ beacon.x, player.y - beacon.y);
     }
 
     const activeAuraObj = save.activeAura ? COLLECTION_ITEMS.find(x => x.id === save.activeAura) : null;
-    const activeAuraLvl = activeAuraObj ? 
-getAuraTier(activeAuraObj.id) : 0;
+    const activeAuraLvl = activeAuraObj ? getAuraTier(activeAuraObj.id) : 0;
     const trailRgb = (activeAuraObj && activeAuraLvl > 0) ? activeAuraObj.rgb : '0, 243, 255';
     for (let i = trail.length - 1; i >= 0; i--) { const tr = trail[i]; tr.life--; ctx.fillStyle = `rgba(${trailRgb}, ${tr.life * (activeAuraLvl > 0 ? 0.04 : 0.02)})`; ctx.beginPath(); ctx.arc(tr.x + cx, tr.y + cy, activeAuraLvl >= 2 ? 8 : 6, 0, Math.PI * 2); ctx.fill(); if (tr.life <= 0) trail.splice(i, 1); }
 
     if (weps.aura > 0) {
       const aRad = 85 + weps.aura * 22;
       ctx.fillStyle = 'rgba(0, 243, 255, 0.07)'; ctx.strokeStyle = 'rgba(0, 243, 255, 0.35)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(canvas.width / 2, 
-canvas.height / 2, aRad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(canvas.width / 2, canvas.height / 2, aRad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       if (frame % 15 === 0) mobs.forEach(m => { if (Math.hypot(m.x - player.x, m.y - player.y) < aRad) m.hp -= calcDmg(6 + weps.aura * 4); });
     }
     if (weps.orbit > 0) {
@@ -1868,8 +1743,7 @@ canvas.height / 2, aRad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       for (let i = 0; i < count; i++) {
         const a = frame * 0.07 + (i * Math.PI * 2) / count, ox = player.x + Math.cos(a) * oRad, oy = player.y + Math.sin(a) * oRad;
         ctx.fillStyle = '#a855f7'; ctx.beginPath(); ctx.arc(ox + cx, oy + cy, 9, 0, Math.PI * 2); ctx.fill();
-        mobs.forEach(m => { if 
-(Math.hypot(m.x - ox, m.y - oy) < m.r + 10) m.hp -= calcDmg(2.4 + weps.orbit * 0.8); });
+        mobs.forEach(m => { if (Math.hypot(m.x - ox, m.y - oy) < m.r + 10) m.hp -= calcDmg(2.4 + weps.orbit * 0.8); });
       }
     }
 
@@ -1880,8 +1754,7 @@ canvas.height / 2, aRad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       if (d < 22) {
         playSfx('gem');
         if (g.coin) {
-          const chipMineMult = 1 + 
-getEquippedChipBonus('mine') / 100;
+          const chipMineMult = 1 + getEquippedChipBonus('mine') / 100;
           const mult = (1 + (save.imp.mine || 0) * 0.15) * chipMineMult * (save.x2 ? 2 : 1) * (save.hero === 'omega' ? 1.25 : 1) * (1 + (waveRelics.bloodGreed || 0) * 0.4);
           runCoins += Math.max(1, Math.round(g.val * mult));
         } else {
@@ -1902,16 +1775,14 @@ getEquippedChipBonus('mine') / 100;
       const cd = colDrops[i], d = Math.hypot(player.x - cd.x, player.y - cd.y);
       cd.life -= realDt * 60;
       if (cd.life <= 0) { colDrops.splice(i, 1); continue; }
-      if (d < magRad) { cd.x += ((player.x 
-- cd.x) / d) * 8.5; cd.y += ((player.y - cd.y) / d) * 8.5; }
+      if (d < magRad) { cd.x += ((player.x - cd.x) / d) * 8.5; cd.y += ((player.y - cd.y) / d) * 8.5; }
       if (d < 26) {
         const it = cd.item, prev = save.col[it.id] || 0, next = prev + cd.qty;
         save.col[it.id] = next; playSfx('drop');
         if (prev < 50 && next >= 50) { if (!save.activeAura) save.activeAura = it.id; toast(`✨ ОТКРЫТО СВЕЧЕНИЕ (50 шт.): ${it.icon} ${it.name}!`); }
         else if (prev < 100 && next >= 100) { save.activeAura = it.id; toast(`🌟 ОТКРЫТО КОЛЬЦО (100 шт.): ${it.icon} ${it.name}!`); }
         else if (prev < 200 && next >= 200) { save.activeAura = it.id; toast(`👑 ЭПИЧЕСКАЯ АУРА (200 шт.): ${it.icon} ${it.name}!`); }
-        persist(); explode(cd.x, cd.y, 
-it.color, 10);
+        persist(); explode(cd.x, cd.y, it.color, 10);
         if (dmgTexts.length < 45) dmgTexts.push({ x: cd.x, y: cd.y - 12, txt: `${it.icon}+${cd.qty}`, color: it.color, life: 28 });
         colDrops.splice(i, 1); continue;
       }
@@ -1940,8 +1811,7 @@ it.color, 10);
       }
     }
 
-    if (weps.mines > 0 && frame % Math.max(35, 110 - weps.mines * 12) 
-=== 0) {
+    if (weps.mines > 0 && frame % Math.max(35, 110 - weps.mines * 12) === 0) {
       const chipMineWepMult = 1 + getEquippedChipBonus('mine_wep') / 100;
       placedMines.push({ x: player.x, y: player.y, dmg: Math.round(calcDmg(45 + weps.mines * 25) * chipMineWepMult), life: 600 });
     }
@@ -1949,8 +1819,7 @@ it.color, 10);
       const mn = placedMines[i]; mn.life--;
       if (mn.life <= 0) { placedMines.splice(i, 1); continue; }
       ctx.fillStyle = (frame % 20 < 10) ? '#ff0055' : '#ffd700'; ctx.beginPath(); ctx.arc(mn.x + cx, mn.y + cy, 7, 0, Math.PI * 2); ctx.fill();
-      if (mobs.some(m => 
-Math.hypot(m.x - mn.x, m.y - mn.y) < m.r + 14)) {
+      if (mobs.some(m => Math.hypot(m.x - mn.x, m.y - mn.y) < m.r + 14)) {
         playSfx('rocket');
         explode(mn.x, mn.y, '#ff5500', 18); mobs.forEach(m => { if (Math.hypot(m.x - mn.x, m.y - mn.y) < 95) m.hp -= mn.dmg; }); placedMines.splice(i, 1);
       }
@@ -1968,8 +1837,7 @@ Math.hypot(m.x - mn.x, m.y - mn.y) < m.r + 14)) {
 
     if (weps.boomerang > 0 && frame % Math.max(40, 100 - weps.boomerang * 10) === 0) {
       const a = player.angle + (Math.random() - 0.5) * 0.5;
-      boomerangs.push({ x: player.x, y: player.y, vx: Math.cos(a) * 11, vy: 
-Math.sin(a) * 11, dmg: calcDmg(18 + weps.boomerang * 10), life: 70 });
+      boomerangs.push({ x: player.x, y: player.y, vx: Math.cos(a) * 11, vy: Math.sin(a) * 11, dmg: calcDmg(18 + weps.boomerang * 10), life: 70 });
     }
     for (let i = boomerangs.length - 1; i >= 0; i--) {
       const bm = boomerangs[i]; bm.life--;
@@ -1977,8 +1845,7 @@ Math.sin(a) * 11, dmg: calcDmg(18 + weps.boomerang * 10), life: 70 });
       bm.x += bm.vx; bm.y += bm.vy;
       ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(bm.x + cx, bm.y + cy, 10, frame * 0.3, frame * 0.3 + 4.5); ctx.stroke();
       if (frame % 6 === 0) mobs.forEach(m => { if (Math.hypot(m.x - bm.x, m.y - bm.y) < m.r + 12) m.hp -= bm.dmg; });
-      if (bm.life <= 0) 
-boomerangs.splice(i, 1);
+      if (bm.life <= 0) boomerangs.splice(i, 1);
     }
 
     if (weps.acid > 0 && frame % Math.max(55, 140 - weps.acid * 14) === 0 && mobs.length > 0) {
@@ -1988,8 +1855,7 @@ boomerangs.splice(i, 1);
     for (let i = acidPools.length - 1; i >= 0; i--) {
       const ap = acidPools[i]; ap.life--;
       if (ap.life <= 0) { acidPools.splice(i, 1); continue; }
-      ctx.fillStyle = 'rgba(0, 255, 102, 
-0.16)'; ctx.beginPath(); ctx.arc(ap.x + cx, ap.y + cy, ap.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(0, 255, 102, 0.16)'; ctx.beginPath(); ctx.arc(ap.x + cx, ap.y + cy, ap.r, 0, Math.PI * 2); ctx.fill();
       if (frame % 15 === 0) mobs.forEach(m => { if (Math.hypot(m.x - ap.x, m.y - ap.y) < ap.r + m.r) m.hp -= ap.dmg; });
     }
 
@@ -2007,8 +1873,7 @@ boomerangs.splice(i, 1);
       waveTrader.life--;
       if (waveTrader.life <= 0) waveTrader = null;
       else {
-        const px = waveTrader.x + cx, py = 
-waveTrader.y + cy;
+        const px = waveTrader.x + cx, py = waveTrader.y + cy;
         ctx.save(); ctx.translate(px, py);
         ctx.rotate(frame * 0.05); ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 4; ctx.setLineDash([14, 8]);
         ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
@@ -2016,8 +1881,7 @@ waveTrader.y + cy;
         ctx.beginPath(); ctx.arc(0, 0, 16, 0, Math.PI * 2); ctx.stroke();
         ctx.fillStyle = 'rgba(168, 85, 247, 0.35)'; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
-        if (Math.hypot(player.x - waveTrader.x, player.y - 
-waveTrader.y) < 34) enterPortalTrial();
+        if (Math.hypot(player.x - waveTrader.x, player.y - waveTrader.y) < 34) enterPortalTrial();
       }
     }
     for (let i = arenaLasers.length - 1; i >= 0; i--) {
@@ -2029,8 +1893,7 @@ waveTrader.y) < 34) enterPortalTrial();
       ctx.beginPath();
       if (lz.axis === 'h') {
         ctx.moveTo(-viewW, lz.pos + cy); ctx.lineTo(canvas.width + viewW, lz.pos + cy);
-        if (firing && Math.abs(player.y - lz.pos) < 18 && player.invuln <= 
-0) { player.hp -= 40 * rageMult; player.invuln = 35; playSfx('hit'); explode(player.x, player.y, '#00f3ff', 14); toast("⚡ ПОПАДАНИЕ ЛАЗЕРА!"); }
+        if (firing && Math.abs(player.y - lz.pos) < 18 && player.invuln <= 0) { player.hp -= 40 * rageMult; player.invuln = 35; playSfx('hit'); explode(player.x, player.y, '#00f3ff', 14); toast("⚡ ПОПАДАНИЕ ЛАЗЕРА!"); }
       } else {
         ctx.moveTo(lz.pos + cx, -viewH); ctx.lineTo(lz.pos + cx, canvas.height + viewH);
         if (firing && Math.abs(player.x - lz.pos) < 18 && player.invuln <= 0) { player.hp -= 40 * rageMult; player.invuln = 35; playSfx('hit'); explode(player.x, player.y, '#00f3ff', 14); toast("⚡ ПОПАДАНИЕ ЛАЗЕРА!"); }
@@ -2046,8 +1909,7 @@ waveTrader.y) < 34) enterPortalTrial();
       ctx.beginPath(); ctx.arc(mt.x + cx, mt.y + cy, mt.r * Math.max(0, mt.timer / 75), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
       if (mt.timer <= 0) {
         explode(mt.x, mt.y, '#ff5500', 30);
-        if (Math.hypot(player.x - mt.x, player.y - mt.y) < mt.r && player.invuln <= 0) { player.hp -= 35 * rageMult; player.invuln = 30; 
-playSfx('hit'); toast("☄️ ПОПАДАНИЕ МЕТЕОРИТА!"); }
+        if (Math.hypot(player.x - mt.x, player.y - mt.y) < mt.r && player.invuln <= 0) { player.hp -= 35 * rageMult; player.invuln = 30; playSfx('hit'); toast("☄️ ПОПАДАНИЕ МЕТЕОРИТА!"); }
         meteors.splice(i, 1);
       }
     }
@@ -2056,8 +1918,7 @@ playSfx('hit'); toast("☄️ ПОПАДАНИЕ МЕТЕОРИТА!"); }
       const po = powerOrbs[i]; po.life--;
       if (po.life <= 0) { powerOrbs.splice(i, 1); continue; }
       ctx.fillStyle = '#00f3ff'; ctx.beginPath(); ctx.arc(po.x + cx, po.y + cy, 13 + Math.sin(frame * 0.2) * 3, 0, Math.PI * 2); ctx.fill();
-      if (Math.hypot(player.x - po.x, player.y - po.y) < 32) { overdriveTimer = 600; playSfx('beacon'); toast("⚡ ПЕРЕГРУЗКА: +50% УРОНА НА 10 СЕКУНД!"); explode(po.x, po.y, 
-'#00f3ff', 20); powerOrbs.splice(i, 1); }
+      if (Math.hypot(player.x - po.x, player.y - po.y) < 32) { overdriveTimer = 600; playSfx('beacon'); toast("⚡ ПЕРЕГРУЗКА: +50% УРОНА НА 10 СЕКУНД!"); explode(po.x, po.y, '#00f3ff', 20); powerOrbs.splice(i, 1); }
     }
 
     for (let i = lootBoxes.length - 1; i >= 0; i--) {
@@ -2074,8 +1935,7 @@ playSfx('hit'); toast("☄️ ПОПАДАНИЕ МЕТЕОРИТА!"); }
 
     if (legWeps.orbital > 0 && frame % 100 === 0 && mobs.length > 0) {
       const t = mobs[Math.floor(Math.random() * mobs.length)]; playSfx('zap');
-      mobs.forEach(m => { if (Math.hypot(m.x - t.x, m.y - t.y) < 130) m.hp -= calcDmg(200 * legWeps.orbital) + (m.epic ? Math.round(m.maxHp * 
-0.005) : 0); });
+      mobs.forEach(m => { if (Math.hypot(m.x - t.x, m.y - t.y) < 130) m.hp -= calcDmg(200 * legWeps.orbital) + (m.epic ? Math.round(m.maxHp * 0.005) : 0); });
       explode(t.x, t.y, '#00f3ff', 22); bolts.push({ x1: t.x, y1: t.y - 420, x2: t.x, y2: t.y, life: 14 });
     }
     if (legWeps.nova > 0 && frame % 90 === 0) {
@@ -2083,14 +1943,12 @@ playSfx('hit'); toast("☄️ ПОПАДАНИЕ МЕТЕОРИТА!"); }
       for (let k = 0; k < 12; k++) { const a = (k * Math.PI * 2) / 12; bullets.push({ x: player.x, y: player.y, vx: Math.cos(a) * 11, vy: Math.sin(a) * 11, dmg: calcDmg(60 * legWeps.nova), life: 55, gold: true, pierce: 0, hitIds: new Set() }); }
     }
     if (legWeps.pulse > 0 && frame % 130 === 0) {
-      playSfx('rocket'); ctx.strokeStyle = '#ff007f'; ctx.lineWidth = 4; 
-ctx.beginPath(); ctx.arc(canvas.width / 2, canvas.height / 2, 270, 0, Math.PI * 2); ctx.stroke();
+      playSfx('rocket'); ctx.strokeStyle = '#ff007f'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(canvas.width / 2, canvas.height / 2, 270, 0, Math.PI * 2); ctx.stroke();
       mobs.forEach(m => { const d = Math.hypot(m.x - player.x, m.y - player.y); if (d < 270 && d > 1) { m.hp -= calcDmg(110 * legWeps.pulse); if (!m.epic) { m.x += ((m.x - player.x) / d) * 90; m.y += ((m.y - player.y) / d) * 90; } } });
     }
     if (legWeps.shotgun > 0 && frame % 45 === 0) {
       playSfx('shoot');
-      for (let s = -2; s <= 2; s++) { const a = player.angle + s * 0.16; bullets.push({ x: player.x, y: player.y, vx: Math.cos(a) * 13, vy: Math.sin(a) * 13, dmg: calcDmg(45 * legWeps.shotgun), life: 36, gold: true, pierce: 0, hitIds: new 
-Set() }); }
+      for (let s = -2; s <= 2; s++) { const a = player.angle + s * 0.16; bullets.push({ x: player.x, y: player.y, vx: Math.cos(a) * 13, vy: Math.sin(a) * 13, dmg: calcDmg(45 * legWeps.shotgun), life: 36, gold: true, pierce: 0, hitIds: new Set() }); }
     }
     const energyMult = (1 + waveRelics.haste * 0.4) * planetVoidEnergy;
     for (let i = bullets.length - 1; i >= 0; i--) {
@@ -2099,8 +1957,7 @@ Set() }); }
       ctx.fillStyle = b.gold ? '#ffd700' : (b.pierce > 0 ? '#a855f7' : '#00f3ff'); ctx.beginPath(); ctx.arc(b.x + cx, b.y + cy, b.pierce > 0 ? 6.5 : 5, 0, Math.PI * 2); ctx.fill();
       for (let j = 0; j < mobs.length; j++) {
         if (b.hitIds && b.hitIds.has(j)) continue;
-        if (Math.hypot(mobs[j].x - b.x, 
-mobs[j].y - b.y) < mobs[j].r + 5) {
+        if (Math.hypot(mobs[j].x - b.x, mobs[j].y - b.y) < mobs[j].r + 5) {
           const antiBoss = (mobs[j].epic && b.gold) ? Math.round(mobs[j].maxHp * 0.0035) : 0;
           const totalHit = b.dmg + antiBoss;
           mobs[j].hp -= totalHit;
@@ -2120,8 +1977,7 @@ mobs[j].y - b.y) < mobs[j].r + 5) {
       ctx.fillStyle = '#ff0055'; ctx.beginPath(); ctx.arc(es.x + cx, es.y + cy, 8, 0, Math.PI * 2); ctx.fill();
       if (Math.hypot(player.x - es.x, player.y - es.y) < 18 && player.invuln <= 0) {
         if ((save.imp.shield || 0) > 0 && player.shieldCd <= 0) {
-          player.invuln = 
-60; player.shieldCd = Math.round(Math.max(240, 660 - save.imp.shield * 75) / chipShieldMult); toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!");
+          player.invuln = 60; player.shieldCd = Math.round(Math.max(240, 660 - save.imp.shield * 75) / chipShieldMult); toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!");
         } else { player.hp -= 16 * rageMult; player.invuln = 25; playSfx('hit'); explode(player.x, player.y, '#ff0055', 10); }
         enemyShots.splice(i, 1);
       }
@@ -2131,8 +1987,7 @@ mobs[j].y - b.y) < mobs[j].r + 5) {
     const chipVampMult = 1 + getEquippedChipBonus('vamp') / 100;
     let epicHpSum = 0, epicMaxSum = 0;
     for (let i = mobs.length - 1; i >= 0; i--) {
-      const m = mobs[i], d = 
-Math.hypot(player.x - m.x, player.y - m.y);
+      const m = mobs[i], d = Math.hypot(player.x - m.x, player.y - m.y);
       if (m.stunTimer > 0) { m.stunTimer--; drawEnemy(m, m.x + cx, m.y + cy); continue; }
       if (m.epic) {
         epicHpSum += Math.max(0, m.hp); epicMaxSum += m.maxHp;
@@ -2140,8 +1995,7 @@ Math.hypot(player.x - m.x, player.y - m.y);
         if (m.laserWarn > 0) {
           m.laserWarn--; ctx.save();
           ctx.strokeStyle = m.laserWarn > 18 ? 'rgba(255, 0, 85, 0.45)' : '#ffd700'; ctx.lineWidth = m.laserWarn > 18 ? 3 : 16;
-          ctx.beginPath(); ctx.moveTo(m.x + cx, m.y + cy); ctx.lineTo(m.x + Math.cos(m.laserAng) * 900 + cx, m.y 
-+ Math.sin(m.laserAng) * 900 + cy); ctx.stroke(); ctx.restore();
+          ctx.beginPath(); ctx.moveTo(m.x + cx, m.y + cy); ctx.lineTo(m.x + Math.cos(m.laserAng) * 900 + cx, m.y + Math.sin(m.laserAng) * 900 + cy); ctx.stroke(); ctx.restore();
           if (m.laserWarn <= 18 && m.laserWarn > 0 && player.invuln <= 0) {
             const cross = Math.abs((player.x - m.x) * Math.sin(m.laserAng) - (player.y - m.y) * Math.cos(m.laserAng));
             const dot = (player.x - m.x) * Math.cos(m.laserAng) + (player.y - m.y) * Math.sin(m.laserAng);
@@ -2165,8 +2019,7 @@ Math.hypot(player.x - m.x, player.y - m.y);
         }
       }
       if (m.shooter) { m.shootCd--; if (m.shootCd <= 0 && d < 500) { m.shootCd = 110; const sa = Math.atan2(player.y - m.y, player.x - m.x); enemyShots.push({ x: m.x, y: m.y, vx: Math.cos(sa) * 4.8, vy: Math.sin(sa) * 4.8, life: 130 }); } }
-      if (m.kamikaze && d < m.r + 18) { explode(m.x, m.y, '#ff0055', 22); if 
-(player.invuln <= 0) { player.hp -= 24 * rageMult; player.invuln = 25; armorBreakTimer = 240; playSfx('hit'); toast("💥 КАМИКАДЗЕ: ВАМПИРИЗМ ОТКЛЮЧЕН НА 4 СЕК!"); } mobs.splice(i, 1); continue; }
+      if (m.kamikaze && d < m.r + 18) { explode(m.x, m.y, '#ff0055', 22); if (player.invuln <= 0) { player.hp -= 24 * rageMult; player.invuln = 25; armorBreakTimer = 240; playSfx('hit'); toast("💥 КАМИКАДЗЕ: ВАМПИРИЗМ ОТКЛЮЧЕН НА 4 СЕК!"); } mobs.splice(i, 1); continue; }
       if (m.hp <= 0) {
         kills++; explode(m.x, m.y, m.color, m.epic ? 65 : (m.boss ? 28 : 10));
         if (!inPortal && kills % 300 === 0) spawnEpicBoss(Math.floor(kills / 300));
@@ -2179,8 +2032,7 @@ Math.hypot(player.x - m.x, player.y - m.y);
 
           const chipDropChance = m.epic ? 0.12 : (m.boss ? 0.03 : 0);
           if (chipDropChance > 0 && Math.random() < chipDropChance && save.chips.length < 80) {
-            const droppedChip = 
-rollBattleChip();
+            const droppedChip = rollBattleChip();
             const rar = CHIP_RARITIES[droppedChip.r];
             const tp = CHIP_TYPES.find(x => x.id === droppedChip.t);
             save.chips.push(droppedChip);
@@ -2192,27 +2044,23 @@ rollBattleChip();
           const coinChance = secElapsed > 300 ? 0.05 : 0.10;
           if (m.epic) {
             lootBoxes.push({ x: m.x, y: m.y }); gems.push({ x: m.x + 18, y: m.y, val: 60, coin: true, life: 900 });
-            const miniHp = 
-Math.round(m.maxHp * 0.14);
+            const miniHp = Math.round(m.maxHp * 0.14);
             for (let s = 0; s < 5; s++) { const ang = (s * Math.PI * 2) / 5; mobs.push({ x: m.x + Math.cos(ang) * 55, y: m.y + Math.sin(ang) * 55, hp: miniHp, maxHp: miniHp, spd: m.spd * 1.45, r: 26, color: m.color, kind: 'boss', boss: true, epic: false, noDrop: true }); }
             playSfx('boss'); toast("💥 БОСС РАСКОЛОЛСЯ НА 5 ОСКОЛОЧНЫХ СТРАЖЕЙ!");
             const leftEpics = mobs.filter((x, idx) => idx !== i && x.epic);
             if (leftEpics.length === 0) { enemyShots = new Array(); document.getElementById('boss-bar-wrap').style.display = 'none'; }
-            else document.getElementById('boss-title').innerText = leftEpics.length 
-> 1 ? `⚠️ НА АРЕНЕ ОСТАЛОСЬ ${leftEpics.length} БОССА!` : `⚠️ ОСТАЛСЯ БОСС: ${leftEpics[0].bName}`;
+            else document.getElementById('boss-title').innerText = leftEpics.length > 1 ? `⚠️ НА АРЕНЕ ОСТАЛОСЬ ${leftEpics.length} БОССА!` : `⚠️ ОСТАЛСЯ БОСС: ${leftEpics[0].bName}`;
           } else if (m.boss || Math.random() < coinChance) gems.push({ x: m.x + 8, y: m.y, val: m.boss ? 25 : 2, coin: true, life: 600 });
         }
         mobs.splice(i, 1); continue;
       }
       if (d > 1) { m.x += ((player.x - m.x) / d) * m.spd * steps; m.y += ((player.y - m.y) / d) * m.spd * steps; }
-      if (d < m.r + 14 && player.invuln <= 0) { if ((save.imp.shield || 0) > 0 && player.shieldCd <= 0) { player.invuln = 60; player.shieldCd = Math.round(Math.max(240, 660 - save.imp.shield * 75) / chipShieldMult); 
-toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!"); } else { player.hp -= (m.epic ? 0.9 : (m.boss ? 0.6 : 0.25)) * rageMult; playSfx('hit'); } }
+      if (d < m.r + 14 && player.invuln <= 0) { if ((save.imp.shield || 0) > 0 && player.shieldCd <= 0) { player.invuln = 60; player.shieldCd = Math.round(Math.max(240, 660 - save.imp.shield * 75) / chipShieldMult); toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!"); } else { player.hp -= (m.epic ? 0.9 : (m.boss ? 0.6 : 0.25)) * rageMult; playSfx('hit'); } }
       drawEnemy(m, m.x + cx, m.y + cy);
     }
     for (let i = particles.length - 1; i >= 0; i--) { const p = particles[i]; p.x += p.vx; p.y += p.vy; p.life--; ctx.fillStyle = p.color; ctx.fillRect(p.x + cx, p.y + cy, p.size, p.size); if (p.life <= 0) particles.splice(i, 1); }
     for (let i = dmgTexts.length - 1; i >= 0; i--) { const dt = dmgTexts[i]; dt.y -= 0.8; dt.life--; ctx.fillStyle = dt.color; ctx.font = 'bold 13px Segoe UI'; ctx.fillText(dt.txt, dt.x + cx, dt.y + cy); if (dt.life <= 0) dmgTexts.splice(i, 1); }
-    for (let i = bolts.length - 1; i >= 0; i--) { const b = bolts[i]; 
-b.life--; ctx.strokeStyle = '#00f3ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b.x1 + cx, b.y1 + cy); ctx.lineTo(b.x2 + cx, b.y2 + cy); ctx.stroke(); if (b.life <= 0) bolts.splice(i, 1); }
+    for (let i = bolts.length - 1; i >= 0; i--) { const b = bolts[i]; b.life--; ctx.strokeStyle = '#00f3ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b.x1 + cx, b.y1 + cy); ctx.lineTo(b.x2 + cx, b.y2 + cy); ctx.stroke(); if (b.life <= 0) bolts.splice(i, 1); }
 
     drawPlayerShip(canvas.width / 2, canvas.height / 2);
     if (save.drone || waveRelics.archDrone > 0) { ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.arc(canvas.width / 2 + 28, canvas.height / 2 - 28, 7, 0, Math.PI * 2); ctx.fill(); }
@@ -2224,8 +2072,7 @@ b.life--; ctx.strokeStyle = '#00f3ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.m
       playing = false; document.getElementById('revive-btn').style.display = reviveUsed ? 'none' : 'block';
       document.getElementById('go-stats').innerHTML = `Время выживания: <b>${Math.floor(secElapsed / 60)}м ${secElapsed % 60}с</b><br>Уничтожено врагов: <b>${kills}</b><br>Добыто кредитов: <b style="color:#00ff66;">+${runCoins} ₵</b>`;
       document.getElementById('gameover-modal').style.display = 'flex'; return;
-    
-}
+    }
 
     if (epicMaxSum > 0) document.getElementById('boss-bar-fill').style.width = `${Math.max(0, (epicHpSum / epicMaxSum) * 100)}%`;
 
@@ -2235,8 +2082,7 @@ b.life--; ctx.strokeStyle = '#00f3ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.m
       else { dashBtn.className = ''; dashBtn.innerHTML = '⚡<br>РЫВОК'; }
     }
 
-    
-document.getElementById('hud-hp').innerText = `${Math.ceil(player.hp)}/${player.maxHp}`;
+    document.getElementById('hud-hp').innerText = `${Math.ceil(player.hp)}/${player.maxHp}`;
     document.getElementById('hud-time').innerText = `${String(Math.floor(secElapsed / 60)).padStart(2, '0')}:${String(secElapsed % 60).padStart(2, '0')}`;
     document.getElementById('hud-lvl').innerText = player.lvl;
     document.getElementById('hud-kills').innerText = kills;
@@ -2310,8 +2156,7 @@ document.getElementById('hud-hp').innerText = `${Math.ceil(player.hp)}/${player.
     const q1 = new URLSearchParams(window.location.search).get('vk_user_id');
     const q2 = new URLSearchParams((window.location.hash || '').replace(/^#/, '')).get('vk_user_id');
     if (Number(q1) > 0) _applyVkId(q1);
-    else if (Number(q2) > 0) 
-_applyVkId(q2);
+    else if (Number(q2) > 0) _applyVkId(q2);
   } catch (e) {}
 
   let _vkInitDone = false;
@@ -2325,8 +2170,7 @@ _applyVkId(q2);
       window.vkBridge.send('VKWebAppGetUserInfo')
         .then(u => {
           if (u && u.id) _applyVkId(u.id);
-          else if (_currentVkUserId <= 0) setTimeout(() => 
-_fetchVkUserId(attempt + 1), 400);
+          else if (_currentVkUserId <= 0) setTimeout(() => _fetchVkUserId(attempt + 1), 400);
         })
         .catch(() => {
           if (_currentVkUserId <= 0) setTimeout(() => _fetchVkUserId(attempt + 1), 400);
@@ -2339,8 +2183,7 @@ _fetchVkUserId(attempt + 1), 400);
 
   function redeemVipPromo() {
     const raw = (document.getElementById('vip-promo-input').value || '').trim();
-    if (!raw.startsWith('CSVIP-') || !raw.includes('.')) { toast("❌ Неверный формат промокода!"); return; 
-}
+    if (!raw.startsWith('CSVIP-') || !raw.includes('.')) { toast("❌ Неверный формат промокода!"); return; }
     const dot = raw.lastIndexOf('.');
     const b64 = raw.slice(6, dot), sig = raw.slice(dot + 1);
     try {
@@ -2350,8 +2193,7 @@ _fetchVkUserId(attempt + 1), 400);
       if (data.uid && _currentVkUserId > 0 && Number(data.uid) !== _currentVkUserId) {
         toast(`❌ Этот код выпущен для другого ID ВК (ваш ID: ${_currentVkUserId || 'не определён'})!`);
         return;
-      
-}
+      }
       if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Вы уже активировали этот промокод!"); return; }
       save.usedTradeIds.push(data.tx);
 
@@ -2359,8 +2201,7 @@ _fetchVkUserId(attempt + 1), 400);
       if (data.vip) { save.noAds = true; rewards.push("💎 VIP без рекламы"); }
       if (data.coins > 0) { save.bank += Number(data.coins); rewards.push(`+${Number(data.coins).toLocaleString()} ₵`); }
       if (data.ship && !save.ships.includes(data.ship)) { save.ships.push(data.ship); rewards.push("🚀 Новый экзоскелет"); }
-      if (data.chip && save.chips.length < 80) 
-{
+      if (data.chip && save.chips.length < 80) {
         const rar = CHIP_RARITIES[data.chip.r] || CHIP_RARITIES[0];
         const extras = new Array();
         for (let i = 0; i < rar.extra; i++) {
@@ -2369,8 +2210,7 @@ _fetchVkUserId(attempt + 1), 400);
         }
         save.chips.push({ uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: data.chip.r, t: data.chip.t, v: data.chip.v, ex: extras });
         rewards.push(`🔌 ${rar.name} чип (+${data.chip.v}%)`);
-      
-}
+      }
 
       document.getElementById('vip-promo-input').value = '';
       persist();
