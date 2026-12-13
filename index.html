@@ -1334,12 +1334,21 @@
     }
     ctx.restore();
   }
-    function gameLoop(now) {
+   let simAcc = 0;
+  function gameLoop(now) {
     if (!playing || paused) return;
     if (!now) now = performance.now();
     if (!lastTickTime) lastTickTime = now;
-    const realDt = Math.min(0.1, (now - lastTickTime) / 1000);
-    lastTickTime = now; frame++;
+    const diff = (now - lastTickTime) / 1000;
+    lastTickTime = now;
+    if (diff > 0.1) simAcc = 0;
+    simAcc += Math.min(0.1, diff);
+    const STEP = 1 / 120;
+    if (simAcc < STEP) { requestAnimationFrame(gameLoop); return; }
+    const realDt = STEP;
+    simAcc -= STEP;
+    if (simAcc > STEP * 3) simAcc = 0;
+    frame++;
     if (player.dashCd > 0) player.dashCd--;
     if (player.invuln > 0) player.invuln--;
     if (player.shieldCd > 0) player.shieldCd--;
