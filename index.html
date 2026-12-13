@@ -94,6 +94,7 @@
     <button class="btn-play" onclick="startGame()">▶ В БОЙ</button>
     <button class="btn-menu" onclick="openModal('shop-modal')">🛒 АРСЕНАЛ И МАГАЗИН</button>
     <button class="btn-menu" style="border-color:#00f3ff;" onclick="openModal('collection-modal')">🧬 КОЛЛЕКЦИЯ И АУРЫ (<span id="menu-col-count">0</span>)</button>
+    <button class="btn-menu" style="border-color:#ff8800; color:#ffd700;" onclick="openModal('chips-modal')">🔌 БОЕВЫЕ ЧИПЫ И ОБМЕН (<span id="menu-chips-count">0</span>)</button>
     <button class="btn-menu" onclick="openModal('rank-modal')">🏆 РЕЙТИНГ ВЫЖИВШИХ</button>
     <button class="btn-menu btn-vip" onclick="openModal('donate-modal')">💎 VIP-КОНТРАКТЫ (Голоса ВК)</button>
   </div>
@@ -130,6 +131,44 @@
       <button class="btn-sm" style="width:auto; padding:6px 14px; background:#334155; color:#fff;" onclick="selectAura(null)">Отключить ауру</button>
     </div>
     <div class="grid-cards" id="collection-grid"></div>
+    <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В МЕНЮ</button>
+  </div>
+</div>
+<div id="chips-modal" class="overlay" style="display:none;">
+  <div class="modal-box" style="border-color:#ff8800;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h2 style="color:#ff8800;">🔌 БОЕВЫЕ ЧИПЫ И ОБМЕН</h2>
+      <span style="font-size:12px; color:#94a3b8;">Падают только с Боссов (3% / 12%)</span>
+    </div>
+    <h3 style="text-align:left; font-size:13px; color:#ffd700;">1. АКТИВНЫЕ СЛОТЫ (МАКС. 3 ЧИПА)</h3>
+    <div class="grid-cards" id="equipped-chips-grid"></div>
+    <div style="background:#161f33; border:1px solid #334155; border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+      <div style="font-size:12px; font-weight:800; color:#00f3ff; text-align:left;">📥 ПОЛУЧИТЬ ЧИП ПО КОДУ ОБМЕНА ОТ ИГРОКА:</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input id="chip-redeem-input" type="text" placeholder="Вставьте код CSCHIP-..." style="flex:1; min-width:180px; background:#0b1120; border:1px solid #475569; color:#fff; padding:8px 10px; border-radius:8px; font-size:12px; font-weight:700;">
+        <button class="btn-sm btn-gold" style="width:auto; padding:8px 14px;" onclick="redeemChipCode()">АКТИВИРОВАТЬ</button>
+      </div>
+      <div id="chip-export-box" style="display:none; background:#0b1120; border:1px dashed #ff8800; padding:8px; border-radius:8px; text-align:left;">
+        <div style="font-size:11px; color:#ffd700; margin-bottom:4px;">📤 КОД ПЕРЕДАЧИ СОЗДАН (чип списан из инвентаря, скопируйте и отправьте игроку):</div>
+        <input id="chip-export-code" type="text" readonly onclick="this.select()" style="width:100%; background:#1e293b; border:none; color:#00ff66; padding:6px; border-radius:6px; font-size:11px; font-family:monospace;">
+      </div>
+    </div>
+    <details style="background:#111827; border:1px solid #334155; border-radius:12px; padding:10px; text-align:left;">
+      <summary style="cursor:pointer; font-size:12px; font-weight:900; color:#00f3ff;">📖 СПРАВОЧНИК РЕДКОСТЕЙ И ВИДОВ ЧИПОВ (Нажмите, чтобы открыть)</summary>
+      <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:11px; color:#cbd5e0; line-height:1.45;">
+          <b>Редкость и бонусы (выпадают только с Мини-боссов 3% и Эпических боссов 12%):</b><br>
+          <span style="color:#e2e8f0;">⚪ <b>Обычный (78%):</b> +3%..+5% к 1 стату</span> •
+          <span style="color:#00ff66;">🟢 <b>Необычный (17%):</b> +6%..+9% к 1 стату</span> •
+          <span style="color:#00f3ff;">🔵 <b>Редкий (4.2%):</b> +10%..+14% к 1 стату</span><br>
+          <span style="color:#ff8800;">🟠 <b>Легендарный (0.75%):</b> +16%..+20% + 1 доп. стат (+4..8%)</span> •
+          <span style="color:#ff0055;">🔴 <b>Мифический (0.05%):</b> +24%..+30% + 2 доп. стата (+6..10%)</span>
+        </div>
+        <div id="chips-codex-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px;"></div>
+      </div>
+    </details>
+    <h3 style="text-align:left; font-size:13px; color:#ffd700;">2. СКЛАД ЧИПОВ ПО РЕДКОСТИ (<span id="chips-inv-count">0</span>/40)</h3>
+    <div id="chips-inventory-grid" style="display:flex; flex-direction:column; gap:12px;"></div>
     <button class="btn-menu" style="max-width:220px; margin:0 auto;" onclick="closeModals()">✖ В МЕНЮ</button>
   </div>
 </div>
@@ -293,16 +332,9 @@
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const now = audioCtx.currentTime;
 
-      if (type === 'shoot') {
-        if (now - lastShootSfx < 0.08) return;
-        lastShootSfx = now;
-      } else if (type === 'hit') {
-        if (now - lastHitSfx < 0.25) return;
-        lastHitSfx = now;
-      } else if (type === 'gem') {
-        if (now - lastGemSfx < 0.06) return;
-        lastGemSfx = now;
-      }
+      if (type === 'shoot') { if (now - lastShootSfx < 0.08) return; lastShootSfx = now; }
+      else if (type === 'hit') { if (now - lastHitSfx < 0.25) return; lastHitSfx = now; }
+      else if (type === 'gem') { if (now - lastGemSfx < 0.06) return; lastGemSfx = now; }
 
       const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.connect(gain); gain.connect(audioCtx.destination);
@@ -329,8 +361,7 @@
         osc.type = 'sine'; osc.frequency.setValueAtTime(980, now); osc.frequency.exponentialRampToValueAtTime(1320, now + 0.05);
         gain.gain.setValueAtTime(0.025, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
         osc.start(now); osc.stop(now + 0.06);
-      }
-      else if (type === 'drop') {
+      } else if (type === 'drop') {
         osc.type = 'sine'; osc.frequency.setValueAtTime(580, now); osc.frequency.exponentialRampToValueAtTime(1080, now + 0.14);
         gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
         osc.start(now); osc.stop(now + 0.15);
@@ -422,11 +453,69 @@
     { id: 'star_dust', icon: '🌌', name: 'Звёздная Пыль', color: '#f472b6', rgb: '244, 114, 182', fx50: 'Звёздное мерцание', fx100: 'Галактическая спираль', fx200: 'Радужная космическая аура' }
   ];
 
+  const CHIP_RARITIES = [
+    { id: 'common', name: 'Обычный', color: '#e2e8f0', bg: '#161f33', min: 3, max: 5, extra: 0, scrap: 500 },
+    { id: 'uncommon', name: 'Необычный', color: '#00ff66', bg: '#0c241b', min: 6, max: 9, extra: 0, scrap: 1500 },
+    { id: 'rare', name: 'Редкий', color: '#00f3ff', bg: '#0c2233', min: 10, max: 14, extra: 0, scrap: 5000 },
+    { id: 'legendary', name: 'Легендарный', color: '#ff8800', bg: '#2b1808', min: 16, max: 20, extra: 1, scrap: 18000 },
+    { id: 'mythic', name: 'Мифический', color: '#ff0055', bg: '#2e0818', min: 24, max: 30, extra: 2, scrap: 60000 }
+  ];
+
+  const CHIP_TYPES = [
+    { id: 'hp', icon: '❤️', name: 'Каркаса', statTxt: 'Макс. HP' },
+    { id: 'dmg', icon: '⚔️', name: 'Ядра Атаки', statTxt: 'Общий урон' },
+    { id: 'vamp', icon: '🩸', name: 'Вампиризма', statTxt: 'Лечение вампиризма' },
+    { id: 'flame', icon: '🔥', name: 'Огнемёта', statTxt: 'Урон Огнемёта' },
+    { id: 'mine_wep', icon: '💣', name: 'Минёра', statTxt: 'Урон Плазма-Мин' },
+    { id: 'crit', icon: '⚡', name: 'Крит-Ядра', statTxt: 'Шанс крита' },
+    { id: 'spd', icon: '🚀', name: 'Форсажа', statTxt: 'Скорость и Рывок' },
+    { id: 'shield', icon: '🛡️', name: 'Энерго-Щита', statTxt: 'Перезарядка щита' },
+    { id: 'mag', icon: '🧲', name: 'Грави-Магнита', statTxt: 'Радиус сбора' },
+    { id: 'mine', icon: '💰', name: 'Майнера ₵', statTxt: 'Добыча кредитов ₵' }
+  ];
+
+  function rollBattleChip() {
+    const r = Math.random() * 100;
+    let rarIdx = 0;
+    if (r < 0.05) rarIdx = 4;
+    else if (r < 0.80) rarIdx = 3;
+    else if (r < 5.00) rarIdx = 2;
+    else if (r < 22.0) rarIdx = 1;
+    const rar = CHIP_RARITIES[rarIdx];
+    const mainType = CHIP_TYPES[Math.floor(Math.random() * CHIP_TYPES.length)];
+    const val = rar.min + Math.floor(Math.random() * (rar.max - rar.min + 1));
+    const extras = [];
+    for (let i = 0; i < rar.extra; i++) {
+      const subT = CHIP_TYPES[Math.floor(Math.random() * CHIP_TYPES.length)];
+      const subV = (rarIdx === 4 ? 6 : 4) + Math.floor(Math.random() * 5);
+      extras.push({ t: subT.id, v: subV });
+    }
+    return {
+      uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+      r: rarIdx, t: mainType.id, v: val, ex: extras
+    };
+  }
+
+  function getEquippedChipBonus(statId) {
+    if (!save.equippedChips || !save.chips) return 0;
+    let total = 0, countSame = 0;
+    save.equippedChips.forEach(uid => {
+      const ch = save.chips.find(x => x.uid === uid);
+      if (!ch) return;
+      if (ch.t === statId) {
+        total += countSame === 0 ? ch.v : Math.round(ch.v * 0.7);
+        countSame++;
+      }
+      if (ch.ex) ch.ex.forEach(e => { if (e.t === statId) total += e.v; });
+    });
+    return total;
+  }
+
   const _defaultSave = {
     bank: 0, unlocked: ["vector"], hero: "vector", imp: {},
     planets: ["cyber"], planet: "cyber", drone: false, x2: false,
     vip: false, noAds: false, bestSec: 0, bestKills: 0, nick: "Оперативник",
-    col: {}, activeAura: null
+    col: {}, activeAura: null, chips: [], equippedChips: [], usedTradeIds: []
   };
 
   let save = _secureLoad('cybersurv_vk_sec_v5', _defaultSave);
@@ -434,6 +523,9 @@
   if (!save.planet) save.planet = "cyber";
   if (!save.col) save.col = {};
   if (save.activeAura === undefined) save.activeAura = null;
+  if (!save.chips) save.chips = [];
+  if (!save.equippedChips) save.equippedChips = [];
+  if (!save.usedTradeIds) save.usedTradeIds = [];
 
   let _encBank = _packNum(save.bank || 0);
   Object.defineProperty(save, 'bank', {
@@ -463,6 +555,8 @@
     const totalCol = Object.values(save.col || {}).reduce((a, b) => a + b, 0);
     const elCol = document.getElementById('menu-col-count');
     if (elCol) elCol.innerText = totalCol;
+    const elChips = document.getElementById('menu-chips-count');
+    if (elChips) elChips.innerText = (save.chips || []).length;
 
     const noAdsBtn = document.getElementById('noads-buy-btn');
     if (noAdsBtn && save.noAds) {
@@ -485,9 +579,10 @@
     }
     if (id === 'shop-modal') renderShop();
     if (id === 'collection-modal') renderCollection();
+    if (id === 'chips-modal') renderChipsModal();
     document.getElementById(id).style.display = 'flex';
   }
-  function closeModals() { ['shop-modal', 'collection-modal', 'rank-modal', 'donate-modal'].forEach(id => document.getElementById(id).style.display = 'none'); }
+  function closeModals() { ['shop-modal', 'collection-modal', 'chips-modal', 'rank-modal', 'donate-modal'].forEach(id => document.getElementById(id).style.display = 'none'); }
   function renderCollection() {
     const activeIt = COLLECTION_ITEMS.find(x => x.id === save.activeAura);
     const activeTier = activeIt ? getAuraTier(activeIt.id) : 0;
@@ -515,6 +610,132 @@
     else toast("Эффект ауры отключён");
   }
 
+  function renderChipsModal() {
+    document.getElementById('chips-inv-count').innerText = save.chips.length;
+
+    const codexEl = document.getElementById('chips-codex-grid');
+    if (codexEl) {
+      codexEl.innerHTML = CHIP_TYPES.map(tp => `
+        <div style="background:#161f33; border:1px solid #283548; border-radius:8px; padding:6px 8px; font-size:11px;">
+          <b style="color:#ffd700;">${tp.icon} Чип ${tp.name}</b><br>
+          <span style="color:#94a3b8;">Усиливает: ${tp.statTxt}</span>
+        </div>`).join('');
+    }
+
+    const slotsHtml = [0, 1, 2].map(idx => {
+      const uid = save.equippedChips[idx];
+      const ch = uid ? save.chips.find(x => x.uid === uid) : null;
+      if (!ch) return `<div class="card" style="border-style:dashed; border-color:#475569; justify-content:center; min-height:110px;"><div style="font-size:12px; color:#64748b; font-weight:800;">СЛОТ #${idx + 1} ПУСТ</div><div style="font-size:10px; color:#475569;">Выберите чип на складе ниже</div></div>`;
+      const rar = CHIP_RARITIES[ch.r] || CHIP_RARITIES[0];
+      const tp = CHIP_TYPES.find(x => x.id === ch.t) || CHIP_TYPES[0];
+      const exTxt = (ch.ex || []).map(e => { const st = CHIP_TYPES.find(x => x.id === e.t); return st ? `+${e.v}% ${st.statTxt}` : ''; }).join('<br>');
+      return `<div class="card" style="border-color:${rar.color}; background:${rar.bg};">
+        <div style="font-size:11px; font-weight:900; color:${rar.color};">[СЛОТ #${idx + 1}] ${rar.name.toUpperCase()}</div>
+        <h4 style="color:#fff; font-size:13px;">${tp.icon} Чип ${tp.name}</h4>
+        <div style="font-size:12px; font-weight:900; color:${rar.color};">+${ch.v}% ${tp.statTxt}</div>
+        ${exTxt ? `<div style="font-size:10px; color:#cbd5e0;">${exTxt}</div>` : ''}
+        <button class="btn-sm" style="background:#334155; color:#fff;" onclick="unequipChip('${ch.uid}')">СНЯТЬ</button>
+      </div>`;
+    }).join('');
+    document.getElementById('equipped-chips-grid').innerHTML = slotsHtml;
+
+    const invEl = document.getElementById('chips-inventory-grid');
+    if (save.chips.length === 0) {
+      invEl.innerHTML = `<div style="color:#64748b; font-size:12px; padding:14px;">Склад пуст. Уничтожайте Мини-боссов и Эпических Боссов, чтобы выбить редкие чипы!</div>`;
+      return;
+    }
+
+    const tierOrder = new Array(4, 3, 2, 1, 0);
+    const tierIcons = ['⚪', '🟢', '🔵', '🟠', '🔴'];
+    invEl.innerHTML = tierOrder.map(rIdx => {
+      const group = save.chips.filter(c => (c.r || 0) === rIdx);
+      if (group.length === 0) return '';
+      const rar = CHIP_RARITIES[rIdx];
+      const cardsHtml = group.map(ch => {
+        const tp = CHIP_TYPES.find(x => x.id === ch.t) || CHIP_TYPES[0];
+        const isEq = save.equippedChips.includes(ch.uid);
+        const exTxt = (ch.ex || []).map(e => { const st = CHIP_TYPES.find(x => x.id === e.t); return st ? `+${e.v}% ${st.statTxt}` : ''; }).join('<br>');
+        return `<div class="card" style="border-color:${rar.color}; background:${rar.bg};">
+          <div style="font-size:10px; font-weight:900; color:${rar.color};">${tierIcons[rIdx]} ${rar.name.toUpperCase()}</div>
+          <h4 style="color:#fff; font-size:13px;">${tp.icon} Чип ${tp.name}</h4>
+          <div style="font-size:12px; font-weight:900; color:${rar.color};">+${ch.v}% ${tp.statTxt}</div>
+          ${exTxt ? `<div style="font-size:10px; color:#cbd5e0;">${exTxt}</div>` : ''}
+          <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+            ${isEq ? `<button class="btn-sm" style="background:#00ff66; color:#000;" onclick="unequipChip('${ch.uid}')">✓ НАДЕТ (СНЯТЬ)</button>` : `<button class="btn-sm" style="background:${rar.color}; color:#05080f;" onclick="equipChip('${ch.uid}')">НАДЕТЬ</button>`}
+            <button class="btn-sm" style="background:#1e293b; color:#ffd700; font-size:11px;" onclick="exportChipTrade('${ch.uid}')">📤 Обменять (Код)</button>
+            <button class="btn-sm" style="background:#1e293b; color:#94a3b8; font-size:11px;" onclick="scrapChip('${ch.uid}')">♻️ Разобрать (+${rar.scrap.toLocaleString()} ₵)</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      return `<div style="border:1px solid ${rar.color}; border-radius:12px; padding:10px; background:rgba(15,23,42,0.55);">
+        <div style="font-size:12px; font-weight:900; color:${rar.color}; text-align:left; margin-bottom:8px;">${tierIcons[rIdx]} ${rar.name.toUpperCase()} (${group.length} шт.) • Диапазон: +${rar.min}%..+${rar.max}%</div>
+        <div class="grid-cards">${cardsHtml}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function equipChip(uid) {
+    if (save.equippedChips.includes(uid)) return;
+    if (save.equippedChips.length >= 3) { toast("⚠️ Все 3 слота заняты! Сначала снимите один чип."); return; }
+    save.equippedChips.push(uid); persist(); renderChipsModal();
+  }
+
+  function unequipChip(uid) {
+    save.equippedChips = save.equippedChips.filter(x => x !== uid);
+    persist(); renderChipsModal();
+  }
+
+  function scrapChip(uid) {
+    const idx = save.chips.findIndex(x => x.uid === uid);
+    if (idx === -1) return;
+    const ch = save.chips[idx];
+    const rar = CHIP_RARITIES[ch.r] || CHIP_RARITIES[0];
+    save.equippedChips = save.equippedChips.filter(x => x !== uid);
+    save.chips.splice(idx, 1);
+    save.bank += rar.scrap;
+    persist(); renderChipsModal();
+    toast(`♻️ Чип разобран: +${rar.scrap.toLocaleString()} ₵`);
+  }
+
+  function exportChipTrade(uid) {
+    const idx = save.chips.findIndex(x => x.uid === uid);
+    if (idx === -1) return;
+    const ch = save.chips[idx];
+    const payload = JSON.stringify({ tx: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), r: ch.r, t: ch.t, v: ch.v, ex: ch.ex || [] });
+    const sig = _signPayload('TRADE_' + payload);
+    const code = 'CSCHIP-' + btoa(unescape(encodeURIComponent(payload))) + '.' + sig;
+    save.equippedChips = save.equippedChips.filter(x => x !== uid);
+    save.chips.splice(idx, 1);
+    persist(); renderChipsModal();
+    const box = document.getElementById('chip-export-box');
+    const inp = document.getElementById('chip-export-code');
+    box.style.display = 'block'; inp.value = code; inp.select();
+    toast("📤 Код обмена создан! Отправьте его игроку.");
+  }
+
+  function redeemChipCode() {
+    const raw = (document.getElementById('chip-redeem-input').value || '').trim();
+    if (!raw.startsWith('CSCHIP-') || !raw.includes('.')) { toast("❌ Неверный формат кода чипа!"); return; }
+    if (save.chips.length >= 40) { toast("⚠️ Склад чипов переполнен (макс. 40)!"); return; }
+    try {
+      const body = raw.slice(7);
+      const parts = body.split('.');
+      const jsonStr = decodeURIComponent(escape(atob(parts[0])));
+      if (_signPayload('TRADE_' + jsonStr) !== parts[1]) { toast("❌ Поддельный или повреждённый код!"); return; }
+      const data = JSON.parse(jsonStr);
+      if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Этот код обмена уже был активирован!"); return; }
+      save.usedTradeIds.push(data.tx);
+      const newChip = { uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: data.r, t: data.t, v: data.v, ex: data.ex || [] };
+      save.chips.push(newChip);
+      document.getElementById('chip-redeem-input').value = '';
+      persist(); renderChipsModal(); playSfx('evo');
+      const rar = CHIP_RARITIES[newChip.r] || CHIP_RARITIES[0];
+      toast(`🎉 ПОЛУЧЕН ЧИП (${rar.name.toUpperCase()}) ПО ОБМЕНУ!`);
+    } catch (e) {
+      toast("❌ Ошибка чтения кода обмена!");
+    }
+  }
   function renderShop() {
     document.getElementById('shop-bank').innerText = save.bank.toLocaleString();
     document.getElementById('heroes-grid').innerHTML = HEROES.map(h => {
@@ -530,6 +751,7 @@
       return `<div class="card ${active ? 'selected' : ''}"><h4 style="color:${pl.accent || '#ffd700'};">${pl.name}</h4><p style="font-size:11px; color:#94a3b8;">${pl.desc}</p>${owned ? `<button class="btn-sm" style="background:${active ? '#00ff66' : '#334155'}; color:${active ? '#000' : '#fff'};" onclick="selectPlanet('${pl.id}')">${active ? '✓ АКТИВНА' : 'ВЫБРАТЬ'}</button>` : `<button class="btn-sm btn-gold" ${save.bank < pl.cost ? 'disabled' : ''} onclick="buyPlanet('${pl.id}', ${pl.cost})">${pl.cost.toLocaleString()} ₵</button>`}</div>`;
     }).join('');
   }
+
   function buyHero(id, cost) { if (save.bank < cost) return; save.bank -= cost; save.unlocked.push(id); save.hero = id; persist(); renderShop(); }
   function selectHero(id) { save.hero = id; persist(); renderShop(); }
   function buyImplant(id, cost) { if (save.bank < cost) return; save.bank -= cost; save.imp[id] = (save.imp[id] || 0) + 1; persist(); renderShop(); }
@@ -605,7 +827,6 @@
       resolveItemReward(e.data.data.item || '');
     }
   });
-
   const canvas = document.getElementById('arena'), ctx = canvas.getContext('2d');
   function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
   window.addEventListener('resize', resize); resize();
@@ -619,6 +840,7 @@
   let overdriveTimer = 0, skillEnergy = 0, berserkTimer = 0, megaWaveTimer = 0, megaCenter = { x: 0, y: 0 }, vampCd = 0, armorBreakTimer = 0;
   let waveTrader = null, waveRelics = { vampBoost: 0, haste: 0, archDrone: 0, overclock: 0, aegis: 0, bloodGreed: 0 };
   let inPortal = false, portalTrialTimer = 0, portalCenter = { x: 0, y: 0 }, savedArenaMobs = new Array();
+
   const keys = {};
   let touchActive = false, touchVec = { x: 0, y: 0 };
   let isMobileDevice = false, camZoom = 1;
@@ -641,7 +863,8 @@
 
   function triggerDash() {
     if (!playing || paused || player.dashCd > 0) return;
-    player.dashCd = Math.max(45, 85 - (save.imp.spd || 0) * 4);
+    const baseDash = Math.max(45, 85 - (save.imp.spd || 0) * 4);
+    player.dashCd = Math.max(30, Math.round(baseDash / (1 + getEquippedChipBonus('spd') / 100)));
     player.invuln = 25;
     playSfx('dash');
     const dx = touchActive ? touchVec.x : Math.cos(player.angle), dy = touchActive ? touchVec.y : Math.sin(player.angle);
@@ -650,12 +873,8 @@
   }
 
   const dashBtnEl = document.getElementById('mobile-dash-btn');
-  dashBtnEl.addEventListener('touchstart', e => {
-    e.preventDefault(); e.stopPropagation(); triggerDash();
-  }, { passive: false });
-  dashBtnEl.addEventListener('mousedown', e => {
-    e.preventDefault(); triggerDash();
-  });
+  dashBtnEl.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); triggerDash(); }, { passive: false });
+  dashBtnEl.addEventListener('mousedown', e => { e.preventDefault(); triggerDash(); });
 
   window.addEventListener('keydown', e => {
     keys[e.code] = true;
@@ -719,9 +938,11 @@
     document.getElementById('revive-btn').disabled = false;
     document.getElementById('revive-btn').innerText = save.noAds ? "❤️ ВОЗРОДИТЬСЯ (VIP без рекламы)" : "🎬 ВОЗРОДИТЬСЯ (Реклама)";
     const h = HEROES.find(x => x.id === save.hero) || HEROES[0];
+    const chipHpMult = 1 + getEquippedChipBonus('hp') / 100;
     const bonusHp = (save.imp.hp || 0) * 20;
-    const spdBonus = (1 + (save.imp.spd || 0) * 0.05) * (save.planet === 'europa' ? 1.1 : 1);
-    player = { x: 0, y: 0, angle: 0, hp: h.hp + bonusHp, maxHp: h.hp + bonusHp, spd: h.spd * spdBonus, xp: 0, nextXp: 26, lvl: 1, color: h.color, dashCd: 0, invuln: 0, shieldCd: 0, secAcc: 0 };
+    const totalMaxHp = Math.round((h.hp + bonusHp) * chipHpMult);
+    const spdBonus = (1 + (save.imp.spd || 0) * 0.05 + getEquippedChipBonus('spd') / 100) * (save.planet === 'europa' ? 1.1 : 1);
+    player = { x: 0, y: 0, angle: 0, hp: totalMaxHp, maxHp: totalMaxHp, spd: h.spd * spdBonus, xp: 0, nextXp: 26, lvl: 1, color: h.color, dashCd: 0, invuln: 0, shieldCd: 0, secAcc: 0 };
     weps = {
       blaster: 1, orbit: 0, lightning: 0, aura: 0,
       vamp: save.imp.vamp || 0, flame: save.imp.flame || 0, mines: save.imp.mine_wep || 0,
@@ -1157,10 +1378,12 @@
     const spawnRate = Math.max(10, 44 - Math.floor(secElapsed / 4));
     if (!inPortal && frame % spawnRate === 0) spawnMob();
     const hasteMult = (1 + waveRelics.haste * 0.2) * planetEuropaHaste;
-    const dmgMult = (1 + (save.imp.dmg || 0) * 0.12) * planetMars * (save.hero === 'omega' ? 1.2 : 1) * (overdriveTimer > 0 ? 1.5 : 1) * (berserkTimer > 0 ? 3.0 : 1) * (1 + waveRelics.archDrone * 0.35);
-    const critChance = (weps.crit || 0) * 0.06 + planetVoidCrit;
+    const chipDmgMult = 1 + getEquippedChipBonus('dmg') / 100;
+    const dmgMult = (1 + (save.imp.dmg || 0) * 0.12) * chipDmgMult * planetMars * (save.hero === 'omega' ? 1.2 : 1) * (overdriveTimer > 0 ? 1.5 : 1) * (berserkTimer > 0 ? 3.0 : 1) * (1 + waveRelics.archDrone * 0.35);
+    const critChance = (weps.crit || 0) * 0.06 + planetVoidCrit + (getEquippedChipBonus('crit') / 100);
     const calcDmg = (base) => Math.round(base * dmgMult * (Math.random() < critChance ? 2 : 1));
-    const magRad = berserkTimer > 0 ? 2500 : (tempMagnet || save.hero === 'phantom' ? 240 : 100) * (1 + (save.imp.mag || 0) * 0.25);
+    const chipMagMult = 1 + getEquippedChipBonus('mag') / 100;
+    const magRad = berserkTimer > 0 ? 2500 : (tempMagnet || save.hero === 'phantom' ? 240 : 100) * (1 + (save.imp.mag || 0) * 0.25) * chipMagMult;
 
     const blasterCd = Math.max(7, Math.round((32 - weps.blaster * 3) / hasteMult));
     if (weps.blaster > 0 && frame % blasterCd === 0 && mobs.length > 0) {
@@ -1256,7 +1479,8 @@
 
       if (beacon.progress >= beacon.needed) {
         playSfx('beacon');
-        const bonusC = Math.round(25 * (1 + (save.imp.mine || 0) * 0.15) * (save.x2 ? 2 : 1));
+        const chipMineMult = 1 + getEquippedChipBonus('mine') / 100;
+        const bonusC = Math.round(25 * (1 + (save.imp.mine || 0) * 0.15) * chipMineMult * (save.x2 ? 2 : 1));
         runCoins += bonusC; skillEnergy = Math.min(1000, skillEnergy + 140);
         const cItem = COLLECTION_ITEMS[Math.floor(Math.random() * COLLECTION_ITEMS.length)];
         colDrops.push({ x: beacon.x, y: beacon.y, item: cItem, qty: 1, life: 1200 });
@@ -1332,7 +1556,8 @@
       if (d < 22) {
         playSfx('gem');
         if (g.coin) {
-          const mult = (1 + (save.imp.mine || 0) * 0.15) * (save.x2 ? 2 : 1) * (save.hero === 'omega' ? 1.25 : 1) * (1 + (waveRelics.bloodGreed || 0) * 0.4);
+          const chipMineMult = 1 + getEquippedChipBonus('mine') / 100;
+          const mult = (1 + (save.imp.mine || 0) * 0.15) * chipMineMult * (save.x2 ? 2 : 1) * (save.hero === 'omega' ? 1.25 : 1) * (1 + (waveRelics.bloodGreed || 0) * 0.4);
           runCoins += Math.max(1, Math.round(g.val * mult));
         } else {
           player.xp += g.val * (save.x2 ? 2 : 1);
@@ -1371,6 +1596,7 @@
     }
     if (weps.flame > 0) {
       const fLen = (evos.evoCryoFlame ? 145 : 110) + weps.flame * 25;
+      const chipFlameMult = 1 + getEquippedChipBonus('flame') / 100;
       if (frame % 2 === 0) {
         const spread = (Math.random() - 0.5) * 0.45;
         const pCol = evos.evoCryoFlame ? (Math.random() < 0.5 ? '#38bdf8' : '#00f3ff') : (Math.random() < 0.5 ? '#ff5500' : '#ffd700');
@@ -1380,14 +1606,17 @@
         mobs.forEach(m => {
           const dx = m.x - player.x, dy = m.y - player.y, d = Math.hypot(dx, dy);
           if (d < fLen && Math.abs(Math.atan2(dy, dx) - player.angle) < 0.55) {
-            m.hp -= calcDmg((evos.evoCryoFlame ? 11 : 7) + weps.flame * (evos.evoCryoFlame ? 7 : 5));
+            m.hp -= Math.round(calcDmg((evos.evoCryoFlame ? 11 : 7) + weps.flame * (evos.evoCryoFlame ? 7 : 5)) * chipFlameMult);
             if (evos.evoCryoFlame && !m.epic) m.stunTimer = Math.max(m.stunTimer || 0, 12);
           }
         });
       }
     }
 
-    if (weps.mines > 0 && frame % Math.max(35, 110 - weps.mines * 12) === 0) placedMines.push({ x: player.x, y: player.y, dmg: calcDmg(45 + weps.mines * 25), life: 600 });
+    if (weps.mines > 0 && frame % Math.max(35, 110 - weps.mines * 12) === 0) {
+      const chipMineWepMult = 1 + getEquippedChipBonus('mine_wep') / 100;
+      placedMines.push({ x: player.x, y: player.y, dmg: Math.round(calcDmg(45 + weps.mines * 25) * chipMineWepMult), life: 600 });
+    }
     for (let i = placedMines.length - 1; i >= 0; i--) {
       const mn = placedMines[i]; mn.life--;
       if (mn.life <= 0) { placedMines.splice(i, 1); continue; }
@@ -1543,19 +1772,21 @@
       }
     }
 
+    const chipShieldMult = 1 + getEquippedChipBonus('shield') / 100;
     for (let i = enemyShots.length - 1; i >= 0; i--) {
       const es = enemyShots[i]; es.x += es.vx; es.y += es.vy; es.life--;
       if (es.life <= 0) { enemyShots.splice(i, 1); continue; }
       ctx.fillStyle = '#ff0055'; ctx.beginPath(); ctx.arc(es.x + cx, es.y + cy, 8, 0, Math.PI * 2); ctx.fill();
       if (Math.hypot(player.x - es.x, player.y - es.y) < 18 && player.invuln <= 0) {
         if ((save.imp.shield || 0) > 0 && player.shieldCd <= 0) {
-          player.invuln = 60; player.shieldCd = Math.max(240, 660 - save.imp.shield * 75); toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!");
+          player.invuln = 60; player.shieldCd = Math.round(Math.max(240, 660 - save.imp.shield * 75) / chipShieldMult); toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!");
         } else { player.hp -= 16 * rageMult; player.invuln = 25; playSfx('hit'); explode(player.x, player.y, '#ff0055', 10); }
         enemyShots.splice(i, 1);
       }
     }
 
     const planetTitanVamp = save.planet === 'titan_p' ? 1.25 : 1;
+    const chipVampMult = 1 + getEquippedChipBonus('vamp') / 100;
     let epicHpSum = 0, epicMaxSum = 0;
     for (let i = mobs.length - 1; i >= 0; i--) {
       const m = mobs[i], d = Math.hypot(player.x - m.x, player.y - m.y);
@@ -1594,12 +1825,24 @@
       if (m.hp <= 0) {
         kills++; explode(m.x, m.y, m.color, m.epic ? 65 : (m.boss ? 28 : 10));
         if (!inPortal && kills % 300 === 0) spawnEpicBoss(Math.floor(kills / 300));
-        if (weps.vamp > 0 && vampCd <= 0 && armorBreakTimer <= 0 && player.hp < player.maxHp) { player.hp = Math.min(player.maxHp, player.hp + Math.min(4.5, weps.vamp * 0.45 * planetTitanVamp)); vampCd = Math.max(8, 22 - waveRelics.vampBoost * 4); }
+        if (weps.vamp > 0 && vampCd <= 0 && armorBreakTimer <= 0 && player.hp < player.maxHp) { player.hp = Math.min(player.maxHp, player.hp + Math.min(6.0, weps.vamp * 0.45 * planetTitanVamp * chipVampMult)); vampCd = Math.max(8, 22 - waveRelics.vampBoost * 4); }
         if (!m.noDrop) {
           const xpBonus = Math.floor(player.lvl / 12);
           gems.push({ x: m.x, y: m.y, val: m.epic ? 90 : (m.boss ? 22 + xpBonus : 3 + xpBonus), coin: false, life: 600 });
           const dropChance = m.epic ? 1 : (m.boss ? 0.45 : 0.018);
           if (Math.random() < dropChance) { const cItem = COLLECTION_ITEMS[Math.floor(Math.random() * COLLECTION_ITEMS.length)]; colDrops.push({ x: m.x - 10, y: m.y - 8, item: cItem, qty: m.epic ? 2 : 1, life: 1200 }); }
+
+          const chipDropChance = m.epic ? 0.12 : (m.boss ? 0.03 : 0);
+          if (chipDropChance > 0 && Math.random() < chipDropChance && save.chips.length < 40) {
+            const droppedChip = rollBattleChip();
+            const rar = CHIP_RARITIES[droppedChip.r];
+            const tp = CHIP_TYPES.find(x => x.id === droppedChip.t);
+            save.chips.push(droppedChip);
+            persist();
+            playSfx('evo');
+            toast(`🔌 ВЫБИТ ЧИП [${rar.name.toUpperCase()}]: ${tp.icon} ${tp.name} (+${droppedChip.v}%)!`);
+          }
+
           const coinChance = secElapsed > 300 ? 0.05 : 0.10;
           if (m.epic) {
             lootBoxes.push({ x: m.x, y: m.y }); gems.push({ x: m.x + 18, y: m.y, val: 60, coin: true, life: 900 });
@@ -1614,7 +1857,7 @@
         mobs.splice(i, 1); continue;
       }
       if (d > 1) { m.x += ((player.x - m.x) / d) * m.spd; m.y += ((player.y - m.y) / d) * m.spd; }
-      if (d < m.r + 14 && player.invuln <= 0) { if ((save.imp.shield || 0) > 0 && player.shieldCd <= 0) { player.invuln = 60; player.shieldCd = Math.max(240, 660 - save.imp.shield * 75); toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!"); } else { player.hp -= (m.epic ? 0.9 : (m.boss ? 0.6 : 0.25)) * rageMult; playSfx('hit'); } }
+      if (d < m.r + 14 && player.invuln <= 0) { if ((save.imp.shield || 0) > 0 && player.shieldCd <= 0) { player.invuln = 60; player.shieldCd = Math.round(Math.max(240, 660 - save.imp.shield * 75) / chipShieldMult); toast("🛡️ ЭНЕРГО-ЩИТ ПОГЛОТИЛ УДАР!"); } else { player.hp -= (m.epic ? 0.9 : (m.boss ? 0.6 : 0.25)) * rageMult; playSfx('hit'); } }
       drawEnemy(m, m.x + cx, m.y + cy);
     }
     for (let i = particles.length - 1; i >= 0; i--) { const p = particles[i]; p.x += p.vx; p.y += p.vy; p.life--; ctx.fillStyle = p.color; ctx.fillRect(p.x + cx, p.y + cy, p.size, p.size); if (p.life <= 0) particles.splice(i, 1); }
@@ -1664,6 +1907,11 @@
   window.openModal = openModal;
   window.closeModals = closeModals;
   window.selectAura = selectAura;
+  window.equipChip = equipChip;
+  window.unequipChip = unequipChip;
+  window.scrapChip = scrapChip;
+  window.exportChipTrade = exportChipTrade;
+  window.redeemChipCode = redeemChipCode;
   window.selectHero = selectHero;
   window.buyHero = buyHero;
   window.buyImplant = buyImplant;
