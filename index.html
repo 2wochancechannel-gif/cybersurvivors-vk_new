@@ -143,13 +143,31 @@
     <h3 style="text-align:left; font-size:13px; color:#ffd700;">1. АКТИВНЫЕ СЛОТЫ (МАКС. 3 ЧИПА)</h3>
     <div class="grid-cards" id="equipped-chips-grid"></div>
     <div style="background:#161f33; border:1px solid #334155; border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px;">
-      <div style="font-size:12px; font-weight:800; color:#00f3ff; text-align:left;">📥 ПОЛУЧИТЬ ЧИП ПО КОДУ ОБМЕНА ОТ ИГРОКА:</div>
+      <div style="font-size:12px; font-weight:800; color:#00f3ff; text-align:left;">📥 ВСТАВИТЬ КОД ПОДАРКА (CSGIFT), ПРЕДЛОЖЕНИЯ (CSOFFER) ИЛИ КЛЮЧА (CSKEY):</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <input id="chip-redeem-input" type="text" placeholder="Вставьте код CSCHIP-..." style="flex:1; min-width:180px; background:#0b1120; border:1px solid #475569; color:#fff; padding:8px 10px; border-radius:8px; font-size:12px; font-weight:700;">
-        <button class="btn-sm btn-gold" style="width:auto; padding:8px 14px;" onclick="redeemChipCode()">АКТИВИРОВАТЬ</button>
+        <input id="chip-redeem-input" type="text" placeholder="Вставьте код CSGIFT-... / CSOFFER-... / CSKEY-..." style="flex:1; min-width:180px; background:#0b1120; border:1px solid #475569; color:#fff; padding:8px 10px; border-radius:8px; font-size:12px; font-weight:700;">
+        <button class="btn-sm btn-gold" style="width:auto; padding:8px 14px;" onclick="redeemChipCode()">ПРИМЕНИТЬ</button>
+      </div>
+      <div id="barter-setup-box" style="display:none; background:#0b1120; border:1px solid #00f3ff; padding:10px; border-radius:8px; text-align:left; flex-direction:column; gap:7px;">
+        <div style="font-size:12px; font-weight:900; color:#00f3ff;">🤝 НАСТРОЙКА ЧЕСТНОГО БАРТЕРА ДЛЯ: <span id="barter-my-chip-lbl" style="color:#ffd700;"></span></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <select id="barter-want-type" style="background:#1e293b; color:#fff; border:1px solid #475569; padding:6px; border-radius:6px; font-size:11px; flex:1;"></select>
+          <select id="barter-want-rar" style="background:#1e293b; color:#fff; border:1px solid #475569; padding:6px; border-radius:6px; font-size:11px;">
+            <option value="0">От Обычного ⚪</option>
+            <option value="1">От Необычного 🟢</option>
+            <option value="2">От Редкого 🔵</option>
+            <option value="3">От Легендарного 🟠</option>
+            <option value="4">Только Мифический 🔴</option>
+          </select>
+          <input id="barter-want-min" type="number" min="3" max="30" value="3" placeholder="Мин %" style="width:68px; background:#1e293b; color:#fff; border:1px solid #475569; padding:6px; border-radius:6px; font-size:11px;">
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-sm btn-gold" style="width:auto; padding:6px 14px;" onclick="confirmCreateBarter()">СОЗДАТЬ КОД БАРТЕРА</button>
+          <button class="btn-sm" style="width:auto; padding:6px 12px; background:#334155; color:#fff;" onclick="document.getElementById('barter-setup-box').style.display='none'">Отмена</button>
+        </div>
       </div>
       <div id="chip-export-box" style="display:none; background:#0b1120; border:1px dashed #ff8800; padding:8px; border-radius:8px; text-align:left;">
-        <div style="font-size:11px; color:#ffd700; margin-bottom:4px;">📤 КОД ПЕРЕДАЧИ СОЗДАН (чип списан из инвентаря, скопируйте и отправьте игроку):</div>
+        <div id="chip-export-title" style="font-size:11px; color:#ffd700; margin-bottom:4px;">📤 КОД СОЗДАН (скопируйте и отправьте игроку):</div>
         <input id="chip-export-code" type="text" readonly onclick="this.select()" style="width:100%; background:#1e293b; border:none; color:#00ff66; padding:6px; border-radius:6px; font-size:11px; font-family:monospace;">
       </div>
     </div>
@@ -663,7 +681,13 @@
           ${exTxt ? `<div style="font-size:10px; color:#cbd5e0;">${exTxt}</div>` : ''}
           <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
             ${isEq ? `<button class="btn-sm" style="background:#00ff66; color:#000;" onclick="unequipChip('${ch.uid}')">✓ НАДЕТ (СНЯТЬ)</button>` : `<button class="btn-sm" style="background:${rar.color}; color:#05080f;" onclick="equipChip('${ch.uid}')">НАДЕТЬ</button>`}
-            <button class="btn-sm" style="background:#1e293b; color:#ffd700; font-size:11px;" onclick="exportChipTrade('${ch.uid}')">📤 Обменять (Код)</button>
+                        ${ch.lockedTx
+              ? `<button class="btn-sm" style="background:#7f1d1d; color:#fca5a5; font-size:11px;" onclick="cancelBarterLock('${ch.uid}')">🔒 В сделке (Отменить)</button>`
+              : `<div style="display:flex; gap:4px;">
+                  <button class="btn-sm" style="background:#1e293b; color:#00ff66; font-size:11px; flex:1;" onclick="exportChipGift('${ch.uid}')">🎁 Подарить</button>
+                  <button class="btn-sm" style="background:#1e293b; color:#ffd700; font-size:11px; flex:1;" onclick="openBarterSetup('${ch.uid}')">🤝 Бартер</button>
+                </div>`
+            }
             <button class="btn-sm" style="background:#1e293b; color:#94a3b8; font-size:11px;" onclick="scrapChip('${ch.uid}')">♻️ Разобрать (+${rar.scrap.toLocaleString()} ₵)</button>
           </div>
         </div>`;
@@ -677,6 +701,8 @@
   }
 
   function equipChip(uid) {
+    const ch = save.chips.find(x => x.uid === uid);
+    if (!ch || ch.lockedTx) return;
     if (save.equippedChips.includes(uid)) return;
     if (save.equippedChips.length >= 3) { toast("⚠️ Все 3 слота заняты! Сначала снимите один чип."); return; }
     save.equippedChips.push(uid); persist(); renderChipsModal();
@@ -691,6 +717,7 @@
     const idx = save.chips.findIndex(x => x.uid === uid);
     if (idx === -1) return;
     const ch = save.chips[idx];
+    if (ch.lockedTx) return;
     const rar = CHIP_RARITIES[ch.r] || CHIP_RARITIES[0];
     save.equippedChips = save.equippedChips.filter(x => x !== uid);
     save.chips.splice(idx, 1);
@@ -698,16 +725,17 @@
     persist(); renderChipsModal();
     toast(`♻️ Чип разобран: +${rar.scrap.toLocaleString()} ₵`);
   }
+  
     function fuseChips(uid) {
     const base = save.chips.find(x => x.uid === uid);
-    if (!base) return;
+    if (!base || base.lockedTx) return;
     const rar = CHIP_RARITIES[base.r] || CHIP_RARITIES[0];
     const isMaxRoll = base.v >= rar.max;
     if (isMaxRoll && base.r >= 4) return;
 
     const fuseReq = new Array(5, 4, 3, 2, 2);
     const need = fuseReq[base.r] || 3;
-    const candidates = save.chips.filter(x => x.r === base.r && x.t === base.t && x.v === base.v && x.uid !== base.uid);
+    const candidates = save.chips.filter(x => !x.lockedTx && x.r === base.r && x.t === base.t && x.v === base.v && x.uid !== base.uid);
     if (candidates.length < need - 1) {
       toast(`⚠️ Нужно ${need} одинаковых чипа (+${base.v}%)!`);
       return;
@@ -744,42 +772,147 @@
     renderChipsModal();
   }
 
-  function exportChipTrade(uid) {
+  let _barterTargetUid = null;
+
+  function exportChipGift(uid) {
     const idx = save.chips.findIndex(x => x.uid === uid);
-    if (idx === -1) return;
+    if (idx === -1 || save.chips[idx].lockedTx) return;
     const ch = save.chips[idx];
-    const payload = JSON.stringify({ tx: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), r: ch.r, t: ch.t, v: ch.v, ex: ch.ex || [] });
-    const sig = _signPayload('TRADE_' + payload);
-    const code = 'CSCHIP-' + btoa(unescape(encodeURIComponent(payload))) + '.' + sig;
+    const payload = JSON.stringify({ tx: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), r: ch.r, t: ch.t, v: ch.v, ex: ch.ex || new Array() });
+    const sig = _signPayload('GIFT_' + payload);
+    const code = 'CSGIFT-' + btoa(unescape(encodeURIComponent(payload))) + '.' + sig;
     save.equippedChips = save.equippedChips.filter(x => x !== uid);
     save.chips.splice(idx, 1);
     persist(); renderChipsModal();
-    const box = document.getElementById('chip-export-box');
-    const inp = document.getElementById('chip-export-code');
+    document.getElementById('chip-export-title').innerText = '🎁 КОД ПОДАРКА СОЗДАН (чип списан, отправьте игроку):';
+    const box = document.getElementById('chip-export-box'), inp = document.getElementById('chip-export-code');
     box.style.display = 'block'; inp.value = code; inp.select();
-    toast("📤 Код обмена создан! Отправьте его игроку.");
+    toast("🎁 Код подарка создан!");
+  }
+
+  function openBarterSetup(uid) {
+    const ch = save.chips.find(x => x.uid === uid);
+    if (!ch || ch.lockedTx) return;
+    _barterTargetUid = uid;
+    const tp = CHIP_TYPES.find(x => x.id === ch.t) || CHIP_TYPES[0];
+    document.getElementById('barter-my-chip-lbl').innerText = `${tp.icon} Чип ${tp.name} (+${ch.v}%)`;
+    document.getElementById('barter-want-type').innerHTML = CHIP_TYPES.map(t => `<option value="${t.id}">${t.icon} Чип ${t.name}</option>`).join('');
+    document.getElementById('barter-setup-box').style.display = 'flex';
+  }
+
+  function confirmCreateBarter() {
+    const ch = save.chips.find(x => x.uid === _barterTargetUid);
+    if (!ch || ch.lockedTx) return;
+    const wantT = document.getElementById('barter-want-type').value;
+    const wantR = parseInt(document.getElementById('barter-want-rar').value, 10) || 0;
+    const wantMin = Math.max(3, Math.min(30, parseInt(document.getElementById('barter-want-min').value, 10) || 3));
+    const txId = 'bx_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+    ch.lockedTx = txId;
+    save.equippedChips = save.equippedChips.filter(x => x !== ch.uid);
+
+    const payload = JSON.stringify({ tx: txId, offer: { r: ch.r, t: ch.t, v: ch.v, ex: ch.ex || new Array() }, want: { t: wantT, r: wantR, min: wantMin } });
+    const sig = _signPayload('OFFER_' + payload);
+    const code = 'CSOFFER-' + btoa(unescape(encodeURIComponent(payload))) + '.' + sig;
+
+    document.getElementById('barter-setup-box').style.display = 'none';
+    document.getElementById('chip-export-title').innerText = '🤝 ПРЕДЛОЖЕНИЕ БАРТЕРА СОЗДАНО (отправьте Игроку Б, ждите от него ответный код CSKEY-...):';
+    const box = document.getElementById('chip-export-box'), inp = document.getElementById('chip-export-code');
+    box.style.display = 'block'; inp.value = code; inp.select();
+    persist(); renderChipsModal();
+    toast("🤝 Предложение бартера создано! Чип зарезервирован.");
+  }
+
+  function cancelBarterLock(uid) {
+    const ch = save.chips.find(x => x.uid === uid);
+    if (!ch || !ch.lockedTx) return;
+    save.usedTradeIds.push(ch.lockedTx);
+    delete ch.lockedTx;
+    persist(); renderChipsModal();
+    toast("↩️ Сделка отменена, чип разблокирован!");
   }
 
   function redeemChipCode() {
     const raw = (document.getElementById('chip-redeem-input').value || '').trim();
-    if (!raw.startsWith('CSCHIP-') || !raw.includes('.')) { toast("❌ Неверный формат кода чипа!"); return; }
-    if (save.chips.length >= 80) { toast("⚠️ Склад чипов переполнен (макс. 80)!"); return; }
+    if (!raw.includes('.')) { toast("❌ Неверный формат кода!"); return; }
+    const dotIdx = raw.lastIndexOf('.');
+    const left = raw.slice(0, dotIdx), sig = raw.slice(dotIdx + 1);
+
     try {
-      const body = raw.slice(7);
-      const parts = body.split('.');
-      const jsonStr = decodeURIComponent(escape(atob(parts[0])));
-      if (_signPayload('TRADE_' + jsonStr) !== parts[1]) { toast("❌ Поддельный или повреждённый код!"); return; }
-      const data = JSON.parse(jsonStr);
-      if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Этот код обмена уже был активирован!"); return; }
-      save.usedTradeIds.push(data.tx);
-      const newChip = { uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: data.r, t: data.t, v: data.v, ex: data.ex || [] };
-      save.chips.push(newChip);
-      document.getElementById('chip-redeem-input').value = '';
-      persist(); renderChipsModal(); playSfx('evo');
-      const rar = CHIP_RARITIES[newChip.r] || CHIP_RARITIES[0];
-      toast(`🎉 ПОЛУЧЕН ЧИП (${rar.name.toUpperCase()}) ПО ОБМЕНУ!`);
+      // 1. ПОДАРОК (односторонний)
+      if (left.startsWith('CSGIFT-') || left.startsWith('CSCHIP-')) {
+        if (save.chips.length >= 80) { toast("⚠️ Склад переполнен (макс. 80)!"); return; }
+        const prefix = left.startsWith('CSGIFT-') ? 'GIFT_' : 'TRADE_';
+        const jsonStr = decodeURIComponent(escape(atob(left.slice(7))));
+        if (_signPayload(prefix + jsonStr) !== sig) { toast("❌ Поддельный код подарка!"); return; }
+        const data = JSON.parse(jsonStr);
+        if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Этот код уже активирован!"); return; }
+        save.usedTradeIds.push(data.tx);
+        save.chips.push({ uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: data.r, t: data.t, v: data.v, ex: data.ex || new Array() });
+        document.getElementById('chip-redeem-input').value = '';
+        persist(); renderChipsModal(); playSfx('evo');
+        toast("🎁 ПОДАРОК ПОЛУЧЕН НА СКЛАД!");
+        return;
+      }
+
+      // 2. ПРИНЯТИЕ БАРТЕРА ИГРОКОМ Б (атомарный обмен + выдача CSKEY для Игрока А)
+      if (left.startsWith('CSOFFER-')) {
+        const jsonStr = decodeURIComponent(escape(atob(left.slice(8))));
+        if (_signPayload('OFFER_' + jsonStr) !== sig) { toast("❌ Поддельный код бартера!"); return; }
+        const data = JSON.parse(jsonStr);
+        if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Эта сделка уже закрыта!"); return; }
+        if (save.chips.some(x => x.lockedTx === data.tx)) { toast("⚠️ Нельзя принять собственное предложение!"); return; }
+
+        const matchIdx = save.chips.findIndex(c => !c.lockedTx && c.t === data.want.t && c.r >= data.want.r && c.v >= data.want.min);
+        if (matchIdx === -1) {
+          const wTp = CHIP_TYPES.find(x => x.id === data.want.t) || CHIP_TYPES[0];
+          const wRar = CHIP_RARITIES[data.want.r] || CHIP_RARITIES[0];
+          toast(`❌ Нет подходящего чипа! Нужен: ${wTp.icon} Чип ${wTp.name} (${wRar.name}+, от +${data.want.min}%)`);
+          return;
+        }
+
+        const myChip = save.chips[matchIdx];
+        save.equippedChips = save.equippedChips.filter(x => x !== myChip.uid);
+        save.chips.splice(matchIdx, 1);
+        save.usedTradeIds.push(data.tx);
+
+        save.chips.push({ uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: data.offer.r, t: data.offer.t, v: data.offer.v, ex: data.offer.ex || new Array() });
+
+        const keyPayload = JSON.stringify({ tx: data.tx, give: { r: myChip.r, t: myChip.t, v: myChip.v, ex: myChip.ex || new Array() } });
+        const keySig = _signPayload('KEY_' + keyPayload);
+        const keyCode = 'CSKEY-' + btoa(unescape(encodeURIComponent(keyPayload))) + '.' + keySig;
+
+        document.getElementById('chip-redeem-input').value = '';
+        document.getElementById('chip-export-title').innerText = '🔑 ОБМЕН ВЫПОЛНЕН! Обязательно отправьте этот ответный ключ Игроку А:';
+        const box = document.getElementById('chip-export-box'), inp = document.getElementById('chip-export-code');
+        box.style.display = 'block'; inp.value = keyCode; inp.select();
+        persist(); renderChipsModal(); playSfx('evo');
+        toast("🤝 БАРТЕР СОВЕРШЁН! ОТПРАВЬТЕ ОТВЕТНЫЙ КЛЮЧ ИГРОКУ А!");
+        return;
+      }
+
+      // 3. ЗАВЕРШЕНИЕ БАРТЕРА ИГРОКОМ А ПО ОТВЕТНОМУ КЛЮЧУ CSKEY
+      if (left.startsWith('CSKEY-')) {
+        const jsonStr = decodeURIComponent(escape(atob(left.slice(6))));
+        if (_signPayload('KEY_' + jsonStr) !== sig) { toast("❌ Поддельный ответный ключ!"); return; }
+        const data = JSON.parse(jsonStr);
+        if (save.usedTradeIds.includes(data.tx)) { toast("⚠️ Этот ключ уже использован или сделка отменена!"); return; }
+
+        const lockedIdx = save.chips.findIndex(x => x.lockedTx === data.tx);
+        if (lockedIdx === -1) { toast("❌ Не найдена активная сделка для этого ключа!"); return; }
+
+        save.usedTradeIds.push(data.tx);
+        save.chips.splice(lockedIdx, 1);
+        save.chips.push({ uid: 'c_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6), r: data.give.r, t: data.give.t, v: data.give.v, ex: data.give.ex || new Array() });
+        document.getElementById('chip-redeem-input').value = '';
+        persist(); renderChipsModal(); playSfx('evo');
+        toast("🎉 ЧЕСТНЫЙ БАРТЕР ЗАВЕРШЁН! ВСТРЕЧНЫЙ ЧИП НА СКЛАДЕ!");
+        return;
+      }
+
+      toast("❌ Неизвестный формат кода!");
     } catch (e) {
-      toast("❌ Ошибка чтения кода обмена!");
+      toast("❌ Ошибка проверки кода!");
     }
   }
   function renderShop() {
@@ -1970,7 +2103,10 @@
   window.unequipChip = unequipChip;
   window.scrapChip = scrapChip;
   window.fuseChips = fuseChips;
-  window.exportChipTrade = exportChipTrade;
+  window.exportChipGift = exportChipGift;
+  window.openBarterSetup = openBarterSetup;
+  window.confirmCreateBarter = confirmCreateBarter;
+  window.cancelBarterLock = cancelBarterLock;
   window.redeemChipCode = redeemChipCode;
   window.selectHero = selectHero;
   window.buyHero = buyHero;
