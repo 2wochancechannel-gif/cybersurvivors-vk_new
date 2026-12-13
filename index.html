@@ -153,16 +153,23 @@
         <input id="chip-export-code" type="text" readonly onclick="this.select()" style="width:100%; background:#1e293b; border:none; color:#00ff66; padding:6px; border-radius:6px; font-size:11px; font-family:monospace;">
       </div>
     </div>
-     function renderChipsModal() {
-    document.getElementById('chips-inv-count').innerText = save.chips.length;
-    const codexEl = document.getElementById('chips-codex-grid');
-    if (codexEl) {
-      codexEl.innerHTML = CHIP_TYPES.map(tp => `
-        <div style="background:#161f33; border:1px solid #283548; border-radius:8px; padding:6px 8px; font-size:11px;">
-          <b style="color:#ffd700;">${tp.icon} Чип ${tp.name}</b><br>
-          <span style="color:#94a3b8;">Усиливает: ${tp.statTxt}</span>
-        </div>`).join('');
-    }
+        <details style="background:#111827; border:1px solid #334155; border-radius:12px; padding:10px; text-align:left;">
+      <summary style="cursor:pointer; font-size:12px; font-weight:900; color:#00f3ff;">📖 СПРАВОЧНИК РЕДКОСТЕЙ И ВИДОВ ЧИПОВ (Нажмите, чтобы открыть)</summary>
+      <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:11px; color:#cbd5e0; line-height:1.55;">
+          <b>Редкость и сила бонусов (выпадают только при победе над боссами):</b><br>
+          <span style="color:#e2e8f0;">⚪ <b>Обычный:</b> от +3% до +5% к 1 характеристике</span><br>
+          <span style="color:#00ff66;">🟢 <b>Необычный:</b> от +6% до +9% к 1 характеристике</span><br>
+          <span style="color:#00f3ff;">🔵 <b>Редкий:</b> от +10% до +14% к 1 характеристике</span><br>
+          <span style="color:#ff8800;">🟠 <b>Легендарный:</b> от +16% до +20% + 1 случайный доп. бонус (+4–8%)</span><br>
+          <span style="color:#ff0055;">🔴 <b>Мифический:</b> от +24% до +30% + 2 случайных доп. бонуса (+6–10%)</span><br>
+          <span style="color:#ffd700;">⚗️ <b>Синтез одинаковых чипов:</b> 5 Белых → 4 Зелёных → 3 Синих → 2 Оранжевых → 2 Красных (сначала повышает процент до максимума редкости, затем переводит в следующую редкость).</span>
+        </div>
+        <div id="chips-codex-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:6px;"></div>
+      </div>
+    </details>
+    <h3 style="text-align:left; font-size:13px; color:#ffd700;">2. СКЛАД ЧИПОВ ПО РЕДКОСТИ (<span id="chips-inv-count">0</span>/80)</h3>
+    <div id="chips-inventory-grid" style="display:flex; flex-direction:column; gap:12px;"></div>
     const slotsHtml = new Array(0, 1, 2).map(idx => {
       const uid = save.equippedChips[idx];
       const ch = uid ? save.chips.find(x => x.uid === uid) : null;
