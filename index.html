@@ -591,7 +591,7 @@ function returnToMenuWithAd() {
   if (isNewBest) save.bestSec = secElapsed;
   if (kills > (save.bestKills || 0)) save.bestKills = kills;
   runCoins = 0; tempMagnet = false; persist();
-  if (isNewBest && window.vkBridge && window.parent !== window) window.vkBridge.send('VKWebAppShowLeaderBoardBox', { user_result: save.bestSec }).catch(() => {});
+  if (isNewBest && window.vkBridge) window.vkBridge.send('VKWebAppShowLeaderBoardBox', { user_result: save.bestSec }).catch(() => {});
   document.getElementById('gameover-modal').style.display = 'none';
   document.getElementById('hud').style.display = 'none';
   document.getElementById('skills-bar').style.display = 'none';
