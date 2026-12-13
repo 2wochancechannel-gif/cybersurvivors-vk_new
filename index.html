@@ -707,7 +707,7 @@
     document.getElementById('boss-bar-wrap').style.display = 'none';
     document.getElementById('mobile-controls').style.display = isMobileDevice ? 'block' : 'none';
     document.getElementById('revive-btn').disabled = false;
-    document.getElementById('revive-btn').innerText = "🎬 ВОЗРОДИТЬСЯ (Реклама)";
+    document.getElementById('revive-btn').innerText = save.noAds ? "❤️ ВОЗРОДИТЬСЯ (VIP без рекламы)" : "🎬 ВОЗРОДИТЬСЯ (Реклама)";
     const h = HEROES.find(x => x.id === save.hero) || HEROES[0];
     const bonusHp = (save.imp.hp || 0) * 20;
     const spdBonus = (1 + (save.imp.spd || 0) * 0.05) * (save.planet === 'europa' ? 1.1 : 1);
