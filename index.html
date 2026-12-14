@@ -128,7 +128,10 @@
   <div class="modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <h2 style="color:#00f3ff;">🛒 КИБЕР-АРСЕНАЛ</h2>
-      <span style="font-size:16px; font-weight:900; color:#00ff66;">Баланс: <span id="shop-bank">0</span> ₵</span>
+            <div style="display:flex; align-items:center; gap:8px; border:1px solid #334155; padding:4px 8px 4px 12px; border-radius:12px; background:rgba(15,23,42,0.7);">
+        <span style="font-size:14px; font-weight:900; color:#00ff66;">Баланс: <span id="shop-bank">0</span> ₵</span>
+        <button type="button" onclick="openModal('vk-shop-modal')" style="background:#10b981; color:#022c22; border:none; border-radius:8px; padding:5px 10px; font-weight:900; font-size:12px; cursor:pointer; display:flex; align-items:center; gap:4px;">➕ пополнить</button>
+      </div>
     </div>
     <h3 style="text-align:left; font-size:14px; color:#ffd700;">1. ЭКЗОСКЕЛЕТЫ (БОЙЦЫ)</h3>
     <div class="grid-cards" id="heroes-grid"></div>
