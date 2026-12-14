@@ -265,8 +265,8 @@
   </div>
 </div>
 
-<div id="fortune-modal" class="overlay" style="display:none; z-index:210;">
-  <div class="modal-box" style="position:relative; max-width:440px; width:94%; border-color:#ffd700; overflow:hidden;">
+<div id="fortune-modal" class="overlay" style="display:none; z-index:210; padding:8px;">
+  <div class="modal-box" style="position:relative; max-width:410px; width:94%; max-height:94vh; padding:12px 14px 18px; border-color:#ffd700; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
       <div style="font-size:15px; font-weight:900; color:#ffd700; padding-top:4px; text-align:left;">⚡ ВЗЛОМ ЭНЕРГО-ЯДРА</div>
       <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
@@ -295,7 +295,7 @@
       <div>След. шаг: <b id="fort-next-txt" style="color:#ffd700;">x1.22</b></div>
       <div>Ячеек: <b id="fort-left-txt" style="color:#00ff66;">12</b></div>
     </div>
-    <div id="fort-grid" style="display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:10px;"></div>
+    <div id="fort-grid" style="display:grid; grid-template-columns:repeat(5,1fr); gap:4px; max-width:310px; width:100%; margin:0 auto 8px;"></div>
     <button type="button" id="fort-action-btn" class="btn-sm" style="width:100%; padding:12px; font-size:14px; background:linear-gradient(135deg,#00f3ff,#0284c7); color:#000; font-weight:900;" onclick="handleFortMainBtn()">⚡ ЗАПУСТИТЬ ВЗЛОМ (100 ₵)</button>
     <div id="fort-msg" style="min-height:18px; font-size:11px; font-weight:800; margin-top:7px; color:#94a3b8;">Выбери взнос и вскрывай энерго-ячейки!</div>
     <button type="button" class="btn-menu" style="margin:8px auto 0;" onclick="closeFortuneMode()">✖ В МЕНЮ</button>
