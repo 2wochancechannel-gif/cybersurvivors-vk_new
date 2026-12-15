@@ -128,8 +128,8 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
       <h2 style="color:#00f3ff;">🛒 КИБЕР-АРСЕНАЛ</h2>
       <div style="display:flex; align-items:center; gap:8px; background:#0f172a; border:1px solid #ffd70066; color:#00ff66; padding:4px 6px 4px 10px; border-radius:10px; font-weight:900; font-size:13px;">
-        <span>Баланс: <span id="shop-bank">0</span> ₵</span>
-        <button type="button" style="background:linear-gradient(135deg,#00ff66,#10b981); color:#05080f; border:none; border-radius:7px; padding:4px 9px; font-weight:900; font-size:11px; cursor:pointer; white-space:nowrap;" onclick="openModal('fortune-modal'); toggleFortShop(true);">➕ ПОПОЛНИТЬ</button>
+<span>Баланс: <span id="shop-bank">0</span> ₵</span>
+        <button type="button" style="background:linear-gradient(135deg,#00ff66,#10b981); color:#05080f; border:none; border-radius:7px; padding:4px 9px; font-weight:900; font-size:11px; cursor:pointer; white-space:nowrap;" onclick="window._shopFrom='hangar'; openModal('fortune-modal'); toggleFortShop(true);">➕ ПОПОЛНИТЬ</button>
       </div>
     </div>
     <h3 style="text-align:left; font-size:14px; color:#ffd700;">1. ЭКЗОСКЕЛЕТЫ (БОЙЦЫ)</h3>
@@ -269,7 +269,7 @@
       <div style="font-size:15px; font-weight:900; color:#ffd700; padding-top:4px; text-align:left;">⚡ ВЗЛОМ ЭНЕРГО-ЯДРА</div>
       <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
         <div style="display:flex; align-items:center; gap:8px; background:#0f172a; border:1px solid #ffd70066; color:#ffd700; padding:4px 6px 4px 10px; border-radius:10px; font-weight:900; font-size:13px;">
-          <span>₵ <span id="fort-bal-txt">0</span></span>
+          <b style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap; flex-shrink:0;">₵ <i id="fort-bal-txt" style="font-style:normal;">0</i></b>
           <button type="button" style="background:linear-gradient(135deg,#00ff66,#10b981); color:#05080f; border:none; border-radius:7px; padding:4px 9px; font-weight:900; font-size:11px; cursor:pointer; white-space:nowrap;" onclick="toggleFortShop(true)">➕ ПОПОЛНИТЬ</button>
         </div>
         <button type="button" id="fort-ad-btn" class="btn-sm" style="background:linear-gradient(135deg,#38bdf8,#0284c7); color:#05080f; font-weight:900; padding:4px 10px; font-size:11px; border-radius:8px; white-space:nowrap;" onclick="claimFortAd()">🎬 +150 ₵ (РЕКЛАМА)</button>
@@ -312,7 +312,7 @@
         <div><b style="color:#c084fc; font-size:12px;">🥇 Крупный банк</b><div style="font-size:10px; color:#94a3b8;">+25 000 ₵ (многоразовый)</div></div>
         <button type="button" class="btn-sm" style="background:linear-gradient(135deg,#c084fc,#9333ea); color:#fff; font-weight:900;" onclick="buyVkPack('pack_cr_25k', 'cr_25k')">35 голосов</button>
       </div>
-      <button type="button" class="btn-sm" style="margin-top:4px; padding:9px; background:#1e293b; color:#cbd5e1;" onclick="toggleFortShop(false)">✖ ВЕРНУТЬСЯ К ВЗЛОМУ</button>
+      <button id="fort-shop-back-btn" type="button" class="btn-sm" style="margin-top:4px; padding:9px; background:#1e293b; color:#cbd5e1;" onclick="toggleFortShop(false)">✕ ВЕРНУТЬСЯ К ВЗЛОМУ</button>
     </div>
   </div>
 </div>
